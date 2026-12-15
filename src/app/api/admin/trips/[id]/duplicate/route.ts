@@ -48,7 +48,14 @@ export async function POST(
       );
     }
 
-    const nextSlug = await findAvailableCopySlug(existing.slug);
+    const [nextSlug, siteSetting] = await Promise.all([
+      findAvailableCopySlug(existing.slug),
+      prisma.siteSetting.findUnique({
+        where: { id: "default" },
+        select: { siteName: true },
+      }),
+    ]);
+    const brandName = siteSetting?.siteName?.trim() || "Eco Summit Treks";
     const nextName = `${existing.name} (Copy)`;
 
     const created = await prisma.trip.create({
@@ -69,6 +76,7 @@ export async function POST(
         price: existing.price,
         priceUsd: existing.priceUsd,
         priceEur: existing.priceEur,
+        currencyPrices: existing.currencyPrices ?? {},
         priceDisplayMode: existing.priceDisplayMode,
         priceCurrencyDisplay: existing.priceCurrencyDisplay,
         groupMax: existing.groupMax,
@@ -76,6 +84,7 @@ export async function POST(
         startPoint: existing.startPoint,
         endPoint: existing.endPoint,
         tagline: existing.tagline,
+        aiSummary: existing.aiSummary,
         overview: existing.overview,
         itineraryIntro: existing.itineraryIntro,
         highlights: existing.highlights,
@@ -98,8 +107,11 @@ export async function POST(
         featuredOrder: 0,
         metaTitle: existing.metaTitle
           ? `${existing.metaTitle} (Copy)`.slice(0, 160)
-          : `${nextName} | Nepal Society Treks`.slice(0, 160),
+          : `${nextName} | ${brandName}`.slice(0, 160),
         metaDescription: existing.metaDescription,
+        metaKeywords: existing.metaKeywords,
+        focusKeyword: existing.focusKeyword,
+        canonicalUrl: null,
         ogImage: existing.image,
         itinerary:
           existing.itinerary.length > 0

@@ -55,6 +55,7 @@ export interface RecentInquiryDTO {
   reference: string;
   fullName: string;
   interest: string | null;
+  routeName?: string | null;
   type: string;
   status: string;
   priority: string;
@@ -119,8 +120,10 @@ export default function AdminOverviewClient({
       setSavedDefaultLang(json.defaultLanguage);
       setSelectedLang(json.defaultLanguage);
       try {
-        window.localStorage.setItem("ft_lang_default", json.defaultLanguage);
-        window.localStorage.removeItem("ft_lang");
+        window.localStorage.setItem(
+          "nst_storefront_lang",
+          json.defaultLanguage.toLowerCase().split("-")[0]
+        );
       } catch {
         // Ignore storage errors
       }
@@ -536,7 +539,7 @@ export default function AdminOverviewClient({
                             {inq.fullName}
                           </td>
                           <td className="py-3 pr-3 text-[#57534d] truncate max-w-[160px]">
-                            {inq.interest || inq.type}
+                            {inq.interest || inq.routeName || inq.type}
                           </td>
                           <td className="py-3">
                             <span className="inline-block rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-[#104b87]">

@@ -201,19 +201,30 @@ export default function AdminSettingsClient({
 
   function handleApplyLiveRatesToFallbacks() {
     if (!livePreview) return;
+    // Normalize synced live rates back to "per 1 USD" so the fallback table stays USD-referenced
+    // even when the active baseCurrency is non-USD.
+    const liveUsdRate =
+      typeof livePreview.rates.USD === "number" && livePreview.rates.USD > 0
+        ? livePreview.rates.USD
+        : 1;
     setFallbackDrafts((prev) => {
       const next = { ...prev };
       for (const cur of SUPPORTED_CURRENCIES) {
+        if (cur.code === "USD") {
+          next[cur.code] = "1";
+          continue;
+        }
         const val = livePreview.rates[cur.code];
         if (typeof val === "number" && val > 0) {
-          next[cur.code] = String(Math.round(val * 10000) / 10000);
+          const perUsd = val / liveUsdRate;
+          next[cur.code] = String(Math.round(perUsd * 10000) / 10000);
         }
       }
       return next;
     });
     setStatusMsg({
       type: "ok",
-      text: "Copied synced live rates into the fallback table. Click Save Settings to persist.",
+      text: "Copied synced live rates (normalized per 1 USD) into the fallback table. Click Save Settings to persist.",
     });
   }
 
@@ -852,12 +863,20 @@ export default function AdminSettingsClient({
                   const rateVal =
                     Number(fallbackDrafts[cur.code]) ||
                     DEFAULT_FALLBACK_RATES[cur.code];
+                  const usdDraftRate = Number(fallbackDrafts.USD) || 1;
+                  const normalizedRate = rateVal / usdDraftRate;
+                  const markupNum = Number(markupInput);
+                  const markupMult =
+                    cur.code !== currency.baseCurrency &&
+                    Number.isFinite(markupNum) &&
+                    markupNum > 0
+                      ? 1 + markupNum / 100
+                      : 1;
+                  const step = currency.roundToNearest || 1;
                   const previewVal = Math.max(
                     1,
-                    Math.round(
-                      (sampleBaseAmount * rateVal) /
-                        (currency.roundToNearest || 1)
-                    ) * (currency.roundToNearest || 1)
+                    Math.round((sampleBaseAmount * normalizedRate * markupMult) / step) *
+                      step
                   );
                   return (
                     <tr

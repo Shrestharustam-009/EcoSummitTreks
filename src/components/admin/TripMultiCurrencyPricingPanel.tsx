@@ -9,6 +9,7 @@ import {
   deriveTripBaseUsdPrice,
   formatCurrencyAmount,
   getCurrencyMeta,
+  resolveNprPerUsd,
   SUPPORTED_CURRENCIES,
   type CurrencyConfigDTO,
   type SupportedCurrencyCode,
@@ -71,16 +72,26 @@ export default function TripMultiCurrencyPricingPanel({
     priceNpr: Number(basePriceNpr) || 145000,
     priceUsd: basePriceUsd.trim() ? Number(basePriceUsd) : null,
     currencyPrices: numericMap,
-    usdExchangeRate: currencyConfig.fallbackRates.NPR || 135,
+    usdExchangeRate: resolveNprPerUsd(
+      undefined,
+      currencyConfig.fallbackRates,
+      135
+    ),
   });
 
   function estimateConverted(code: SupportedCurrencyCode): number {
-    if (code === "USD") return derivedUsd;
+    const step = currencyConfig.roundToNearest || 1;
+    const applyMarkup =
+      currencyConfig.markupPercent > 0 && code !== currencyConfig.baseCurrency
+        ? 1 + currencyConfig.markupPercent / 100
+        : 1;
+    if (code === "USD") {
+      return Math.max(1, Math.round((derivedUsd * applyMarkup) / step) * step);
+    }
     const rate =
       currencyConfig.fallbackRates[code] ?? DEFAULT_FALLBACK_RATES[code] ?? 1;
     const usdRate = currencyConfig.fallbackRates.USD || 1;
-    const step = currencyConfig.roundToNearest || 1;
-    const raw = derivedUsd * (rate / usdRate);
+    const raw = derivedUsd * (rate / usdRate) * applyMarkup;
     return Math.max(1, Math.round(raw / step) * step);
   }
 

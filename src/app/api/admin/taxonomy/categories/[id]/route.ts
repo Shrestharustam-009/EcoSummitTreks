@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth/guards";
-import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
+import {
+  revalidateHomepage,
+  revalidatePublicCatalog,
+  slugify,
+} from "@/lib/admin-cache";
 
 const categoryPatchSchema = z.object({
   name: z.string().trim().min(2).max(80).optional(),
@@ -91,12 +95,89 @@ export async function PATCH(
             data: { categories: nextCats },
           });
         }
+
+        const homepageRow = await tx.homepageConfig.findUnique({
+          where: { id: "default" },
+          select: {
+            categoryShowcaseConfig: true,
+            luxuryTripsConfig: true,
+          },
+        });
+        if (homepageRow) {
+          const catShowcase =
+            homepageRow.categoryShowcaseConfig &&
+            typeof homepageRow.categoryShowcaseConfig === "object" &&
+            !Array.isArray(homepageRow.categoryShowcaseConfig)
+              ? ({ ...(homepageRow.categoryShowcaseConfig as Record<string, unknown>) })
+              : null;
+          let catShowcaseChanged = false;
+          if (catShowcase) {
+            if (Array.isArray(catShowcase.selectedCategorySlugs)) {
+              const nextSelected = Array.from(
+                new Set(
+                  catShowcase.selectedCategorySlugs.map((s) =>
+                    s === existing.slug ? nextSlug : s
+                  )
+                )
+              );
+              if (
+                JSON.stringify(nextSelected) !==
+                JSON.stringify(catShowcase.selectedCategorySlugs)
+              ) {
+                catShowcase.selectedCategorySlugs = nextSelected;
+                catShowcaseChanged = true;
+              }
+            }
+            if (
+              catShowcase.tripsByCategory &&
+              typeof catShowcase.tripsByCategory === "object" &&
+              !Array.isArray(catShowcase.tripsByCategory)
+            ) {
+              const map = {
+                ...(catShowcase.tripsByCategory as Record<string, unknown>),
+              };
+              if (Object.prototype.hasOwnProperty.call(map, existing.slug)) {
+                map[nextSlug] = map[existing.slug];
+                delete map[existing.slug];
+                catShowcase.tripsByCategory = map;
+                catShowcaseChanged = true;
+              }
+            }
+          }
+
+          const luxCfg =
+            homepageRow.luxuryTripsConfig &&
+            typeof homepageRow.luxuryTripsConfig === "object" &&
+            !Array.isArray(homepageRow.luxuryTripsConfig)
+              ? ({ ...(homepageRow.luxuryTripsConfig as Record<string, unknown>) })
+              : null;
+          let luxChanged = false;
+          if (luxCfg && luxCfg.categorySlug === existing.slug) {
+            luxCfg.categorySlug = nextSlug;
+            luxChanged = true;
+          }
+
+          if (catShowcaseChanged || luxChanged) {
+            await tx.homepageConfig.update({
+              where: { id: "default" },
+              data: {
+                ...(catShowcaseChanged
+                  ? { categoryShowcaseConfig: catShowcase as object }
+                  : {}),
+                ...(luxChanged
+                  ? { luxuryTripsConfig: luxCfg as object }
+                  : {}),
+              },
+            });
+          }
+        }
       }
 
       return category;
     });
 
     revalidatePublicCatalog();
+    revalidateHomepage();
     return NextResponse.json({ ok: true, category: updated });
   } catch (err) {
     console.error("PATCH /api/admin/taxonomy/categories/[id] error:", err);

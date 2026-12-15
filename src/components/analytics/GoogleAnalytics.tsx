@@ -14,6 +14,7 @@ interface GoogleAnalyticsProps {
 export function GoogleAnalytics({
   gaMeasurementId,
   gtmContainerId,
+  facebookPixelId,
 }: GoogleAnalyticsProps) {
   const gaId =
     gaMeasurementId?.trim() ||
@@ -21,6 +22,10 @@ export function GoogleAnalytics({
     "";
   const gtmId =
     gtmContainerId?.trim() || process.env.NEXT_PUBLIC_GTM_ID?.trim() || "";
+  const fbPixelId =
+    facebookPixelId?.trim().replace(/[^0-9]/g, "") ||
+    process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID?.trim().replace(/[^0-9]/g, "") ||
+    "";
 
   useEffect(() => {
     captureUtmParams();
@@ -38,7 +43,7 @@ export function GoogleAnalytics({
     });
   });
 
-  if (!gaId && !gtmId) return null;
+  if (!gaId && !gtmId && !fbPixelId) return null;
 
   return (
     <>
@@ -74,6 +79,21 @@ gtag('config','${gaId.replace(/[^A-Za-z0-9_-]/g, "")}',{send_page_view:true});`,
             }}
           />
         </>
+      )}
+
+      {fbPixelId && (
+        <Script
+          id="fb-pixel-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','${fbPixelId}');fbq('track','PageView');`,
+          }}
+        />
       )}
     </>
   );

@@ -65,9 +65,6 @@ export async function PATCH(request: Request) {
         ...(bookingWhatsappNumber !== undefined
           ? { bookingWhatsappNumber }
           : {}),
-        ...(bookingWhatsappNumber
-          ? { whatsappNumber: bookingWhatsappNumber }
-          : {}),
         ...(expertAdviceAvatarUrl !== undefined
           ? { expertAdviceAvatarUrl }
           : {}),
@@ -76,9 +73,6 @@ export async function PATCH(request: Request) {
         id: "default",
         ...(bookingWhatsappNumber !== undefined
           ? { bookingWhatsappNumber }
-          : {}),
-        ...(bookingWhatsappNumber
-          ? { whatsappNumber: bookingWhatsappNumber }
           : {}),
         ...(expertAdviceAvatarUrl !== undefined
           ? { expertAdviceAvatarUrl }

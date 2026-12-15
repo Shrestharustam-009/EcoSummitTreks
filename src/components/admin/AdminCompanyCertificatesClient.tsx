@@ -2,6 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowDown,
   ArrowUp,
@@ -56,6 +57,7 @@ export default function AdminCompanyCertificatesClient({
   initialCertificates: CompanyCertificateDTO[];
   embedded?: boolean;
 }) {
+  const router = useRouter();
   const [certificates, setCertificates] =
     useState<CompanyCertificateDTO[]>(initialCertificates);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -233,6 +235,7 @@ export default function AdminCompanyCertificatesClient({
       setImageUrl("");
       setIsPublished(true);
       setStatusMsg(`Saved "${json.certificate.title}" to Company certificates.`);
+      router.refresh();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Unable to save.");
     } finally {
@@ -263,6 +266,7 @@ export default function AdminCompanyCertificatesClient({
       setCertificates((prev) =>
         prev.map((c) => (c.id === cert.id ? json.certificate! : c))
       );
+      router.refresh();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Update failed.");
     } finally {
@@ -274,44 +278,50 @@ export default function AdminCompanyCertificatesClient({
     const swapIdx = index + direction;
     if (swapIdx < 0 || swapIdx >= certificates.length) return;
     const current = certificates[index]!;
-    const target = certificates[swapIdx]!;
 
     setBusyId(current.id);
     setErrorMsg(null);
     try {
-      const [resA, resB] = await Promise.all([
-        authFetch(`/api/admin/company/certificates/${current.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sortOrder: target.sortOrder }),
-        }),
-        authFetch(`/api/admin/company/certificates/${target.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sortOrder: current.sortOrder }),
-        }),
-      ]);
-      const [jsonA, jsonB] = (await Promise.all([
-        resA.json(),
-        resB.json(),
-      ])) as Array<{
+      const reordered = [...certificates];
+      const [moved] = reordered.splice(index, 1);
+      reordered.splice(swapIdx, 0, moved);
+
+      const updates = reordered
+        .map((item, idx) => ({ item, nextOrder: idx + 1 }))
+        .filter(({ item, nextOrder }) => item.sortOrder !== nextOrder);
+
+      const responses = await Promise.all(
+        updates.map(({ item, nextOrder }) =>
+          authFetch(`/api/admin/company/certificates/${item.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sortOrder: nextOrder }),
+          })
+        )
+      );
+      const payloads = (await Promise.all(
+        responses.map((r) => r.json())
+      )) as Array<{
         ok: boolean;
         certificate?: CompanyCertificateDTO;
         error?: string;
       }>;
 
-      if (!resA.ok || !jsonA.ok || !resB.ok || !jsonB.ok) {
+      if (responses.some((r) => !r.ok) || payloads.some((j) => !j.ok)) {
         throw new Error("Unable to reorder certificates.");
       }
 
-      setCertificates((prev) => {
-        const next = prev.map((item) => {
-          if (item.id === current.id && jsonA.certificate) return jsonA.certificate;
-          if (item.id === target.id && jsonB.certificate) return jsonB.certificate;
-          return item;
-        });
-        return next.sort((a, b) => a.sortOrder - b.sortOrder);
+      const updatedById = new Map<string, CompanyCertificateDTO>();
+      payloads.forEach((p) => {
+        if (p.certificate) updatedById.set(p.certificate.id, p.certificate);
       });
+      setCertificates(
+        reordered.map(
+          (item, idx) =>
+            updatedById.get(item.id) ?? { ...item, sortOrder: idx + 1 }
+        )
+      );
+      router.refresh();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Reorder failed.");
     } finally {
@@ -354,6 +364,7 @@ export default function AdminCompanyCertificatesClient({
       );
       setEditing(null);
       setStatusMsg(`Updated "${json.certificate.title}".`);
+      router.refresh();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Update failed.");
     } finally {
@@ -392,6 +403,7 @@ export default function AdminCompanyCertificatesClient({
       }
       setCertificates((prev) => prev.filter((c) => c.id !== cert.id));
       setStatusMsg(`Removed "${cert.title}".`);
+      router.refresh();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Delete failed.");
     } finally {

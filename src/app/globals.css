@@ -5,24 +5,24 @@
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --color-alpenglow-ivory: #F4E9E0;
-  --color-alpenglow-sand: #ECDDD2;
-  --color-alpenglow-clay: #EFE2D8;
-  --color-alpenglow-stone: #F3EAE2;
-  --color-alpenglow-goodwill: #EADAD0;
+  --color-alpenglow-ivory: #ECF0EB;
+  --color-alpenglow-sand: #E4EBE3;
+  --color-alpenglow-clay: #E8EFE7;
+  --color-alpenglow-stone: #EDF1EC;
+  --color-alpenglow-goodwill: #DFE8DF;
 
-  --color-alpenglow-ink: #211715;
-  --color-alpenglow-body: #4A3C37;
-  --color-alpenglow-muted: #78655E;
-  --color-alpenglow-crimson: #A8432E;
-  --color-alpenglow-crimson-hover: #8C3422;
+  --color-alpenglow-ink: #15201B;
+  --color-alpenglow-body: #3A4A42;
+  --color-alpenglow-muted: #62746A;
+  --color-alpenglow-crimson: #2D634E;
+  --color-alpenglow-crimson-hover: #214D3C;
 
-  --color-dusk-top: #2B1817;
-  --color-dusk-bottom: #1E1315;
-  --color-dusk-footer: #1C1315;
-  --color-dusk-ink: #F5EDE4;
-  --color-dusk-muted: #CBB9B0;
-  --color-dusk-coral: #E8A07A;
+  --color-dusk-top: #162620;
+  --color-dusk-bottom: #111C18;
+  --color-dusk-footer: #111C18;
+  --color-dusk-ink: #F1F5F2;
+  --color-dusk-muted: #B5C4BC;
+  --color-dusk-coral: #88BFA1;
 }
 
 @layer base {
@@ -35,8 +35,8 @@
 
   body {
     overscroll-behavior: none;
-    background-color: #F4E9E0;
-    color: #211715;
+    background-color: #ECF0EB;
+    color: #15201B;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -54,8 +54,8 @@
 
 /* Scoped Public Storefront Typography & Progressive Alpenglow Canvas */
 .storefront-shell {
-  background-color: #F4E9E0;
-  color: #211715;
+  background-color: #ECF0EB;
+  color: #15201B;
   font-family: var(--font-sans);
 }
 
@@ -69,17 +69,17 @@
 
 /* Apple / iPhone Liquid Glass Surfaces */
 .glass-sunset {
-  background: rgba(255, 248, 242, 0.56);
+  background: rgba(246, 250, 246, 0.56);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 12px 32px -12px rgba(45, 24, 18, 0.12);
+    0 12px 32px -12px rgba(18, 36, 28, 0.12);
 }
 
 .glass-dusk {
-  background: rgba(255, 244, 238, 0.09);
+  background: rgba(240, 248, 243, 0.09);
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -95,7 +95,7 @@
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    0 4px 14px rgba(33, 23, 21, 0.08);
+    0 4px 14px rgba(21, 32, 27, 0.08);
 }
 
 /* Subtle warm film grain texture */

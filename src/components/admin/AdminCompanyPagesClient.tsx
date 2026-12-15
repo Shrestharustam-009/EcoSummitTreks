@@ -155,33 +155,44 @@ export default function AdminCompanyPagesClient({
     const targetIdx = index + delta;
     if (targetIdx < 0 || targetIdx >= pages.length) return;
     const current = pages[index];
-    const swapWith = pages[targetIdx];
     setBusySlug(current.slug);
     setFeedback(null);
 
     try {
-      const [resA, resB] = await Promise.all([
-        authFetch(`/api/admin/company/pages/${current.slug}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sortOrder: targetIdx + 1 }),
-        }),
-        authFetch(`/api/admin/company/pages/${swapWith.slug}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sortOrder: index + 1 }),
-        }),
-      ]);
-      const [jsonA, jsonB] = await Promise.all([resA.json(), resB.json()]);
-      if (!resA.ok || !resB.ok || !jsonA.ok || !jsonB.ok) {
+      const reordered = [...pages];
+      const [moved] = reordered.splice(index, 1);
+      reordered.splice(targetIdx, 0, moved);
+
+      const updates = reordered
+        .map((item, idx) => ({ item, nextOrder: idx + 1 }))
+        .filter(({ item, nextOrder }) => item.sortOrder !== nextOrder);
+
+      const responses = await Promise.all(
+        updates.map(({ item, nextOrder }) =>
+          authFetch(`/api/admin/company/pages/${encodeURIComponent(item.slug)}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sortOrder: nextOrder }),
+          })
+        )
+      );
+      const payloads = (await Promise.all(
+        responses.map((r) => r.json())
+      )) as Array<{ ok?: boolean; page?: CompanyPageDTO }>;
+      if (responses.some((r) => !r.ok) || payloads.some((j) => !j.ok)) {
         throw new Error("Unable to reorder items.");
       }
-      setPages((prev) => {
-        const next = [...prev];
-        next[index] = jsonB.page;
-        next[targetIdx] = jsonA.page;
-        return next;
+
+      const updatedBySlug = new Map<string, CompanyPageDTO>();
+      payloads.forEach((p) => {
+        if (p.page) updatedBySlug.set(p.page.slug, p.page);
       });
+      setPages(
+        reordered.map(
+          (item, idx) =>
+            updatedBySlug.get(item.slug) ?? { ...item, sortOrder: idx + 1 }
+        )
+      );
       router.refresh();
     } catch (err) {
       setFeedback({
@@ -428,7 +439,7 @@ export default function AdminCompanyPagesClient({
                       )}
                     </div>
                     <p className="text-[11px] font-mono text-slate-500 truncate">
-                      /company/{p.slug}
+                      {p.slug === "about" ? "/about" : `/company/${p.slug}`}
                     </p>
                   </button>
 
@@ -505,7 +516,10 @@ export default function AdminCompanyPagesClient({
               <div className="border-b border-slate-200 bg-slate-50/70 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#f05e25]">
-                    Editing Page · /company/{selectedPage.slug}
+                    Editing Page ·{" "}
+                    {selectedPage.slug === "about"
+                      ? "/about"
+                      : `/company/${selectedPage.slug}`}
                   </p>
                   <h2 className="font-heading text-lg font-bold text-slate-900">
                     {selectedPage.navLabel}
@@ -514,7 +528,11 @@ export default function AdminCompanyPagesClient({
 
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
-                    href={`/company/${selectedPage.slug}`}
+                    href={
+                      selectedPage.slug === "about"
+                        ? "/about"
+                        : `/company/${selectedPage.slug}`
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#104b87] hover:text-[#104b87]"

@@ -1,30 +1,11 @@
 import type { TripServiceGroupDTO } from "./types";
 
 export const HERO_IMAGE_PRESETS: { label: string; url: string }[] = [
-  {
-    label: "Himalayan Golden Peak Sunrise",
-    url: "/images/hero-himalayan-sunrise.jpg",
-  },
-  {
-    label: "Himalayan Meadow & Prayer Flags",
-    url: "/images/hero-himalayan-meadow.jpg",
-  },
-  { label: "Everest Panorama", url: "/images/trips/everest.jpg" },
-  { label: "Ama Dablam Alpine", url: "/images/trips/hero-ama-dablam.jpg" },
-  { label: "Annapurna Sanctuary", url: "/images/trips/annapurna.jpg" },
-  { label: "Langtang Valley", url: "/images/trips/langtang.jpg" },
-  { label: "Manaslu Circuit", url: "/images/trips/manaslu.jpg" },
-  { label: "Upper Mustang", url: "/images/trips/mustang.jpg" },
-  { label: "Gokyo Lakes", url: "/images/trips/gokyo.jpg" },
-  { label: "Kanchenjunga Wilderness", url: "/images/trips/kanchenjunga.jpg" },
-  { label: "Tibet Roof of World", url: "/images/trips/tibet.jpg" },
-  { label: "Bhutan Tiger's Nest", url: "/images/trips/bhutan.jpg" },
-  { label: "Peak Climbing Ice Ridge", url: "/images/trips/peak.jpg" },
-  { label: "Helicopter Tour Flight", url: "/images/trips/helicopter.jpg" },
-  { label: "Chitwan Wildlife Safari", url: "/images/trips/safari.jpg" },
-  { label: "Kathmandu Heritage", url: "/images/trips/kathmandu.jpg" },
-  { label: "Himalayan Foothills", url: "/images/trips/foothills.jpg" },
-  { label: "Gosainkunda Alpine Lakes", url: "/images/trips/gosainkunda.jpg" },
+  { label: "Everest & Khumbu Twilight", url: "/images/redesign/trip-khumbu.jpg" },
+  { label: "Annapurna & Machapuchare", url: "/images/redesign/trip-annapurna.jpg" },
+  { label: "Mount Manaslu Last Light", url: "/images/redesign/trip-manaslu.jpg" },
+  { label: "Expedition Ridge Team", url: "/images/redesign/about-expedition.jpg" },
+  { label: "Midnight Alpine Peaks", url: "/images/redesign/blog-gear.jpg" },
 ];
 
 export const HERO_VIDEO_PRESETS: { label: string; url: string }[] = [

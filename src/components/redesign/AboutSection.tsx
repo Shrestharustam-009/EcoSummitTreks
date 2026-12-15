@@ -6,6 +6,7 @@ import GlassCard from "@/components/storefront/GlassCard";
 import { REDESIGN_MEDIA, resolveMediaUrl } from "@/lib/media";
 import type { HomepageConfigDTO } from "@/lib/types";
 import TopographicContours from "./TopographicContours";
+import { cleanEyebrow } from "./types";
 
 const FALLBACK_METRICS = [
   { value: "18+", label: "Years Guiding" },
@@ -25,24 +26,31 @@ export default function AboutSection({
     config.aboutMainImage,
     REDESIGN_MEDIA.aboutExpedition
   );
-  const rawStats = config.aboutStats ?? [];
-  const metrics =
-    rawStats.length >= 4
-      ? rawStats.slice(0, 4)
-      : [...rawStats, ...FALLBACK_METRICS.slice(rawStats.length)].slice(0, 4);
+  const rawStats = (config.aboutStats ?? []).filter(
+    (s) => s.value?.trim() || s.label?.trim()
+  );
+  const metrics = rawStats.length > 0 ? rawStats.slice(0, 4) : FALLBACK_METRICS;
+  const statsColsClass =
+    metrics.length === 1
+      ? "grid-cols-1"
+      : metrics.length === 2
+        ? "grid-cols-2"
+        : metrics.length === 3
+          ? "grid-cols-1 sm:grid-cols-3"
+          : "grid-cols-2 sm:grid-cols-4";
 
   return (
     <section
       id="about"
-      className="relative z-[3] -mt-px w-full overflow-x-clip bg-[#F4E9E0] pt-6 md:pt-10 pb-16 md:pb-20"
+      className="relative z-[3] -mt-px w-full overflow-x-clip bg-[#ECF0EB] pt-6 md:pt-10 pb-16 md:pb-20"
     >
-      {/* Soft warm rose-alpenglow top wash fading cleanly into #F4E9E0 */}
+      {/* Soft sage-mist top wash fading cleanly into #ECF0EB */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-44 z-0 overflow-hidden"
         style={{
           background:
-            "radial-gradient(85% 75% at 50% 24%, rgba(222, 134, 112, 0.16) 0%, rgba(244, 233, 224, 0) 78%)",
+            "radial-gradient(85% 75% at 50% 24%, rgba(136, 191, 161, 0.16) 0%, rgba(236, 240, 235, 0) 78%)",
         }}
       />
 
@@ -71,10 +79,9 @@ export default function AboutSection({
         >
           {/* Wispy Cloud Spill Layer 1: 60s continuous drift */}
           <div
-            className="absolute inset-0 opacity-[0.52]"
+            className="absolute inset-0 opacity-[0.46]"
             style={{
-              filter:
-                "sepia(0.28) hue-rotate(-18deg) saturate(1.45) brightness(0.96)",
+              filter: "saturate(0.84) brightness(0.99)",
             }}
           >
             <div
@@ -98,10 +105,9 @@ export default function AboutSection({
 
           {/* Wispy Cloud Spill Layer 2: 76s opposite drift, mirrored for organic depth */}
           <div
-            className="absolute inset-0 opacity-[0.38]"
+            className="absolute inset-0 opacity-[0.34]"
             style={{
-              filter:
-                "sepia(0.28) hue-rotate(-18deg) saturate(1.45) brightness(0.96)",
+              filter: "saturate(0.84) brightness(0.99)",
             }}
           >
             <div
@@ -132,25 +138,25 @@ export default function AboutSection({
         >
           {/* Left 6 cols (z-30 so eyebrow & heading stay 100% crisp and clear above cloud wisps) */}
           <div className="relative z-30 lg:col-span-6 space-y-4">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
-              About Us
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
+              {cleanEyebrow(config.aboutEyebrow, "About Us")}
             </p>
 
             <h2
               data-reveal-heading
-              className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#211715] [text-wrap:balance]"
+              className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#15201B] [text-wrap:balance]"
             >
               {config.aboutTitle}
             </h2>
 
             {config.aboutLead && (
-              <p className="text-[14.5px] md:text-[15px] leading-[1.68] text-[#4A3C37]">
+              <p className="text-[14.5px] md:text-[15px] leading-[1.68] text-[#3A4A42]">
                 {config.aboutLead}
               </p>
             )}
 
             {config.aboutBody && (
-              <p className="text-[14px] md:text-[14.5px] leading-[1.66] text-[#4A3C37]/90">
+              <p className="text-[14px] md:text-[14.5px] leading-[1.66] text-[#3A4A42]/90">
                 {config.aboutBody}
               </p>
             )}
@@ -161,16 +167,18 @@ export default function AboutSection({
               hoverLift={false}
               className="rounded-2xl px-4 py-3.5"
             >
-              <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#211715]/10">
+              <div
+                className={`relative z-10 grid ${statsColsClass} divide-y sm:divide-y-0 sm:divide-x divide-[#15201B]/10`}
+              >
                 {metrics.map((stat, idx) => (
                   <div
                     key={`${stat.label}-${idx}`}
                     className="flex flex-col items-center justify-center text-center py-2 sm:py-0.5 px-2.5 min-w-0"
                   >
-                    <div className="font-display text-[17px] lg:text-[19px] font-bold tracking-[-0.02em] text-[#211715] whitespace-nowrap tabular-meta">
+                    <div className="font-display text-[17px] lg:text-[19px] font-bold tracking-[-0.02em] text-[#15201B] whitespace-nowrap tabular-meta">
                       {stat.value}
                     </div>
-                    <div className="mt-0.5 text-[11px] font-medium text-[#78655E] whitespace-nowrap">
+                    <div className="mt-0.5 text-[11px] font-medium text-[#62746A] whitespace-nowrap">
                       {stat.label}
                     </div>
                   </div>
@@ -180,8 +188,8 @@ export default function AboutSection({
 
             <div className="pt-1">
               <Link
-                href="/about"
-                className="inline-flex items-center gap-2 rounded-full bg-[#A8432E] px-5 py-2.5 text-[13px] font-semibold text-[#F5EDE4] shadow-[0_8px_20px_-6px_rgba(168,67,46,0.45)] hover:bg-[#8C3422] transition-colors"
+                href={config.aboutCtaHref?.trim() || "/about"}
+                className="inline-flex items-center gap-2 rounded-full bg-[#2D634E] px-5 py-2.5 text-[13px] font-semibold text-[#F1F5F2] shadow-[0_8px_20px_-6px_rgba(45,99,78,0.42)] hover:bg-[#214D3C] transition-colors"
               >
                 <span>
                   {(config.aboutCtaLabel || "About Us").replace(/\s*→\s*$/, "")}
@@ -193,17 +201,17 @@ export default function AboutSection({
 
           {/* Right 6 cols (z-10 so z-20 wispy clouds gently brush upper ~25-40px of photo) */}
           <div className="relative z-10 lg:col-span-6">
-            <div className="group relative overflow-hidden rounded-2xl border border-white/75 bg-[#EADAD0] aspect-[16/11] shadow-[0_18px_42px_-16px_rgba(45,24,18,0.18)]">
+            <div className="group relative overflow-hidden rounded-2xl border border-white/75 bg-[#DFE8DF] aspect-[16/11] shadow-[0_18px_42px_-16px_rgba(18,36,28,0.16)]">
               <div data-photo-settle className="h-full w-full will-change-transform">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photoSrc}
                   alt={config.aboutTitle || "Expedition team on Himalayan ridge"}
                   loading="lazy"
-                  className="h-full w-full object-cover grayscale sepia-[0.14] contrast-[1.04] transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:sepia-0"
+                  className="h-full w-full object-cover grayscale contrast-[1.05] transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211715]/16 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15201B]/16 via-transparent to-transparent" />
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPageSeo, getSiteSettings } from "@/lib/data";
+import { REDESIGN_MEDIA, resolveMediaUrl } from "@/lib/media";
 import type {
   JournalPostDTO,
   SiteSettingDTO,
@@ -62,10 +63,13 @@ export async function buildPageMetadata(
       : fallback?.keywords || [
           "Himalayan trekking",
           "Nepal expeditions",
-          "Nepal Society Treks",
+          settings.siteName,
         ];
   const ogImage = absoluteUrl(
-    seo?.ogImage || fallback?.ogImage || settings.defaultOgImage
+    resolveMediaUrl(
+      seo?.ogImage || fallback?.ogImage || settings.defaultOgImage,
+      REDESIGN_MEDIA.tripKhumbu
+    )
   );
   const canonical = seo?.canonicalUrl || absoluteUrl(routePath);
 
@@ -118,7 +122,9 @@ export function buildTripMetadata(
     );
   const canonical =
     trip.canonicalUrl || absoluteUrl(`/destinations/${trip.slug}`);
-  const ogImage = absoluteUrl(trip.ogImage || trip.image);
+  const ogImage = absoluteUrl(
+    resolveMediaUrl(trip.ogImage || trip.image, REDESIGN_MEDIA.tripKhumbu)
+  );
 
   return {
     title: formatNextTitle(title, settings.siteName),
@@ -165,7 +171,12 @@ export function buildTrekRouteMetadata(
     `${trek.name} (${trek.duration} Days) | Route Survey — ${settings.siteName}`;
   const description = trek.metaDescription || trek.description;
   const canonical = absoluteUrl(`/route/${trek.slug}`);
-  const ogImage = absoluteUrl(trek.image || settings.defaultOgImage);
+  const ogImage = absoluteUrl(
+    resolveMediaUrl(
+      trek.image || settings.defaultOgImage,
+      REDESIGN_MEDIA.tripKhumbu
+    )
+  );
 
   return {
     title: formatNextTitle(title, settings.siteName),
@@ -203,7 +214,9 @@ export function buildJournalMetadata(
     post.metaTitle || `${post.title} | Blog — ${settings.siteName}`;
   const description = post.metaDescription || post.excerpt;
   const canonical = post.canonicalUrl || absoluteUrl(`/blog/${post.slug}`);
-  const ogImage = absoluteUrl(post.ogImage || post.image);
+  const ogImage = absoluteUrl(
+    resolveMediaUrl(post.ogImage || post.image, REDESIGN_MEDIA.blogGear)
+  );
 
   return {
     title: formatNextTitle(title, settings.siteName),
@@ -240,14 +253,18 @@ export function buildOrganizationJsonLd(settings: SiteSettingDTO) {
     settings.tripadvisorUrl,
   ].filter(Boolean);
 
+  const orgImage = absoluteUrl(
+    resolveMediaUrl(settings.defaultOgImage, REDESIGN_MEDIA.tripKhumbu)
+  );
+
   return {
     "@context": "https://schema.org",
     "@type": ["TravelAgency", "LocalBusiness"],
     name: settings.siteName,
     description: settings.defaultMetaDescription,
     url: getSiteUrl(),
-    logo: absoluteUrl("/images/nepal-society-treks-logo.png"),
-    image: absoluteUrl(settings.defaultOgImage),
+    logo: orgImage,
+    image: orgImage,
     telephone: settings.contactPhone,
     email: settings.contactEmail,
     address: {
@@ -323,56 +340,76 @@ export function buildTouristTripJsonLd(
         ...(trip.mapImage ? [trip.mapImage] : []),
       ].filter(Boolean)
     )
-  ).map((img) => absoluteUrl(img));
+  ).map((img) => absoluteUrl(resolveMediaUrl(img, REDESIGN_MEDIA.tripKhumbu)));
 
   const tripUrl = absoluteUrl(`/destinations/${trip.slug}`);
   const bookUrl = absoluteUrl(`/destinations/${trip.slug}#book`);
 
   const nprOffer = {
-    "@type": "Offer",
+    "@type": "Offer" as const,
     price: trip.price,
-    priceCurrency: settings.defaultCurrency || "NPR",
+    priceCurrency: "NPR",
     availability: "https://schema.org/InStock",
     url: bookUrl,
   };
 
-  const offerList = [
-    nprOffer,
-    ...(trip.priceUsd && trip.priceUsd > 0
-      ? [
-          {
-            "@type": "Offer",
-            price: trip.priceUsd,
-            priceCurrency: "USD",
-            availability: "https://schema.org/InStock",
-            url: bookUrl,
-          },
-        ]
-      : []),
-    ...(trip.priceEur && trip.priceEur > 0
-      ? [
-          {
-            "@type": "Offer",
-            price: trip.priceEur,
-            priceCurrency: "EUR",
-            availability: "https://schema.org/InStock",
-            url: bookUrl,
-          },
-        ]
-      : []),
-  ];
+  const offerMap = new Map<
+    string,
+    {
+      "@type": "Offer";
+      price: number;
+      priceCurrency: string;
+      availability: string;
+      url: string;
+    }
+  >();
+  offerMap.set("NPR", nprOffer);
+  if (trip.priceUsd && trip.priceUsd > 0) {
+    offerMap.set("USD", {
+      "@type": "Offer",
+      price: trip.priceUsd,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: bookUrl,
+    });
+  }
+  if (trip.priceEur && trip.priceEur > 0) {
+    offerMap.set("EUR", {
+      "@type": "Offer",
+      price: trip.priceEur,
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+      url: bookUrl,
+    });
+  }
+  if (trip.currencyPrices && typeof trip.currencyPrices === "object") {
+    for (const [code, amount] of Object.entries(trip.currencyPrices)) {
+      const upper = code.trim().toUpperCase();
+      if (upper && typeof amount === "number" && amount > 0) {
+        offerMap.set(upper, {
+          "@type": "Offer",
+          price: Math.round(amount),
+          priceCurrency: upper,
+          availability: "https://schema.org/InStock",
+          url: bookUrl,
+        });
+      }
+    }
+  }
+  const offerList = Array.from(offerMap.values());
 
   const offers = (() => {
-    if (trip.priceCurrencyDisplay === "USD" && trip.priceUsd && trip.priceUsd > 0) {
-      return offerList.find((o) => o.priceCurrency === "USD") ?? nprOffer;
+    const preferredCurrency = settings.currencyConfig?.baseCurrency || "USD";
+    if (trip.priceCurrencyDisplay === "USD" && offerMap.has("USD")) {
+      return offerMap.get("USD")!;
     }
-    if (trip.priceCurrencyDisplay === "EUR" && trip.priceEur && trip.priceEur > 0) {
-      return offerList.find((o) => o.priceCurrency === "EUR") ?? nprOffer;
+    if (trip.priceCurrencyDisplay === "EUR" && offerMap.has("EUR")) {
+      return offerMap.get("EUR")!;
     }
-    if (trip.priceCurrencyDisplay === "ALL") {
+    if (trip.priceCurrencyDisplay === "ALL" || offerList.length > 1) {
       return offerList.length > 1 ? offerList : nprOffer;
     }
-    return nprOffer;
+    return offerMap.get(preferredCurrency) ?? nprOffer;
   })();
 
   return {
@@ -487,7 +524,7 @@ export function buildArticleJsonLd(
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: absoluteUrl(post.image),
+    image: absoluteUrl(resolveMediaUrl(post.image, REDESIGN_MEDIA.blogGear)),
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
@@ -501,7 +538,9 @@ export function buildArticleJsonLd(
       name: settings.siteName,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/images/nepal-society-treks-logo.png"),
+        url: absoluteUrl(
+          resolveMediaUrl(settings.defaultOgImage, REDESIGN_MEDIA.tripKhumbu)
+        ),
       },
     },
   };

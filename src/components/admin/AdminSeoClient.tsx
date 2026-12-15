@@ -198,8 +198,10 @@ export default function AdminSeoClient({
         return;
       }
       try {
-        window.localStorage.setItem("ft_lang_default", settings.defaultLanguage);
-        window.localStorage.removeItem("ft_lang");
+        window.localStorage.setItem(
+          "nst_storefront_lang",
+          settings.defaultLanguage.toLowerCase().split("-")[0]
+        );
       } catch {
         // Ignore storage errors
       }

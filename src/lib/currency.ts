@@ -287,8 +287,15 @@ export function resolveTripPrice({
     };
 
     if (effectiveCurrency === "USD") {
+      let rawUsd = safeBaseUsd;
+      if (
+        currencyConfig.markupPercent > 0 &&
+        currencyConfig.baseCurrency !== "USD"
+      ) {
+        rawUsd *= 1 + currencyConfig.markupPercent / 100;
+      }
       return {
-        amount: applyRounding(safeBaseUsd, currencyConfig.roundToNearest),
+        amount: applyRounding(rawUsd, currencyConfig.roundToNearest),
         usedLiveRate: true,
       };
     }
@@ -348,6 +355,34 @@ export function resolveTripPrice({
     mode: "api",
     isFallback: !usedLiveRate,
   };
+}
+
+/**
+ * Resolves the effective NPR-per-1-USD exchange rate from any rates map
+ * (whether USD-based or baseCurrency-based), avoiding distortion when baseCurrency !== "USD".
+ */
+export function resolveNprPerUsd(
+  liveRates?: Record<string, number> | null,
+  fallbackRates?: Record<string, number> | null,
+  defaultRate = DEFAULT_FALLBACK_RATES.NPR
+): number {
+  const extract = (map: Record<string, number> | null | undefined): number | null => {
+    if (!map) return null;
+    const npr = Number(map.NPR);
+    if (!Number.isFinite(npr) || npr <= 0) return null;
+    const usd = Number(map.USD);
+    if (Number.isFinite(usd) && usd > 0) {
+      return npr / usd;
+    }
+    return npr;
+  };
+  return (
+    extract(liveRates) ??
+    extract(fallbackRates) ??
+    (Number.isFinite(defaultRate) && defaultRate > 0
+      ? defaultRate
+      : DEFAULT_FALLBACK_RATES.NPR)
+  );
 }
 
 /**

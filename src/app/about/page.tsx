@@ -23,7 +23,9 @@ const FALLBACK_STATS = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getCompanyPageBySlug("about");
+  const page =
+    (await getCompanyPageBySlug("about")) ??
+    (await getCompanyPageBySlug("about-us"));
   return buildPageMetadata("/about", {
     title: page?.metaTitle || page?.title || "About Us",
     description: page?.metaDescription || page?.subtitle,
@@ -32,12 +34,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function AboutContentSection() {
-  const [page, certificates, settings, homepageConfig] = await Promise.all([
-    getCompanyPageBySlug("about"),
-    getPublishedCompanyCertificates(),
-    getSiteSettings(),
-    getHomepageConfig(),
-  ]);
+  const [aboutPage, aboutUsFallback, certificates, settings, homepageConfig] =
+    await Promise.all([
+      getCompanyPageBySlug("about"),
+      getCompanyPageBySlug("about-us"),
+      getPublishedCompanyCertificates(),
+      getSiteSettings(),
+      getHomepageConfig(),
+    ]);
+  const page = aboutPage ?? aboutUsFallback;
 
   const heroSrc = resolveMediaUrl(
     page?.heroImage || homepageConfig.aboutMainImage,
@@ -50,32 +55,32 @@ async function AboutContentSection() {
       : FALLBACK_STATS;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#F4E9E0] text-[#211715] pt-28 md:pt-32 pb-20">
+    <div className="relative min-h-screen overflow-hidden bg-[#ECF0EB] text-[#15201B] pt-28 md:pt-32 pb-20">
       <TopographicContours corners={["bottom-left", "top-right"]} />
 
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-10 space-y-14">
         {/* Editorial Header */}
-        <header className="space-y-5 border-b border-[#211715]/10 pb-10">
+        <header className="space-y-5 border-b border-[#15201B]/10 pb-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
               {(page?.eyebrow || "Our Story & Heritage").replace(
                 /^\d+\s*[\/—–-]\s*/,
                 ""
               )}
             </span>
             {settings.registrationNo && (
-              <span className="glass-sunset rounded-full px-3.5 py-1 text-xs font-semibold text-[#78655E] tabular-meta">
+              <span className="glass-sunset rounded-full px-3.5 py-1 text-xs font-semibold text-[#62746A] tabular-meta">
                 {settings.registrationNo}
               </span>
             )}
           </div>
 
-          <h1 className="font-display text-[clamp(2.1rem,4vw,3.3rem)] font-bold tracking-[-0.032em] leading-[1.06] text-[#211715] max-w-4xl">
+          <h1 className="font-display text-[clamp(2.1rem,4vw,3.3rem)] font-bold tracking-[-0.032em] leading-[1.06] text-[#15201B] max-w-4xl">
             {page?.title || `About ${brandName}`}
           </h1>
 
           {page?.subtitle && (
-            <p className="max-w-2xl text-[15px] sm:text-[16px] leading-[1.68] text-[#4A3C37]">
+            <p className="max-w-2xl text-[15px] sm:text-[16px] leading-[1.68] text-[#3A4A42]">
               {page.subtitle}
             </p>
           )}
@@ -83,7 +88,7 @@ async function AboutContentSection() {
 
         {/* Hero Visual + 4-Metric Liquid Glass Trust Strip */}
         <div className="space-y-5">
-          <div className="overflow-hidden rounded-3xl border border-white/75 bg-[#EADAD0] aspect-[16/9] max-h-[500px] shadow-[0_20px_50px_-16px_rgba(45,24,18,0.2)]">
+          <div className="overflow-hidden rounded-3xl border border-white/75 bg-[#DFE8DF] aspect-[16/9] max-h-[500px] shadow-[0_20px_50px_-16px_rgba(18, 36, 28,0.2)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={heroSrc}
@@ -97,16 +102,16 @@ async function AboutContentSection() {
             hoverLift={false}
             className="rounded-2xl"
           >
-            <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#211715]/10 px-4 py-4">
+            <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#15201B]/10 px-4 py-4">
               {stats.map((stat, idx) => (
                 <div
                   key={`${stat.label}-${idx}`}
                   className="px-3 py-1.5 text-center"
                 >
-                  <p className="font-display tabular-meta text-[19px] lg:text-[22px] font-bold text-[#211715] whitespace-nowrap">
+                  <p className="font-display tabular-meta text-[19px] lg:text-[22px] font-bold text-[#15201B] whitespace-nowrap">
                     {stat.value}
                   </p>
-                  <p className="text-[11.5px] font-medium text-[#78655E] mt-0.5 whitespace-nowrap">
+                  <p className="text-[11.5px] font-medium text-[#62746A] mt-0.5 whitespace-nowrap">
                     {stat.label}
                   </p>
                 </div>
@@ -125,17 +130,30 @@ async function AboutContentSection() {
                 variant="sunset"
                 className="rounded-2xl p-6 sm:p-7 space-y-2.5"
               >
+                {item.imageUrl && (
+                  <div className="relative z-10 mb-3 overflow-hidden rounded-xl border border-white/70 bg-white/40 aspect-[16/9]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={resolveMediaUrl(
+                        item.imageUrl,
+                        REDESIGN_MEDIA.aboutExpedition
+                      )}
+                      alt={item.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.10em] text-[#A8432E]">
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.10em] text-[#2D634E]">
                     {item.subtitle || "Core Pillar"}
                   </span>
-                  <ShieldCheck className="h-4 w-4 text-[#A8432E]" />
+                  <ShieldCheck className="h-4 w-4 text-[#2D634E]" />
                 </div>
-                <h2 className="relative z-10 font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#211715]">
+                <h2 className="relative z-10 font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#15201B]">
                   {item.title}
                 </h2>
                 {item.description && (
-                  <p className="relative z-10 text-[14.5px] leading-relaxed text-[#4A3C37]">
+                  <p className="relative z-10 text-[14.5px] leading-relaxed text-[#3A4A42]">
                     {item.description}
                   </p>
                 )}
@@ -159,22 +177,25 @@ async function AboutContentSection() {
 
         {/* Official Certificates */}
         {certificates.length > 0 && (
-          <section className="space-y-6 border-t border-[#211715]/10 pt-12">
+          <section
+            id="certificates"
+            className="space-y-6 border-t border-[#15201B]/10 pt-12 scroll-mt-28"
+          >
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-1.5">
-                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                   Official Accreditation
                 </span>
-                <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold tracking-[-0.028em] text-[#211715]">
+                <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold tracking-[-0.028em] text-[#15201B]">
                   Licenses &amp; Government Registrations
                 </h2>
               </div>
               <Link
                 href="/company/legal-documents"
-                className="glass-sunset inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors"
+                className="glass-sunset inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#15201B] hover:bg-white/85 hover:text-[#2D634E] transition-colors"
               >
                 <span>View All Documents</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#A8432E]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#2D634E]" />
               </Link>
             </div>
 
@@ -198,21 +219,22 @@ async function AboutContentSection() {
                     />
                   </div>
                   <div className="relative z-10 p-5 space-y-2 flex-1">
-                    <div className="flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.10em] text-[#A8432E]">
+                    <div className="flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.10em] text-[#2D634E]">
                       <Award className="h-3.5 w-3.5" />
                       <span>{cert.certificateType}</span>
                     </div>
-                    <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-[#211715]">
+                    <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-[#15201B]">
                       {cert.title}
                     </h3>
-                    {cert.issuer && (
-                      <p className="text-xs font-medium text-[#78655E] tabular-meta">
-                        {cert.issuer}
-                        {cert.registrationNo ? ` · ${cert.registrationNo}` : ""}
+                    {(cert.issuer || cert.registrationNo) && (
+                      <p className="text-xs font-medium text-[#62746A] tabular-meta">
+                        {[cert.issuer, cert.registrationNo]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </p>
                     )}
                     {cert.description && (
-                      <p className="text-[13.5px] text-[#4A3C37] leading-relaxed">
+                      <p className="text-[13.5px] text-[#3A4A42] leading-relaxed">
                         {cert.description}
                       </p>
                     )}
@@ -231,16 +253,16 @@ async function AboutContentSection() {
         >
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                 Direct Kathmandu Desk
               </p>
-              <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.025em] text-[#211715]">
+              <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.025em] text-[#15201B]">
                 Plan Your Expedition with {brandName}
               </h2>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#A8432E] px-6 py-3 text-sm font-semibold text-[#FFF8F2] shadow-[0_10px_24px_-8px_rgba(168,67,46,0.45)] hover:bg-[#8C3422] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2D634E] px-6 py-3 text-sm font-semibold text-[#F7FAF7] shadow-[0_10px_24px_-8px_rgba(45, 99, 78,0.45)] hover:bg-[#214D3C] transition-colors"
             >
               <span>Speak With Our Leaders</span>
               <ArrowRight className="h-4 w-4" />
@@ -263,7 +285,7 @@ export default function AboutPage() {
       />
       <Suspense
         fallback={
-          <div className="min-h-screen bg-[#F4E9E0] flex items-center justify-center font-sans text-xs font-semibold uppercase tracking-[0.10em] text-[#A8432E]">
+          <div className="min-h-screen bg-[#ECF0EB] flex items-center justify-center font-sans text-xs font-semibold uppercase tracking-[0.10em] text-[#2D634E]">
             Loading story…
           </div>
         }

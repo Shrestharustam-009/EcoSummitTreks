@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export default function MountainRidgeTransition({
   fromColor,
   backRidgeColor = "#4A2622",
-  frontRidgeColor = "#2B1817",
+  frontRidgeColor = "#162620",
   flip = false,
 }: {
   fromColor: string;
@@ -93,7 +93,7 @@ export default function MountainRidgeTransition({
         />
       </svg>
 
-      {/* Front Ridge Layer (#2B1817 or #1C1315) seamlessly fusing into the dusk band below */}
+      {/* Front Ridge Layer (#162620 or #111C18) seamlessly fusing into the dusk band below */}
       <svg
         ref={frontRef}
         viewBox="0 0 1440 160"

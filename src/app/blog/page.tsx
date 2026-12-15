@@ -39,7 +39,7 @@ export default function BlogPage() {
       />
       <Suspense
         fallback={
-          <div className="min-h-[75vh] bg-[#F3EAE2] flex items-center justify-center text-sm font-medium text-[#A8432E]">
+          <div className="min-h-[75vh] bg-[#EDF1EC] flex items-center justify-center text-sm font-medium text-[#2D634E]">
             Loading field notes…
           </div>
         }

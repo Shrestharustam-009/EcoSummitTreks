@@ -25,7 +25,7 @@ export const DEFAULT_TRAVEL_INFO_PAGES: DefaultTravelInfoSeed[] = [
     title: "Altitude Sickness",
     subtitle:
       "Understanding Acute Mountain Sickness (AMS), safe acclimatization rhythms, hydration, and high-altitude safety protocols on Himalayan trails.",
-    heroImage: "/images/trips/hero-ama-dablam.jpg",
+    heroImage: "/images/redesign/trip-khumbu.jpg",
     content: `## Recognizing Acute Mountain Sickness (AMS)
 
 Trekking across the Nepal Himalaya — from Everest Base Camp and Gokyo Lakes to Annapurna, Langtang, and Manaslu — takes you above 3,000 meters where reduced air pressure lowers oxygen availability. While mild breathlessness on steep ascents is normal, **Acute Mountain Sickness (AMS)** occurs when your body needs more time to adapt.
@@ -70,7 +70,7 @@ Trekking across the Nepal Himalaya — from Everest Base Camp and Gokyo Lakes to
     title: "Best Season for Nepal Trekking",
     subtitle:
       "Month-by-month Himalayan weather windows across autumn, spring, winter, and monsoon valleys.",
-    heroImage: "/images/hero-himalayan-sunrise.jpg",
+    heroImage: "/images/redesign/blog-gear.jpg",
     content: `## Two Premier Trekking Windows
 
 Nepal offers year-round trekking depending on altitude and valley microclimates, though two main seasons stand out for crisp mountain visibility and stable trail conditions.
@@ -118,7 +118,7 @@ From **December to February**, lower-elevation routes such as Poon Hill, Langtan
     title: "Trekking Equipment List",
     subtitle:
       "Practical layering, footwear, sleeping gear, and personal trail essentials curated by our Kathmandu guides.",
-    heroImage: "/images/home-camp.jpg",
+    heroImage: "/images/redesign/trip-annapurna.jpg",
     content: `## Packing Light & Layering Smart
 
 Temperature swings in the Himalaya can span 25°C between sunny midday valley trails and windy high passes before dawn. Effective layering keeps your daypack light while your main duffel (carried between camps by our porters) holds evening warmth.
@@ -169,7 +169,7 @@ Temperature swings in the Himalaya can span 25°C between sunny midday valley tr
     title: "Is Nepal Safe for Trekking?",
     subtitle:
       "What travelers experience on Nepal's welcoming mountain trails, plus practical health, insurance, and solo-travel guidance.",
-    heroImage: "/images/about-himalayan-trail.jpg",
+    heroImage: "/images/redesign/about-expedition.jpg",
     content: `## Warm Hospitality Across Mountain Valleys
 
 Nepal has long been celebrated as one of Asia's most welcoming destinations for international and solo travelers alike. Outside extreme altitude weather conditions, personal safety crime along established teahouse trails is remarkably low, and rural communities extend genuine warmth under the traditional spirit of *Atithi Devo Bhava* ("the guest is welcome as a friend").
@@ -207,7 +207,7 @@ Nepal has long been celebrated as one of Asia's most welcoming destinations for 
     title: "Trip Difficulty Grades",
     subtitle:
       "Clear pacing benchmarks — Easy, Moderate, Challenging, and Strenuous — to help you pick the right trail for your fitness level.",
-    heroImage: "/images/trips/everest.jpg",
+    heroImage: "/images/redesign/trip-manaslu.jpg",
     content: `## How We Grade Every Itinerary
 
 Our trip grades reflect daily walking hours, cumulative elevation gain, pass crossings, and lodge simplicity so there are zero surprises on the trail.
@@ -254,7 +254,7 @@ Our trip grades reflect daily walking hours, cumulative elevation gain, pass cro
     title: "Nepal Visa & Permit Information",
     subtitle:
       "Simple On-Arrival tourist visa fees at Tribhuvan International Airport, required photos, and restricted-area permits.",
-    heroImage: "/images/trips/kathmandu.jpg",
+    heroImage: "/images/redesign/trip-khumbu.jpg",
     content: `## Nepal Tourist Visa On Arrival
 
 For most European, North American, Australian, and international travelers, obtaining a **Nepal Tourist Visa** on arrival at Kathmandu's Tribhuvan International Airport (TIA) is fast and straightforward. Complete your online pre-arrival form within 15 days of flying at Nepal Immigration, keep a printed or digital barcode, and pay at the airport counter.

@@ -80,10 +80,10 @@ export default function RouteLoadingIndicator() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-[10000] h-[2.5px] pointer-events-none select-none bg-[#211715]/8 overflow-hidden"
+      className="fixed top-0 left-0 right-0 z-[10000] h-[2.5px] pointer-events-none select-none bg-[#15201B]/8 overflow-hidden"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#A8432E] via-[#E8A07A] to-[#A8432E] shadow-[0_0_10px_rgba(168,67,46,0.55)] transition-all duration-75 ease-out"
+        className="h-full bg-gradient-to-r from-[#2D634E] via-[#88BFA1] to-[#2D634E] shadow-[0_0_10px_rgba(45, 99, 78,0.55)] transition-all duration-75 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

@@ -49,6 +49,7 @@ import { TripCard } from "@/components/destinations/TripCard";
 import { TripWeatherWidget } from "@/components/destinations/TripWeatherWidget";
 import { WriteReviewModal } from "@/components/destinations/WriteReviewModal";
 import CompareToggleButton from "@/components/redesign/CompareToggleButton";
+import { useStorefrontPreferences } from "@/components/redesign/StorefrontPreferencesProvider";
 import TopographicContours from "@/components/redesign/TopographicContours";
 import TripPriceDisplay from "@/components/redesign/TripPriceDisplay";
 import { getFallbackTripImage } from "@/components/redesign/types";
@@ -56,11 +57,7 @@ import LanguageSwitcher from "@/components/site/LanguageSwitcher";
 import GlassCard from "@/components/storefront/GlassCard";
 import { CATEGORIES, REGIONS } from "@/data/trips";
 import { trackViewTrip } from "@/lib/analytics";
-import {
-  formatDisplayPricesInline,
-  resolveDisplayPrices,
-  scaleCurrencyPrice,
-} from "@/lib/booking";
+import { scaleCurrencyPrice } from "@/lib/booking";
 import { REDESIGN_MEDIA, resolveMediaUrl } from "@/lib/media";
 import { resolveTripAiSummary } from "@/lib/trip-ai-summary";
 import type {
@@ -190,9 +187,9 @@ function departureStatusStyle(status: string): string {
     case "SOLD_OUT":
       return "bg-rose-600/12 text-rose-800 border-rose-600/25";
     case "CANCELLED":
-      return "bg-[#211715]/8 text-[#78655E] border-[#211715]/15";
+      return "bg-[#15201B]/8 text-[#62746A] border-[#15201B]/15";
     default:
-      return "bg-[#A8432E]/12 text-[#A8432E] border-[#A8432E]/25";
+      return "bg-[#2D634E]/12 text-[#2D634E] border-[#2D634E]/25";
   }
 }
 
@@ -211,7 +208,7 @@ function renderInlineEmphasis(text: string) {
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={idx} className="font-semibold text-[#211715]">
+        <strong key={idx} className="font-semibold text-[#15201B]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -231,9 +228,9 @@ function renderTextBlockLines(lines: string[], key: number | string) {
         {lines.map((line, lIdx) => (
           <li
             key={lIdx}
-            className="flex items-start gap-2.5 text-[15px] sm:text-[15.5px] leading-[1.68] text-[#4A3C37]"
+            className="flex items-start gap-2.5 text-[15px] sm:text-[15.5px] leading-[1.68] text-[#3A4A42]"
           >
-            <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#A8432E] shrink-0" />
+            <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#2D634E] shrink-0" />
             <span>{renderInlineEmphasis(line.replace(/^[-•]\s+/, ""))}</span>
           </li>
         ))}
@@ -244,7 +241,7 @@ function renderTextBlockLines(lines: string[], key: number | string) {
   return (
     <p
       key={key}
-      className="text-[15px] sm:text-[15.5px] leading-[1.72] text-[#4A3C37] whitespace-pre-line"
+      className="text-[15px] sm:text-[15.5px] leading-[1.72] text-[#3A4A42] whitespace-pre-line"
     >
       {renderInlineEmphasis(lines.join("\n"))}
     </p>
@@ -274,14 +271,14 @@ function renderFormattedRichText(content: string) {
           const headingEl = isH5 ? (
             <h5
               key={`${bIdx}-h`}
-              className="font-display text-[16px] font-bold text-[#211715] leading-snug pt-1.5 first:pt-0"
+              className="font-display text-[16px] font-bold text-[#15201B] leading-snug pt-1.5 first:pt-0"
             >
               {renderInlineEmphasis(headingText)}
             </h5>
           ) : (
             <h4
               key={`${bIdx}-h`}
-              className="font-display text-[17.5px] font-bold text-[#A8432E] leading-snug pt-2 first:pt-0 tracking-[-0.02em]"
+              className="font-display text-[17.5px] font-bold text-[#2D634E] leading-snug pt-2 first:pt-0 tracking-[-0.02em]"
             >
               {renderInlineEmphasis(headingText)}
             </h4>
@@ -307,11 +304,11 @@ function renderCustomSection(sec: TripCustomSectionDTO) {
     return (
       <div
         key={sec.id}
-        className="glass-sunset rounded-2xl border-l-4 border-l-[#A8432E] p-5 sm:p-6 space-y-2.5"
+        className="glass-sunset rounded-2xl border-l-4 border-l-[#2D634E] p-5 sm:p-6 space-y-2.5"
       >
-        <div className="flex items-center gap-2 pb-2.5 border-b border-[#211715]/10">
-          <Info className="h-4 w-4 text-[#A8432E] shrink-0" />
-          <h3 className="font-display text-[16.5px] font-bold text-[#211715]">
+        <div className="flex items-center gap-2 pb-2.5 border-b border-[#15201B]/10">
+          <Info className="h-4 w-4 text-[#2D634E] shrink-0" />
+          <h3 className="font-display text-[16.5px] font-bold text-[#15201B]">
             {sec.title}
           </h3>
         </div>
@@ -324,9 +321,9 @@ function renderCustomSection(sec: TripCustomSectionDTO) {
     return (
       <div
         key={sec.id}
-        className="glass-sunset rounded-2xl border-l-4 border-l-[#E8A07A] p-5 sm:p-6 space-y-2"
+        className="glass-sunset rounded-2xl border-l-4 border-l-[#88BFA1] p-5 sm:p-6 space-y-2"
       >
-        <h3 className="font-display text-[16.5px] font-bold text-[#211715]">
+        <h3 className="font-display text-[16.5px] font-bold text-[#15201B]">
           {sec.title}
         </h3>
         {renderFormattedRichText(sec.content)}
@@ -342,7 +339,7 @@ function renderCustomSection(sec: TripCustomSectionDTO) {
       >
         <div className="flex items-center gap-2 pb-2.5 border-b border-amber-700/15">
           <AlertTriangle className="h-4 w-4 text-amber-800 shrink-0" />
-          <h3 className="font-display text-[16.5px] font-bold text-[#211715]">
+          <h3 className="font-display text-[16.5px] font-bold text-[#15201B]">
             {sec.title}
           </h3>
         </div>
@@ -359,8 +356,8 @@ function renderCustomSection(sec: TripCustomSectionDTO) {
       className="rounded-2xl p-5 sm:p-6"
     >
       <div className="relative z-10 space-y-3">
-        <div className="pb-3 border-b border-[#211715]/10">
-          <h3 className="font-display text-[17.5px] font-bold text-[#211715] tracking-[-0.02em]">
+        <div className="pb-3 border-b border-[#15201B]/10">
+          <h3 className="font-display text-[17.5px] font-bold text-[#15201B] tracking-[-0.02em]">
             {sec.title}
           </h3>
         </div>
@@ -452,16 +449,38 @@ export function TripDetailView({
     return sum / trip.reviews.length;
   }, [trip.reviews]);
 
-  const heroDisplayPrices = useMemo(
-    () =>
-      resolveDisplayPrices({
-        priceNpr: trip.price,
-        priceUsd: trip.priceUsd,
-        priceEur: trip.priceEur,
-        mode: trip.priceCurrencyDisplay,
-      }),
-    [trip.price, trip.priceUsd, trip.priceEur, trip.priceCurrencyDisplay]
-  );
+  const { resolvePrice } = useStorefrontPreferences();
+
+  const formatScaledTripAmount = (
+    overrideNpr: number,
+    explicitUsd?: number | null,
+    explicitEur?: number | null
+  ): string => {
+    const ratio =
+      trip.price > 0 && overrideNpr !== trip.price
+        ? overrideNpr / trip.price
+        : 1;
+    const scaledManual =
+      ratio === 1 || !trip.currencyPrices
+        ? trip.currencyPrices
+        : Object.fromEntries(
+            Object.entries(trip.currencyPrices).map(([k, v]) => [
+              k,
+              Math.max(1, Math.round(v * ratio)),
+            ])
+          );
+    return resolvePrice({
+      price: overrideNpr,
+      priceUsd:
+        explicitUsd ??
+        scaleCurrencyPrice(trip.price, overrideNpr, trip.priceUsd),
+      priceEur:
+        explicitEur ??
+        scaleCurrencyPrice(trip.price, overrideNpr, trip.priceEur),
+      currencyPrices: scaledManual,
+      priceDisplayMode: trip.priceDisplayMode,
+    }).formatted;
+  };
 
   const overviewCustomSections = useMemo(
     () =>
@@ -715,13 +734,13 @@ export function TripDetailView({
   };
 
   return (
-    <div className="min-h-screen bg-[#F4E9E0] text-[#211715] font-sans">
+    <div className="min-h-screen bg-[#ECF0EB] text-[#15201B] font-sans">
       {/* 1. FULL-BLEED TWILIGHT / DUSK MOUNTAIN HERO */}
       <section
         id="gallery-top"
-        className="relative overflow-hidden pt-28 md:pt-32 pb-12 text-[#F5EDE4]"
+        className="relative overflow-hidden pt-28 md:pt-32 pb-12 text-[#F1F5F2]"
         style={{
-          background: "linear-gradient(180deg, #2B1817 0%, #1E1315 100%)",
+          background: "linear-gradient(180deg, #162620 0%, #111C18 100%)",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -734,7 +753,7 @@ export function TripDetailView({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(43,24,23,0.68) 0%, rgba(30,19,21,0.78) 54%, rgba(30,19,21,0.96) 100%)",
+              "linear-gradient(180deg, rgba(22, 38, 32,0.68) 0%, rgba(17, 28, 24,0.78) 54%, rgba(17, 28, 24,0.96) 100%)",
           }}
         />
         <div
@@ -742,7 +761,7 @@ export function TripDetailView({
           className="pointer-events-none absolute -bottom-24 left-1/2 h-[320px] w-[760px] -translate-x-1/2 rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(ellipse, rgba(232, 160, 122, 0.25) 0%, rgba(232, 160, 122, 0) 70%)",
+              "radial-gradient(ellipse, rgba(136, 191, 161, 0.25) 0%, rgba(136, 191, 161, 0) 70%)",
           }}
         />
 
@@ -751,15 +770,15 @@ export function TripDetailView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav
               aria-label="Breadcrumb"
-              className="text-[12px] font-medium flex flex-wrap items-center gap-2 text-[#CBB9B0]"
+              className="text-[12px] font-medium flex flex-wrap items-center gap-2 text-[#B5C4BC]"
             >
-              <Link href="/" className="hover:text-[#E8A07A] transition-colors">
+              <Link href="/" className="hover:text-[#88BFA1] transition-colors">
                 Home
               </Link>
               <span className="opacity-40">/</span>
               <Link
                 href="/destinations"
-                className="hover:text-[#E8A07A] transition-colors"
+                className="hover:text-[#88BFA1] transition-colors"
               >
                 Destinations
               </Link>
@@ -768,7 +787,7 @@ export function TripDetailView({
                 href={`/destinations/country/${encodeURIComponent(
                   trip.country
                 )}`}
-                className="hover:text-[#E8A07A] transition-colors"
+                className="hover:text-[#88BFA1] transition-colors"
               >
                 {countryLabel}
               </Link>
@@ -778,7 +797,7 @@ export function TripDetailView({
                   href={`/destinations/region/${encodeURIComponent(
                     trip.region
                   )}`}
-                  className="text-[#E8A07A] font-semibold hover:underline"
+                  className="text-[#88BFA1] font-semibold hover:underline"
                 >
                   {formatSlugLabel(trip.region, "region")}
                 </Link>
@@ -787,7 +806,7 @@ export function TripDetailView({
                   href={`/destinations/category/${encodeURIComponent(
                     primaryCategorySlug
                   )}`}
-                  className="text-[#E8A07A] font-semibold hover:underline"
+                  className="text-[#88BFA1] font-semibold hover:underline"
                 >
                   {activityLabel}
                 </Link>
@@ -798,11 +817,11 @@ export function TripDetailView({
               {avgRating !== null && (
                 <a
                   href="#reviews"
-                  className="glass-dusk inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#F5EDE4] hover:border-[#E8A07A]/50 transition-colors"
+                  className="glass-dusk inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#F1F5F2] hover:border-[#88BFA1]/50 transition-colors"
                 >
-                  <Star className="h-3.5 w-3.5 fill-[#E8A07A] text-[#E8A07A]" />
+                  <Star className="h-3.5 w-3.5 fill-[#88BFA1] text-[#88BFA1]" />
                   <span className="tabular-meta">{avgRating.toFixed(1)}</span>
-                  <span className="font-normal text-[#CBB9B0]">
+                  <span className="font-normal text-[#B5C4BC]">
                     ({trip.reviews.length}{" "}
                     {trip.reviews.length === 1 ? "review" : "reviews"})
                   </span>
@@ -818,9 +837,9 @@ export function TripDetailView({
               <button
                 type="button"
                 onClick={() => setLightboxIndex(0)}
-                className="glass-dusk inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#F5EDE4] hover:bg-white/15 transition-colors cursor-pointer"
+                className="glass-dusk inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#F1F5F2] hover:bg-white/15 transition-colors cursor-pointer"
               >
-                <Camera className="h-3.5 w-3.5 text-[#E8A07A]" />
+                <Camera className="h-3.5 w-3.5 text-[#88BFA1]" />
                 <span>All Photos ({allPhotos.length})</span>
               </button>
             </div>
@@ -829,22 +848,22 @@ export function TripDetailView({
           {/* Title & Tagline */}
           <div className="max-w-3xl space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="glass-dusk inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#E8A07A]">
+              <span className="glass-dusk inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#88BFA1]">
                 <MapPin className="h-3.5 w-3.5" />
                 {trip.area}
               </span>
               {trip.badge && (
-                <span className="inline-flex items-center rounded-full bg-[#A8432E] px-3 py-1 text-[11px] font-semibold text-[#FFF8F2]">
+                <span className="inline-flex items-center rounded-full bg-[#2D634E] px-3 py-1 text-[11px] font-semibold text-[#F7FAF7]">
                   {trip.badge}
                 </span>
               )}
             </div>
 
-            <h1 className="font-display text-[clamp(2rem,4vw,3.1rem)] font-bold text-[#F5EDE4] tracking-[-0.03em] leading-[1.06]">
+            <h1 className="font-display text-[clamp(2rem,4vw,3.1rem)] font-bold text-[#F1F5F2] tracking-[-0.03em] leading-[1.06]">
               {trip.name}
             </h1>
 
-            <p className="max-w-2xl text-[15.5px] sm:text-[16.5px] text-[#F5EDE4]/82 leading-[1.68]">
+            <p className="max-w-2xl text-[15.5px] sm:text-[16.5px] text-[#F1F5F2]/82 leading-[1.68]">
               {trip.tagline}
             </p>
           </div>
@@ -852,31 +871,31 @@ export function TripDetailView({
           {/* Quick Stats Liquid Glass Strip */}
           <div className="glass-dusk rounded-2xl grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/12">
             <div className="px-4 py-3.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#CBB9B0]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B5C4BC]">
                 Duration
               </p>
-              <p className="font-display tabular-meta text-[18px] font-bold text-[#F5EDE4] mt-0.5">
+              <p className="font-display tabular-meta text-[18px] font-bold text-[#F1F5F2] mt-0.5">
                 {trip.days} {trip.days === 1 ? "Day" : "Days"}
               </p>
             </div>
             <div className="px-4 py-3.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#CBB9B0]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B5C4BC]">
                 Max Altitude
               </p>
-              <p className="font-display tabular-meta text-[18px] font-bold text-[#F5EDE4] mt-0.5">
+              <p className="font-display tabular-meta text-[18px] font-bold text-[#F1F5F2] mt-0.5">
                 {trip.maxAltitude.toLocaleString("en-US")} m
               </p>
             </div>
             <div className="px-4 py-3.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#CBB9B0]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B5C4BC]">
                 Difficulty
               </p>
-              <p className="font-display text-[18px] font-bold text-[#F5EDE4] mt-0.5 truncate">
+              <p className="font-display text-[18px] font-bold text-[#F1F5F2] mt-0.5 truncate">
                 {trip.difficulty}
               </p>
             </div>
             <div className="px-4 py-3.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#CBB9B0]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B5C4BC]">
                 {trip.priceDisplayMode === "HIDDEN"
                   ? "Pricing"
                   : trip.priceDisplayMode === "STARTING_FROM"
@@ -885,7 +904,7 @@ export function TripDetailView({
               </p>
               <div className="mt-0.5">
                 {trip.priceDisplayMode === "HIDDEN" ? (
-                  <p className="font-display tabular-meta text-[18px] font-bold text-[#E8A07A] truncate">
+                  <p className="font-display tabular-meta text-[18px] font-bold text-[#88BFA1] truncate">
                     On Request
                   </p>
                 ) : (
@@ -893,7 +912,7 @@ export function TripDetailView({
                     trip={trip}
                     variant="dusk"
                     showInlineSwitcher={true}
-                    priceClassName="font-display tabular-meta text-[18px] font-bold text-[#E8A07A]"
+                    priceClassName="font-display tabular-meta text-[18px] font-bold text-[#88BFA1]"
                   />
                 )}
               </div>
@@ -905,14 +924,14 @@ export function TripDetailView({
       {/* GALLERY LIGHTBOX MODAL */}
       {lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1E1315]/95 p-4 backdrop-blur-xl"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#111C18]/95 p-4 backdrop-blur-xl"
           onClick={() => setLightboxIndex(null)}
         >
           <button
             type="button"
             aria-label="Close gallery"
             onClick={() => setLightboxIndex(null)}
-            className="absolute right-5 top-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#A8432E] hover:border-[#A8432E] transition-colors cursor-pointer"
+            className="absolute right-5 top-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#2D634E] hover:border-[#2D634E] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -928,7 +947,7 @@ export function TripDetailView({
                     (lightboxIndex - 1 + allPhotos.length) % allPhotos.length
                   );
                 }}
-                className="absolute left-4 sm:left-8 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#A8432E] hover:border-[#A8432E] transition-colors cursor-pointer"
+                className="absolute left-4 sm:left-8 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#2D634E] hover:border-[#2D634E] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -939,7 +958,7 @@ export function TripDetailView({
                   e.stopPropagation();
                   setLightboxIndex((lightboxIndex + 1) % allPhotos.length);
                 }}
-                className="absolute right-4 sm:right-8 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#A8432E] hover:border-[#A8432E] transition-colors cursor-pointer"
+                className="absolute right-4 sm:right-8 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#2D634E] hover:border-[#2D634E] transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -957,9 +976,9 @@ export function TripDetailView({
               className="max-h-[72vh] w-auto max-w-full rounded-2xl border border-white/15 object-contain shadow-2xl"
             />
 
-            <div className="flex items-center justify-between w-full max-w-lg px-2 text-xs text-[#F5EDE4]/85">
+            <div className="flex items-center justify-between w-full max-w-lg px-2 text-xs text-[#F1F5F2]/85">
               <span className="truncate font-medium">{trip.name}</span>
-              <span className="tabular-meta text-[#E8A07A] font-semibold shrink-0">
+              <span className="tabular-meta text-[#88BFA1] font-semibold shrink-0">
                 Photo {lightboxIndex + 1} of {allPhotos.length}
               </span>
             </div>
@@ -973,7 +992,7 @@ export function TripDetailView({
                     onClick={() => setLightboxIndex(idx)}
                     className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition-all cursor-pointer ${
                       idx === lightboxIndex
-                        ? "border-[#E8A07A] scale-105"
+                        ? "border-[#88BFA1] scale-105"
                         : "border-white/15 opacity-55 hover:opacity-100"
                     }`}
                   >
@@ -994,14 +1013,14 @@ export function TripDetailView({
       {/* ROUTE MAP LIGHTBOX MODAL */}
       {mapLightboxOpen && resolvedMapImage && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1E1315]/95 p-4 backdrop-blur-xl"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#111C18]/95 p-4 backdrop-blur-xl"
           onClick={() => setMapLightboxOpen(false)}
         >
           <button
             type="button"
             aria-label="Close map"
             onClick={() => setMapLightboxOpen(false)}
-            className="absolute right-5 top-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#A8432E] hover:border-[#A8432E] transition-colors cursor-pointer"
+            className="absolute right-5 top-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#2D634E] hover:border-[#2D634E] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -1016,7 +1035,7 @@ export function TripDetailView({
               alt={`${trip.name} route map`}
               className="max-h-[82vh] w-auto max-w-full rounded-2xl border border-white/15 bg-white object-contain shadow-2xl"
             />
-            <p className="text-xs font-medium text-[#F5EDE4]/85">
+            <p className="text-xs font-medium text-[#F1F5F2]/85">
               {trip.name} — Trail &amp; Altitude Map
             </p>
           </div>
@@ -1026,14 +1045,14 @@ export function TripDetailView({
       {/* DAY PHOTO LIGHTBOX MODAL */}
       {activeDayImage && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1E1315]/95 p-4 backdrop-blur-xl"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#111C18]/95 p-4 backdrop-blur-xl"
           onClick={() => setActiveDayImage(null)}
         >
           <button
             type="button"
             aria-label="Close day photo"
             onClick={() => setActiveDayImage(null)}
-            className="absolute right-5 top-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#A8432E] hover:border-[#A8432E] transition-colors cursor-pointer"
+            className="absolute right-5 top-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#2D634E] hover:border-[#2D634E] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -1048,7 +1067,7 @@ export function TripDetailView({
               alt={activeDayImage.caption}
               className="max-h-[82vh] w-auto max-w-full rounded-2xl border border-white/15 bg-white object-contain shadow-2xl"
             />
-            <p className="text-xs sm:text-sm font-medium text-[#F5EDE4]/90 text-center">
+            <p className="text-xs sm:text-sm font-medium text-[#F1F5F2]/90 text-center">
               {activeDayImage.caption}
             </p>
           </div>
@@ -1056,7 +1075,7 @@ export function TripDetailView({
       )}
 
       {/* 2. STICKY LIQUID GLASS SECTION JUMP BAR */}
-      <div className="sticky top-0 z-40 border-b border-white/75 bg-[#F4E9E0]/92 backdrop-blur-xl shadow-[0_8px_24px_-12px_rgba(33,23,21,0.14)]">
+      <div className="sticky top-0 z-40 border-b border-white/75 bg-[#ECF0EB]/92 backdrop-blur-xl shadow-[0_8px_24px_-12px_rgba(21, 32, 27,0.14)]">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 min-[1360px]:gap-4 px-5 sm:px-6 lg:px-8">
           <div
             data-trip-section-nav="true"
@@ -1098,8 +1117,8 @@ export function TripDetailView({
                   }}
                   className={`inline-flex items-center gap-1 min-[1360px]:gap-1.5 whitespace-nowrap rounded-full px-2 min-[1360px]:px-2.5 py-1.5 text-[13px] font-medium transition-all ${
                     isActive
-                      ? "bg-[#A8432E] text-[#FFF8F2] font-semibold shadow-xs"
-                      : "text-[#4A3C37] hover:bg-white/65 hover:text-[#211715]"
+                      ? "bg-[#2D634E] text-[#F7FAF7] font-semibold shadow-xs"
+                      : "text-[#3A4A42] hover:bg-white/65 hover:text-[#15201B]"
                   }`}
                 >
                   <NavIcon className="h-3 w-3 min-[1360px]:h-3.5 min-[1360px]:w-3.5 shrink-0 opacity-85" />
@@ -1115,7 +1134,7 @@ export function TripDetailView({
             </div>
             <a
               href="#book"
-              className="whitespace-nowrap rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-3.5 py-1.5 text-xs font-semibold text-[#FFF8F2] lg:hidden transition-colors"
+              className="whitespace-nowrap rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-3.5 py-1.5 text-xs font-semibold text-[#F7FAF7] lg:hidden transition-colors"
             >
               Book Now
             </a>
@@ -1146,7 +1165,7 @@ export function TripDetailView({
                       key={`${src}-${idx}`}
                       type="button"
                       onClick={() => setLightboxIndex(idx)}
-                      className="relative h-full w-full overflow-hidden group cursor-pointer bg-[#2B1817]"
+                      className="relative h-full w-full overflow-hidden group cursor-pointer bg-[#162620]"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -1155,9 +1174,9 @@ export function TripDetailView({
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       {idx === 3 && heroExtraCount > 0 && (
-                        <span className="absolute inset-0 bg-[#1E1315]/55 flex items-center justify-center">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E1315]/75 border border-white/25 px-3 py-1 text-xs font-semibold text-[#F5EDE4] backdrop-blur-md">
-                            <Images className="h-3.5 w-3.5 text-[#E8A07A]" />
+                        <span className="absolute inset-0 bg-[#111C18]/55 flex items-center justify-center">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111C18]/75 border border-white/25 px-3 py-1 text-xs font-semibold text-[#F1F5F2] backdrop-blur-md">
+                            <Images className="h-3.5 w-3.5 text-[#88BFA1]" />
                             <span>+{heroExtraCount} photos</span>
                           </span>
                         </span>
@@ -1176,40 +1195,40 @@ export function TripDetailView({
                 className="rounded-3xl p-6 sm:p-7"
               >
                 <div className="relative z-10 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#211715]/10">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#15201B]/10">
                     <div className="flex items-center gap-2.5">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#A8432E]/12 border border-[#A8432E]/25 text-[#A8432E]">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#2D634E]/12 border border-[#2D634E]/25 text-[#2D634E]">
                         <Sparkles className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                        <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                           AI Package Summary
                         </p>
-                        <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715] mt-0.5 leading-tight">
+                        <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B] mt-0.5 leading-tight">
                           AI Summary
                         </h2>
                       </div>
                     </div>
-                    <span className="rounded-full border border-white/80 bg-white/60 px-3 py-1 text-[12px] font-semibold text-[#4A3C37]">
+                    <span className="rounded-full border border-white/80 bg-white/60 px-3 py-1 text-[12px] font-semibold text-[#3A4A42]">
                       {trip.area}
                     </span>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="tabular-meta inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12px] font-semibold text-[#211715]">
-                      <Clock className="h-3.5 w-3.5 text-[#A8432E]" />
+                    <span className="tabular-meta inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12px] font-semibold text-[#15201B]">
+                      <Clock className="h-3.5 w-3.5 text-[#2D634E]" />
                       {trip.days} {trip.days === 1 ? "Day" : "Days"}
                     </span>
-                    <span className="tabular-meta inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12px] font-semibold text-[#211715]">
-                      <Mountain className="h-3.5 w-3.5 text-[#A8432E]" />
+                    <span className="tabular-meta inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12px] font-semibold text-[#15201B]">
+                      <Mountain className="h-3.5 w-3.5 text-[#2D634E]" />
                       {trip.maxAltitude.toLocaleString("en-US")} m Max
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12px] font-semibold text-[#211715]">
-                      <Gauge className="h-3.5 w-3.5 text-[#A8432E]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12px] font-semibold text-[#15201B]">
+                      <Gauge className="h-3.5 w-3.5 text-[#2D634E]" />
                       {trip.difficulty}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12px] font-semibold text-[#211715]">
-                      <Sun className="h-3.5 w-3.5 text-[#A8432E]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12px] font-semibold text-[#15201B]">
+                      <Sun className="h-3.5 w-3.5 text-[#2D634E]" />
                       {seasonsSummary}
                     </span>
                   </div>
@@ -1227,11 +1246,11 @@ export function TripDetailView({
                 className="rounded-3xl p-6 sm:p-7"
               >
                 <div className="relative z-10 space-y-4">
-                  <div className="pb-3 border-b border-[#211715]/10">
-                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                  <div className="pb-3 border-b border-[#15201B]/10">
+                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                       Key Specifications
                     </p>
-                    <h2 className="font-display text-[20.5px] font-bold tracking-[-0.02em] text-[#211715] mt-0.5">
+                    <h2 className="font-display text-[20.5px] font-bold tracking-[-0.02em] text-[#15201B] mt-0.5">
                       Trip Facts &amp; Live Conditions
                     </h2>
                   </div>
@@ -1242,14 +1261,14 @@ export function TripDetailView({
                         key={fact.label}
                         className="flex items-start gap-2.5 min-w-0"
                       >
-                        <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/70 border border-white/85 text-[#A8432E]">
+                        <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/70 border border-white/85 text-[#2D634E]">
                           <fact.icon className="h-3.5 w-3.5" />
                         </div>
                         <div className="min-w-0">
-                          <dt className="text-[12.5px] font-medium text-[#78655E] leading-snug">
+                          <dt className="text-[12.5px] font-medium text-[#62746A] leading-snug">
                             {fact.label}
                           </dt>
-                          <dd className="tabular-meta mt-0.5 text-[14.5px] font-semibold text-[#211715] leading-snug break-words">
+                          <dd className="tabular-meta mt-0.5 text-[14.5px] font-semibold text-[#15201B] leading-snug break-words">
                             {fact.value}
                           </dd>
                         </div>
@@ -1278,9 +1297,9 @@ export function TripDetailView({
                   className="rounded-3xl p-6 sm:p-7"
                 >
                   <div className="relative z-10 space-y-4">
-                    <div className="flex items-center gap-2.5 pb-3.5 border-b border-[#211715]/10">
-                      <Sparkles className="h-4.5 w-4.5 text-[#A8432E] shrink-0" />
-                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                    <div className="flex items-center gap-2.5 pb-3.5 border-b border-[#15201B]/10">
+                      <Sparkles className="h-4.5 w-4.5 text-[#2D634E] shrink-0" />
+                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                         Trip Highlights
                       </h2>
                     </div>
@@ -1293,13 +1312,13 @@ export function TripDetailView({
                             key={`${h}-${i}`}
                             className="flex items-start gap-3"
                           >
-                            <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#A8432E]/12 text-[#A8432E]">
+                            <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#2D634E]/12 text-[#2D634E]">
                               <Check className="h-3 w-3" />
                             </span>
-                            <p className="text-[15px] leading-[1.65] text-[#4A3C37]">
+                            <p className="text-[15px] leading-[1.65] text-[#3A4A42]">
                               {parts.title ? (
                                 <>
-                                  <strong className="font-semibold text-[#211715]">
+                                  <strong className="font-semibold text-[#15201B]">
                                     {parts.title}:
                                   </strong>{" "}
                                   {parts.body}
@@ -1325,16 +1344,16 @@ export function TripDetailView({
                 className="rounded-3xl p-6 sm:p-7"
               >
                 <div className="relative z-10 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#211715]/10">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#15201B]/10">
                     <div>
-                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                         Expedition Briefing
                       </p>
-                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715] mt-0.5">
+                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B] mt-0.5">
                         Overview
                       </h2>
                     </div>
-                    <span className="rounded-full border border-white/80 bg-white/60 px-3 py-1 text-[12px] font-semibold text-[#4A3C37]">
+                    <span className="rounded-full border border-white/80 bg-white/60 px-3 py-1 text-[12px] font-semibold text-[#3A4A42]">
                       {trip.area}
                     </span>
                   </div>
@@ -1356,14 +1375,14 @@ export function TripDetailView({
                   className="rounded-3xl p-6 sm:p-7"
                 >
                   <div className="relative z-10 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#211715]/10">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#15201B]/10">
                       <div className="flex items-center gap-2.5">
-                        <Mountain className="h-4.5 w-4.5 text-[#A8432E] shrink-0" />
-                        <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                        <Mountain className="h-4.5 w-4.5 text-[#2D634E] shrink-0" />
+                        <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                           Day-to-Day Short Itinerary
                         </h2>
                       </div>
-                      <span className="tabular-meta rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12.5px] font-semibold text-[#A8432E]">
+                      <span className="tabular-meta rounded-full border border-white/80 bg-white/65 px-3 py-1 text-[12.5px] font-semibold text-[#2D634E]">
                         {trip.itinerary.length}{" "}
                         {trip.itinerary.length === 1 ? "stage" : "days"}
                       </span>
@@ -1375,20 +1394,20 @@ export function TripDetailView({
                           key={`short-${d.day}-${idx}`}
                           type="button"
                           onClick={() => jumpToDetailedDay(idx)}
-                          className="w-full text-left rounded-xl border border-white/80 bg-white/50 hover:bg-white/85 hover:border-[#A8432E]/35 transition-all px-4 py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)_88px_86px] items-center gap-1.5 sm:gap-0 cursor-pointer"
+                          className="w-full text-left rounded-xl border border-white/80 bg-white/50 hover:bg-white/85 hover:border-[#2D634E]/35 transition-all px-4 py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)_88px_86px] items-center gap-1.5 sm:gap-0 cursor-pointer"
                         >
-                          <span className="tabular-meta text-[13px] font-bold text-[#A8432E] sm:pr-3 sm:border-r sm:border-[#211715]/10">
+                          <span className="tabular-meta text-[13px] font-bold text-[#2D634E] sm:pr-3 sm:border-r sm:border-[#15201B]/10">
                             {formatPaddedStageLabel(d.day, unit)}
                           </span>
-                          <span className="text-[14px] font-semibold text-[#211715] sm:px-3.5 leading-snug">
+                          <span className="text-[14px] font-semibold text-[#15201B] sm:px-3.5 leading-snug">
                             {d.title}
                           </span>
-                          <span className="tabular-meta text-[12.5px] font-medium text-[#78655E] sm:px-3 sm:border-l sm:border-[#211715]/10">
+                          <span className="tabular-meta text-[12.5px] font-medium text-[#62746A] sm:px-3 sm:border-l sm:border-[#15201B]/10">
                             {d.altitude > 0
                               ? `${d.altitude.toLocaleString("en-US")}m`
                               : "—"}
                           </span>
-                          <span className="tabular-meta text-[12.5px] font-medium text-[#78655E] sm:pl-3 sm:border-l sm:border-[#211715]/10">
+                          <span className="tabular-meta text-[12.5px] font-medium text-[#62746A] sm:pl-3 sm:border-l sm:border-[#15201B]/10">
                             {d.durationHrs?.trim() || "—"}
                           </span>
                         </button>
@@ -1407,14 +1426,14 @@ export function TripDetailView({
                   className="rounded-3xl p-6 sm:p-7"
                 >
                   <div className="relative z-10 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#211715]/10">
-                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#15201B]/10">
+                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                         Detailed Itinerary
                       </h2>
                       <button
                         type="button"
                         onClick={toggleAllDays}
-                        className="rounded-full border border-white/80 bg-white/65 hover:border-[#A8432E]/45 hover:text-[#A8432E] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#4A3C37] transition-colors cursor-pointer"
+                        className="rounded-full border border-white/80 bg-white/65 hover:border-[#2D634E]/45 hover:text-[#2D634E] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#3A4A42] transition-colors cursor-pointer"
                       >
                         {allDaysExpanded ? "Collapse All" : "Expand All"}
                       </button>
@@ -1507,7 +1526,7 @@ export function TripDetailView({
                             id={`detailed-day-${idx}`}
                             className={`scroll-mt-20 rounded-2xl border transition-all ${
                               isOpen
-                                ? "border-[#A8432E]/30 bg-white/75 shadow-xs"
+                                ? "border-[#2D634E]/30 bg-white/75 shadow-xs"
                                 : "border-white/80 bg-white/45 hover:bg-white/70"
                             }`}
                           >
@@ -1521,26 +1540,26 @@ export function TripDetailView({
                                 <span
                                   className={`tabular-meta rounded-full px-2.5 py-0.5 text-[11.5px] font-bold shrink-0 ${
                                     isPeak
-                                      ? "bg-[#A8432E] text-[#FFF8F2]"
-                                      : "bg-[#A8432E]/12 text-[#A8432E]"
+                                      ? "bg-[#2D634E] text-[#F7FAF7]"
+                                      : "bg-[#2D634E]/12 text-[#2D634E]"
                                   }`}
                                 >
                                   {formatPaddedStageLabel(d.day, unit)}
                                 </span>
-                                <h3 className="font-display text-[16px] font-bold text-[#211715] leading-snug">
+                                <h3 className="font-display text-[16px] font-bold text-[#15201B] leading-snug">
                                   {d.title}
                                 </h3>
                               </div>
 
                               <ChevronDown
-                                className={`h-4 w-4 shrink-0 text-[#78655E] transition-transform duration-200 ${
-                                  isOpen ? "rotate-180 text-[#A8432E]" : ""
+                                className={`h-4 w-4 shrink-0 text-[#62746A] transition-transform duration-200 ${
+                                  isOpen ? "rotate-180 text-[#2D634E]" : ""
                                 }`}
                               />
                             </button>
 
                             {isOpen && (
-                              <div className="px-4 pb-5 pt-3 border-t border-[#211715]/8 space-y-3.5">
+                              <div className="px-4 pb-5 pt-3 border-t border-[#15201B]/8 space-y-3.5">
                                 {guideLabelText &&
                                   (guideHref ? (
                                     isExternalGuide ? (
@@ -1548,7 +1567,7 @@ export function TripDetailView({
                                         href={guideHref}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#A8432E]/25 bg-[#A8432E]/8 px-3 py-1 text-[12px] font-semibold text-[#A8432E] hover:bg-[#A8432E]/15 transition-colors"
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#2D634E]/25 bg-[#2D634E]/8 px-3 py-1 text-[12px] font-semibold text-[#2D634E] hover:bg-[#2D634E]/15 transition-colors"
                                       >
                                         <Info className="h-3 w-3 shrink-0" />
                                         <span>{guideLabelText}</span>
@@ -1557,7 +1576,7 @@ export function TripDetailView({
                                     ) : (
                                       <Link
                                         href={guideHref}
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#A8432E]/25 bg-[#A8432E]/8 px-3 py-1 text-[12px] font-semibold text-[#A8432E] hover:bg-[#A8432E]/15 transition-colors"
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#2D634E]/25 bg-[#2D634E]/8 px-3 py-1 text-[12px] font-semibold text-[#2D634E] hover:bg-[#2D634E]/15 transition-colors"
                                       >
                                         <Info className="h-3 w-3 shrink-0" />
                                         <span>{guideLabelText}</span>
@@ -1565,27 +1584,27 @@ export function TripDetailView({
                                       </Link>
                                     )
                                   ) : (
-                                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#A8432E]/25 bg-[#A8432E]/8 px-3 py-1 text-[12px] font-semibold text-[#A8432E]">
+                                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#2D634E]/25 bg-[#2D634E]/8 px-3 py-1 text-[12px] font-semibold text-[#2D634E]">
                                       <Info className="h-3 w-3 shrink-0" />
                                       <span>{guideLabelText}</span>
                                     </div>
                                   ))}
 
                                 {daySpecs.length > 0 && (
-                                  <div className="border-y border-[#211715]/8 py-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                  <div className="border-y border-[#15201B]/8 py-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
                                     {daySpecs.map((spec) => (
                                       <div
                                         key={spec.label}
                                         className="flex items-center gap-2.5 min-w-0"
                                       >
-                                        <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/80 border border-white text-[#A8432E]">
+                                        <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/80 border border-white text-[#2D634E]">
                                           <spec.icon className="h-3.5 w-3.5" />
                                         </div>
                                         <div className="min-w-0">
-                                          <p className="text-[11.5px] font-semibold text-[#78655E] leading-tight">
+                                          <p className="text-[11.5px] font-semibold text-[#62746A] leading-tight">
                                             {spec.label}
                                           </p>
-                                          <p className="tabular-meta text-[14px] font-semibold text-[#211715] leading-snug mt-0.5 break-words">
+                                          <p className="tabular-meta text-[14px] font-semibold text-[#15201B] leading-snug mt-0.5 break-words">
                                             {spec.value}
                                           </p>
                                         </div>
@@ -1597,7 +1616,7 @@ export function TripDetailView({
                                 {d.note ? (
                                   renderFormattedRichText(d.note)
                                 ) : (
-                                  <p className="text-[14.5px] text-[#4A3C37] leading-relaxed">
+                                  <p className="text-[14.5px] text-[#3A4A42] leading-relaxed">
                                     Guided stage following our acclimatization
                                     schedule along {trip.area}.
                                   </p>
@@ -1648,11 +1667,11 @@ export function TripDetailView({
                   className="rounded-3xl p-6 sm:p-7"
                 >
                   <div className="relative z-10 space-y-4">
-                    <div className="flex items-center gap-2.5 pb-3.5 border-b border-[#211715]/10">
+                    <div className="flex items-center gap-2.5 pb-3.5 border-b border-[#15201B]/10">
                       <span className="grid h-7 w-7 place-items-center rounded-full bg-emerald-700 text-white shrink-0">
                         <Check className="h-4 w-4" />
                       </span>
-                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                         What&apos;s Included
                       </h2>
                     </div>
@@ -1664,20 +1683,20 @@ export function TripDetailView({
                             key={grp.id}
                             className="rounded-2xl border border-white/80 bg-white/50 p-4 space-y-2.5"
                           >
-                            <div className="flex items-center gap-2.5 border-b border-[#211715]/8 pb-2">
+                            <div className="flex items-center gap-2.5 border-b border-[#15201B]/8 pb-2">
                               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald-700/12 text-emerald-800">
                                 <ServiceGroupIcon
                                   icon={grp.icon}
                                   className="h-3.5 w-3.5"
                                 />
                               </span>
-                              <h3 className="font-display text-[15.5px] font-bold text-[#211715]">
+                              <h3 className="font-display text-[15.5px] font-bold text-[#15201B]">
                                 {grp.title}
                               </h3>
                             </div>
 
                             {grp.subtitle && (
-                              <p className="text-[12.5px] font-medium text-[#78655E]">
+                              <p className="text-[12.5px] font-medium text-[#62746A]">
                                 {grp.subtitle}
                               </p>
                             )}
@@ -1686,7 +1705,7 @@ export function TripDetailView({
                               {grp.items.map((item, idx) => (
                                 <li
                                   key={`${grp.id}-${idx}`}
-                                  className="flex items-start gap-2 text-[14.5px] text-[#4A3C37] leading-relaxed"
+                                  className="flex items-start gap-2 text-[14.5px] text-[#3A4A42] leading-relaxed"
                                 >
                                   <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-700" />
                                   <span>{item}</span>
@@ -1701,7 +1720,7 @@ export function TripDetailView({
                         {trip.includes.map((x, idx) => (
                           <li
                             key={`${x}-${idx}`}
-                            className="flex items-start gap-2 text-[14.5px] text-[#4A3C37] leading-relaxed"
+                            className="flex items-start gap-2 text-[14.5px] text-[#3A4A42] leading-relaxed"
                           >
                             <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-700" />
                             <span>{x}</span>
@@ -1723,11 +1742,11 @@ export function TripDetailView({
                   className="rounded-3xl p-6 sm:p-7"
                 >
                   <div className="relative z-10 space-y-4">
-                    <div className="flex items-center gap-2.5 pb-3.5 border-b border-[#211715]/10">
-                      <span className="grid h-7 w-7 place-items-center rounded-full bg-[#A8432E]/12 border border-[#A8432E]/25 text-[#A8432E] shrink-0">
+                    <div className="flex items-center gap-2.5 pb-3.5 border-b border-[#15201B]/10">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-[#2D634E]/12 border border-[#2D634E]/25 text-[#2D634E] shrink-0">
                         <X className="h-4 w-4" />
                       </span>
-                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                         What&apos;s Excluded
                       </h2>
                     </div>
@@ -1737,13 +1756,13 @@ export function TripDetailView({
                         {trip.excludeGroups.map((grp) => (
                           <div
                             key={grp.id}
-                            className="border-l-2 border-[#A8432E]/30 pl-4 space-y-2"
+                            className="border-l-2 border-[#2D634E]/30 pl-4 space-y-2"
                           >
-                            <h3 className="font-display text-[15.5px] font-bold text-[#211715]">
+                            <h3 className="font-display text-[15.5px] font-bold text-[#15201B]">
                               {grp.title}
                             </h3>
                             {grp.subtitle && (
-                              <p className="text-[12.5px] font-medium text-[#78655E]">
+                              <p className="text-[12.5px] font-medium text-[#62746A]">
                                 {grp.subtitle}
                               </p>
                             )}
@@ -1751,9 +1770,9 @@ export function TripDetailView({
                               {grp.items.map((item, idx) => (
                                 <li
                                   key={`${grp.id}-${idx}`}
-                                  className="flex items-start gap-2 text-[14.5px] text-[#4A3C37] leading-relaxed"
+                                  className="flex items-start gap-2 text-[14.5px] text-[#3A4A42] leading-relaxed"
                                 >
-                                  <X className="mt-1 h-3.5 w-3.5 shrink-0 text-[#A8432E]" />
+                                  <X className="mt-1 h-3.5 w-3.5 shrink-0 text-[#2D634E]" />
                                   <span>{item}</span>
                                 </li>
                               ))}
@@ -1766,9 +1785,9 @@ export function TripDetailView({
                         {trip.excludes.map((x, idx) => (
                           <li
                             key={`${x}-${idx}`}
-                            className="flex items-start gap-2 text-[14.5px] text-[#4A3C37] leading-relaxed"
+                            className="flex items-start gap-2 text-[14.5px] text-[#3A4A42] leading-relaxed"
                           >
-                            <X className="mt-1 h-3.5 w-3.5 shrink-0 text-[#A8432E]" />
+                            <X className="mt-1 h-3.5 w-3.5 shrink-0 text-[#2D634E]" />
                             <span>{x}</span>
                           </li>
                         ))}
@@ -1787,10 +1806,10 @@ export function TripDetailView({
                 className="rounded-3xl p-6 sm:p-7"
               >
                 <div className="relative z-10 space-y-5">
-                  <div className="flex flex-wrap items-end justify-between gap-4 pb-3.5 border-b border-[#211715]/10">
+                  <div className="flex flex-wrap items-end justify-between gap-4 pb-3.5 border-b border-[#15201B]/10">
                     <div className="flex items-center gap-2.5">
-                      <Wallet className="h-4.5 w-4.5 text-[#A8432E] shrink-0" />
-                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                      <Wallet className="h-4.5 w-4.5 text-[#2D634E] shrink-0" />
+                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                         Cost &amp; Group Departures
                       </h2>
                     </div>
@@ -1798,33 +1817,26 @@ export function TripDetailView({
                     <div className="text-right">
                       {trip.priceDisplayMode === "HIDDEN" ? (
                         <>
-                          <p className="text-[11.5px] font-medium text-[#78655E]">
+                          <p className="text-[11.5px] font-medium text-[#62746A]">
                             Custom Quote
                           </p>
-                          <span className="font-display text-[18.5px] font-bold text-[#A8432E]">
+                          <span className="font-display text-[18.5px] font-bold text-[#2D634E]">
                             Price on Request
                           </span>
                         </>
                       ) : (
                         <>
-                          <p className="text-[11.5px] font-medium text-[#78655E]">
+                          <p className="text-[11.5px] font-medium text-[#62746A]">
                             {trip.priceDisplayMode === "STARTING_FROM"
                               ? "Starting from · Per person"
                               : "Price per person"}
                           </p>
                           <div className="flex flex-wrap items-baseline gap-x-2 justify-end">
-                            <span className="font-display tabular-meta text-[20.5px] font-bold text-[#A8432E]">
-                              {heroDisplayPrices[0]?.formatted}
-                            </span>
-                            {heroDisplayPrices.length > 1 && (
-                              <span className="tabular-meta text-[12.5px] font-medium text-[#78655E]">
-                                ·{" "}
-                                {heroDisplayPrices
-                                  .slice(1)
-                                  .map((p) => p.formatted)
-                                  .join(" · ")}
-                              </span>
-                            )}
+                            <TripPriceDisplay
+                              trip={trip}
+                              variant="detail"
+                              showInlineSwitcher={true}
+                            />
                           </div>
                         </>
                       )}
@@ -1833,23 +1845,23 @@ export function TripDetailView({
 
                   <div className="grid gap-3 sm:grid-cols-3 rounded-2xl border border-white/80 bg-white/50 p-4">
                     <div>
-                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         Group Size
                       </p>
-                      <p className="tabular-meta mt-0.5 text-[14.5px] font-bold text-[#211715]">
+                      <p className="tabular-meta mt-0.5 text-[14.5px] font-bold text-[#15201B]">
                         Up to {trip.groupMax} travellers
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         Private Trips
                       </p>
-                      <p className="mt-0.5 text-[14.5px] font-bold text-[#211715]">
+                      <p className="mt-0.5 text-[14.5px] font-bold text-[#15201B]">
                         Available any date
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         Transparency
                       </p>
                       <p className="mt-0.5 text-[14.5px] font-bold text-emerald-800">
@@ -1862,50 +1874,34 @@ export function TripDetailView({
                     trip.priceTiers.length > 0 && (
                       <div className="space-y-2.5">
                         <div className="flex items-center gap-2">
-                          <Users className="h-4 w-4 text-[#A8432E] shrink-0" />
-                          <h3 className="font-display text-[16px] font-bold text-[#211715]">
+                          <Users className="h-4 w-4 text-[#2D634E] shrink-0" />
+                          <h3 className="font-display text-[16px] font-bold text-[#15201B]">
                             Group Price Breakdown
                           </h3>
                         </div>
 
                         <div className="rounded-2xl border border-white/80 overflow-hidden bg-white/55">
-                          <div className="bg-white/70 border-b border-[#211715]/8 px-4 py-2.5 grid grid-cols-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A8432E]">
+                          <div className="bg-white/70 border-b border-[#15201B]/8 px-4 py-2.5 grid grid-cols-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#2D634E]">
                             <span>Group Size</span>
                             <span>Price Per Person</span>
                           </div>
-                          <div className="divide-y divide-[#211715]/8">
+                          <div className="divide-y divide-[#15201B]/8">
                             {trip.priceTiers.map((tier) => {
-                              const tierPrices = resolveDisplayPrices({
-                                priceNpr: tier.price,
-                                priceUsd:
-                                  tier.priceUsd ??
-                                  scaleCurrencyPrice(
-                                    trip.price,
-                                    tier.price,
-                                    trip.priceUsd
-                                  ),
-                                priceEur:
-                                  tier.priceEur ??
-                                  scaleCurrencyPrice(
-                                    trip.price,
-                                    tier.price,
-                                    trip.priceEur
-                                  ),
-                                mode: trip.priceCurrencyDisplay,
-                              });
+                              const formattedTierPrice = formatScaledTripAmount(
+                                tier.price,
+                                tier.priceUsd,
+                                tier.priceEur
+                              );
                               return (
                                 <div
                                   key={tier.id}
                                   className="px-4 py-2.5 grid grid-cols-2 items-center text-[14px] hover:bg-white/75 transition-colors"
                                 >
-                                  <span className="font-medium text-[#211715]">
+                                  <span className="font-medium text-[#15201B]">
                                     {formatPriceTierLabel(tier)}
                                   </span>
-                                  <span className="tabular-meta font-bold text-[#A8432E]">
-                                    {formatDisplayPricesInline(
-                                      tierPrices,
-                                      " · "
-                                    )}
+                                  <span className="tabular-meta font-bold text-[#2D634E]">
+                                    {formattedTierPrice}
                                   </span>
                                 </div>
                               );
@@ -1917,11 +1913,11 @@ export function TripDetailView({
 
                   {trip.departures.length > 0 ? (
                     <div className="space-y-2.5">
-                      <h3 className="font-display text-[16px] font-bold text-[#211715]">
+                      <h3 className="font-display text-[16px] font-bold text-[#15201B]">
                         Scheduled Group Dates ({trip.departures.length})
                       </h3>
 
-                      <div className="divide-y divide-[#211715]/8 rounded-2xl border border-white/80 overflow-hidden bg-white/55">
+                      <div className="divide-y divide-[#15201B]/8 rounded-2xl border border-white/80 overflow-hidden bg-white/55">
                         {trip.departures.map((dep) => {
                           const seatsLeft = Math.max(
                             dep.seatsTotal - dep.seatsBooked,
@@ -1941,7 +1937,7 @@ export function TripDetailView({
                             >
                               <div className="space-y-1">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <span className="tabular-meta text-[14px] font-bold text-[#211715]">
+                                  <span className="tabular-meta text-[14px] font-bold text-[#15201B]">
                                     {formatShortDate(dep.startDate)}
                                     {dep.endDate
                                       ? ` → ${formatShortDate(dep.endDate)}`
@@ -1955,7 +1951,7 @@ export function TripDetailView({
                                     {dep.status.replace("_", " ")}
                                   </span>
                                 </div>
-                                <p className="text-[12.5px] text-[#78655E]">
+                                <p className="text-[12.5px] text-[#62746A]">
                                   {isClosed
                                     ? "No spots available"
                                     : `${seatsLeft} of ${dep.seatsTotal} spots open`}
@@ -1966,34 +1962,18 @@ export function TripDetailView({
                               <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                                 <div className="text-left sm:text-right">
                                   {trip.priceDisplayMode === "HIDDEN" ? (
-                                    <span className="text-[14px] font-bold text-[#A8432E]">
+                                    <span className="text-[14px] font-bold text-[#2D634E]">
                                       Custom quote
                                     </span>
                                   ) : (
-                                    <span className="tabular-meta text-[15px] font-bold text-[#A8432E]">
-                                      {formatDisplayPricesInline(
-                                        resolveDisplayPrices({
-                                          priceNpr: effectivePrice,
-                                          priceUsd: scaleCurrencyPrice(
-                                            trip.price,
-                                            effectivePrice,
-                                            trip.priceUsd
-                                          ),
-                                          priceEur: scaleCurrencyPrice(
-                                            trip.price,
-                                            effectivePrice,
-                                            trip.priceEur
-                                          ),
-                                          mode: trip.priceCurrencyDisplay,
-                                        }),
-                                        " · "
-                                      )}
+                                    <span className="tabular-meta text-[15px] font-bold text-[#2D634E]">
+                                      {formatScaledTripAmount(effectivePrice)}
                                     </span>
                                   )}
                                 </div>
 
                                 {isClosed ? (
-                                  <span className="rounded-full border border-[#211715]/12 bg-[#211715]/5 px-3.5 py-1.5 text-[12.5px] font-medium text-[#78655E]">
+                                  <span className="rounded-full border border-[#15201B]/12 bg-[#15201B]/5 px-3.5 py-1.5 text-[12.5px] font-medium text-[#62746A]">
                                     Full
                                   </span>
                                 ) : (
@@ -2002,7 +1982,7 @@ export function TripDetailView({
                                     onClick={() =>
                                       selectScheduledDeparture(dep.startDate)
                                     }
-                                    className="rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-4 py-1.5 text-[12.5px] font-semibold text-[#FFF8F2] transition-colors cursor-pointer"
+                                    className="rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-4 py-1.5 text-[12.5px] font-semibold text-[#F7FAF7] transition-colors cursor-pointer"
                                   >
                                     Select Date
                                   </button>
@@ -2014,19 +1994,19 @@ export function TripDetailView({
                       </div>
                     </div>
                   ) : (
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-dashed border-[#A8432E]/30 bg-white/45 p-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-dashed border-[#2D634E]/30 bg-white/45 p-4">
                       <div>
-                        <p className="font-display text-[15px] font-bold text-[#211715]">
+                        <p className="font-display text-[15px] font-bold text-[#15201B]">
                           Flexible Private &amp; Custom Departures
                         </p>
-                        <p className="text-[12.5px] text-[#4A3C37] mt-0.5">
+                        <p className="text-[12.5px] text-[#3A4A42] mt-0.5">
                           Pick any preferred start date directly in the booking
                           calendar on the right.
                         </p>
                       </div>
                       <a
                         href="#book"
-                        className="shrink-0 rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-4 py-2 text-[12.5px] font-semibold text-[#FFF8F2] transition-colors"
+                        className="shrink-0 rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-4 py-2 text-[12.5px] font-semibold text-[#F7FAF7] transition-colors"
                       >
                         Select Date →
                       </a>
@@ -2045,10 +2025,10 @@ export function TripDetailView({
                   className="rounded-3xl p-6 sm:p-7"
                 >
                   <div className="relative z-10 space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#211715]/10">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#15201B]/10">
                       <div className="flex items-center gap-2.5">
-                        <MapIcon className="h-4.5 w-4.5 text-[#A8432E] shrink-0" />
-                        <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                        <MapIcon className="h-4.5 w-4.5 text-[#2D634E] shrink-0" />
+                        <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                           Route Map &amp; Elevation Profile
                         </h2>
                       </div>
@@ -2059,14 +2039,14 @@ export function TripDetailView({
                             href={trip.videoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[#A8432E]/30 bg-white/65 px-3 py-1.5 text-[12.5px] font-semibold text-[#A8432E] hover:bg-[#A8432E] hover:text-[#FFF8F2] transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#2D634E]/30 bg-white/65 px-3 py-1.5 text-[12.5px] font-semibold text-[#2D634E] hover:bg-[#2D634E] hover:text-[#F7FAF7] transition-colors"
                           >
                             <PlayCircle className="h-3.5 w-3.5" />
                             <span>Watch Route Video</span>
                             <ArrowUpRight className="h-3 w-3" />
                           </a>
                         )}
-                        <div className="tabular-meta rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-[12.5px] font-semibold text-[#A8432E]">
+                        <div className="tabular-meta rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-[12.5px] font-semibold text-[#2D634E]">
                           Max: {trip.maxAltitude.toLocaleString("en-US")} m
                         </div>
                       </div>
@@ -2084,7 +2064,7 @@ export function TripDetailView({
                         <button
                           type="button"
                           onClick={() => setMapLightboxOpen(true)}
-                          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#2B1817]/85 hover:bg-[#A8432E] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#F5EDE4] transition-colors cursor-pointer backdrop-blur-md"
+                          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#162620]/85 hover:bg-[#2D634E] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#F1F5F2] transition-colors cursor-pointer backdrop-blur-md"
                         >
                           <Expand className="h-3.5 w-3.5" />
                           <span>Expand Map</span>
@@ -2100,7 +2080,7 @@ export function TripDetailView({
                           showLabels={profile.length <= 8}
                           animateKey={trip.slug}
                         />
-                        <p className="mt-3 text-[12.5px] text-[#78655E] text-center border-t border-[#211715]/8 pt-3">
+                        <p className="mt-3 text-[12.5px] text-[#62746A] text-center border-t border-[#15201B]/8 pt-3">
                           Hover or tap along the route profile to inspect daily
                           camp elevations
                         </p>
@@ -2124,15 +2104,15 @@ export function TripDetailView({
                   className="rounded-3xl p-6 sm:p-7"
                 >
                   <div className="relative z-10 space-y-5">
-                    <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#211715]/10">
+                    <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#15201B]/10">
                       <div>
-                        <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                        <p className="text-[11.5px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                           Know Before You Go
                         </p>
-                        <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715] mt-0.5">
+                        <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B] mt-0.5">
                           Trekking Essentials &amp; Preparation Guide
                         </h2>
-                        <p className="mt-1 text-[14px] text-[#78655E]">
+                        <p className="mt-1 text-[14px] text-[#62746A]">
                           Difficulty, best season, accommodation, meals,
                           transport, permits, altitude &amp; safety
                         </p>
@@ -2140,7 +2120,7 @@ export function TripDetailView({
                       <button
                         type="button"
                         onClick={toggleAllGuides}
-                        className="rounded-full border border-white/80 bg-white/65 hover:bg-[#A8432E] hover:border-[#A8432E] hover:text-[#FFF8F2] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#4A3C37] transition-colors cursor-pointer shrink-0"
+                        className="rounded-full border border-white/80 bg-white/65 hover:bg-[#2D634E] hover:border-[#2D634E] hover:text-[#F7FAF7] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#3A4A42] transition-colors cursor-pointer shrink-0"
                       >
                         {allGuidesOpen ? "Collapse All" : "Expand All"}
                       </button>
@@ -2154,7 +2134,7 @@ export function TripDetailView({
                             key={sec.id}
                             className={`rounded-2xl border transition-all overflow-hidden ${
                               isOpen
-                                ? "border-[#A8432E]/30 bg-white/75"
+                                ? "border-[#2D634E]/30 bg-white/75"
                                 : "border-white/80 bg-white/45 hover:bg-white/70"
                             }`}
                           >
@@ -2168,8 +2148,8 @@ export function TripDetailView({
                                 <span
                                   className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl transition-colors ${
                                     isOpen
-                                      ? "bg-[#A8432E] text-[#FFF8F2]"
-                                      : "bg-white/80 text-[#A8432E] border border-white"
+                                      ? "bg-[#2D634E] text-[#F7FAF7]"
+                                      : "bg-white/80 text-[#2D634E] border border-white"
                                   }`}
                                 >
                                   <GuideTopicIcon
@@ -2177,19 +2157,19 @@ export function TripDetailView({
                                     className="h-4 w-4"
                                   />
                                 </span>
-                                <h3 className="font-display text-[16.5px] font-bold text-[#211715] leading-snug">
+                                <h3 className="font-display text-[16.5px] font-bold text-[#15201B] leading-snug">
                                   {sec.title}
                                 </h3>
                               </div>
                               <ChevronDown
-                                className={`h-4 w-4 shrink-0 text-[#78655E] transition-transform ${
-                                  isOpen ? "rotate-180 text-[#A8432E]" : ""
+                                className={`h-4 w-4 shrink-0 text-[#62746A] transition-transform ${
+                                  isOpen ? "rotate-180 text-[#2D634E]" : ""
                                 }`}
                               />
                             </button>
 
                             {isOpen && (
-                              <div className="border-t border-[#211715]/8 px-4 sm:px-5 pb-5 pt-3.5">
+                              <div className="border-t border-[#15201B]/8 px-4 sm:px-5 pb-5 pt-3.5">
                                 {renderFormattedRichText(sec.content)}
                               </div>
                             )}
@@ -2216,15 +2196,15 @@ export function TripDetailView({
                     className="rounded-3xl p-6 sm:p-7"
                   >
                     <div className="relative z-10 space-y-5">
-                      <div className="flex items-center gap-3 pb-4 border-b border-[#211715]/10">
-                        <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#A8432E] text-[#FFF8F2] shrink-0">
+                      <div className="flex items-center gap-3 pb-4 border-b border-[#15201B]/10">
+                        <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#2D634E] text-[#F7FAF7] shrink-0">
                           <ShieldAlert className="h-4.5 w-4.5" />
                         </span>
                         <div>
-                          <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                          <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                             Packing List &amp; Essential Gear
                           </h2>
-                          <p className="text-[12.5px] text-[#78655E] mt-0.5">
+                          <p className="text-[12.5px] text-[#62746A] mt-0.5">
                             {trip.gearList.length} recommended essentials for{" "}
                             {trip.name}
                           </p>
@@ -2236,10 +2216,10 @@ export function TripDetailView({
                             key={`${item}-${idx}`}
                             className="flex items-start gap-3 rounded-2xl border border-white/80 bg-white/50 p-3.5"
                           >
-                            <span className="tabular-meta flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#A8432E]/12 text-[12.5px] font-bold text-[#A8432E]">
+                            <span className="tabular-meta flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2D634E]/12 text-[12.5px] font-bold text-[#2D634E]">
                               {idx + 1}
                             </span>
-                            <p className="text-[14.5px] text-[#4A3C37] leading-relaxed">
+                            <p className="text-[14.5px] text-[#3A4A42] leading-relaxed">
                               {item}
                             </p>
                           </div>
@@ -2262,11 +2242,11 @@ export function TripDetailView({
                   className="rounded-3xl p-6 sm:p-7"
                 >
                   <div className="relative z-10 space-y-5">
-                    <div className="flex items-center gap-3 pb-4 border-b border-[#211715]/10">
-                      <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#A8432E]/12 text-[#A8432E] shrink-0">
+                    <div className="flex items-center gap-3 pb-4 border-b border-[#15201B]/10">
+                      <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#2D634E]/12 text-[#2D634E] shrink-0">
                         <HelpCircle className="h-4.5 w-4.5" />
                       </span>
-                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                         Frequently Asked Questions
                       </h2>
                     </div>
@@ -2274,15 +2254,15 @@ export function TripDetailView({
                       {trip.faqs.map((faq) => (
                         <details
                           key={faq.id}
-                          className="group rounded-2xl border border-white/80 bg-white/50 p-4 sm:p-5 transition-all open:bg-white/80 open:border-[#A8432E]/30"
+                          className="group rounded-2xl border border-white/80 bg-white/50 p-4 sm:p-5 transition-all open:bg-white/80 open:border-[#2D634E]/30"
                         >
-                          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[16px] sm:text-[17px] font-bold text-[#211715] leading-snug">
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[16px] sm:text-[17px] font-bold text-[#15201B] leading-snug">
                             <span>{faq.question}</span>
-                            <span className="text-lg font-bold text-[#A8432E] transition-transform duration-200 group-open:rotate-45 shrink-0 leading-none">
+                            <span className="text-lg font-bold text-[#2D634E] transition-transform duration-200 group-open:rotate-45 shrink-0 leading-none">
                               +
                             </span>
                           </summary>
-                          <p className="mt-3 text-[15px] text-[#4A3C37] leading-[1.68] border-t border-[#211715]/8 pt-3 whitespace-pre-line">
+                          <p className="mt-3 text-[15px] text-[#3A4A42] leading-[1.68] border-t border-[#15201B]/8 pt-3 whitespace-pre-line">
                             {faq.answer}
                           </p>
                         </details>
@@ -2305,18 +2285,18 @@ export function TripDetailView({
                 className="rounded-3xl p-6 sm:p-7"
               >
                 <div className="relative z-10 space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#211715]/10">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#15201B]/10">
                     <div className="flex flex-wrap items-center gap-3">
-                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#211715]">
+                      <h2 className="font-display text-[24.5px] font-bold tracking-[-0.025em] text-[#15201B]">
                         Traveller Reviews
                       </h2>
                       {avgRating !== null && (
                         <div className="inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/70 px-3 py-1">
                           <Star className="h-3.5 w-3.5 fill-[#D97A3E] text-[#D97A3E]" />
-                          <span className="tabular-meta text-[12.5px] font-bold text-[#211715]">
+                          <span className="tabular-meta text-[12.5px] font-bold text-[#15201B]">
                             {avgRating.toFixed(1)}
                           </span>
-                          <span className="tabular-meta text-[12px] text-[#78655E]">
+                          <span className="tabular-meta text-[12px] text-[#62746A]">
                             ({trip.reviews.length})
                           </span>
                         </div>
@@ -2326,7 +2306,7 @@ export function TripDetailView({
                     <button
                       type="button"
                       onClick={() => setReviewModalOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-4 py-2 text-[12.5px] sm:text-[13.5px] font-semibold text-[#FFF8F2] shadow-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-4 py-2 text-[12.5px] sm:text-[13.5px] font-semibold text-[#F7FAF7] shadow-xs transition-colors cursor-pointer"
                     >
                       <PenLine className="h-3.5 w-3.5" />
                       <span>Write a Review</span>
@@ -2359,16 +2339,16 @@ export function TripDetailView({
                               )}
                             </div>
                             {rev.title && (
-                              <h3 className="font-display text-[15.5px] font-bold text-[#211715] leading-snug">
+                              <h3 className="font-display text-[15.5px] font-bold text-[#15201B] leading-snug">
                                 {rev.title}
                               </h3>
                             )}
-                            <p className="text-[14px] text-[#4A3C37] leading-relaxed">
+                            <p className="text-[14px] text-[#3A4A42] leading-relaxed">
                               {rev.comment}
                             </p>
                           </div>
-                          <p className="text-[12px] text-[#78655E] pt-2.5 border-t border-[#211715]/8">
-                            <strong className="font-semibold text-[#211715]">
+                          <p className="text-[12px] text-[#62746A] pt-2.5 border-t border-[#15201B]/8">
+                            <strong className="font-semibold text-[#15201B]">
                               {rev.authorName}
                             </strong>
                             {rev.authorCountry ? ` · ${rev.authorCountry}` : ""}
@@ -2380,10 +2360,10 @@ export function TripDetailView({
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-2xl border border-dashed border-[#A8432E]/30 bg-white/45 px-6 py-8 text-center space-y-3.5">
-                      <p className="text-[14.5px] text-[#4A3C37] max-w-md mx-auto leading-relaxed">
+                    <div className="rounded-2xl border border-dashed border-[#2D634E]/30 bg-white/45 px-6 py-8 text-center space-y-3.5">
+                      <p className="text-[14.5px] text-[#3A4A42] max-w-md mx-auto leading-relaxed">
                         No reviews yet for{" "}
-                        <span className="font-semibold text-[#211715]">
+                        <span className="font-semibold text-[#15201B]">
                           {trip.name}
                         </span>
                         . Completed this adventure with our team? Share your
@@ -2392,7 +2372,7 @@ export function TripDetailView({
                       <button
                         type="button"
                         onClick={() => setReviewModalOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#A8432E]/35 bg-white/75 hover:bg-[#A8432E] hover:text-[#FFF8F2] px-5 py-2 text-[12.5px] sm:text-[13.5px] font-semibold text-[#A8432E] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#2D634E]/35 bg-white/75 hover:bg-[#2D634E] hover:text-[#F7FAF7] px-5 py-2 text-[12.5px] sm:text-[13.5px] font-semibold text-[#2D634E] transition-colors cursor-pointer"
                       >
                         <PenLine className="h-3.5 w-3.5" />
                         <span>Be the First to Review</span>
@@ -2430,20 +2410,20 @@ export function TripDetailView({
 
       {/* 4. SIMILAR / RELATED JOURNEYS */}
       {related.length > 0 && (
-        <section className="bg-gradient-to-b from-[#ECDDD2]/70 via-[#ECDDD2]/55 via-75% to-[#F4E9E0] border-t border-[#211715]/8 py-14 md:py-16">
+        <section className="bg-gradient-to-b from-[#E4EBE3]/70 via-[#E4EBE3]/55 via-75% to-[#ECF0EB] border-t border-[#15201B]/8 py-14 md:py-16">
           <div className="mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-8">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                   Keep Exploring
                 </p>
-                <h2 className="mt-1 font-display text-2xl sm:text-[28px] font-bold tracking-[-0.025em] text-[#211715]">
+                <h2 className="mt-1 font-display text-2xl sm:text-[28px] font-bold tracking-[-0.025em] text-[#15201B]">
                   Similar Expeditions You May Like
                 </h2>
               </div>
               <Link
                 href="/destinations"
-                className="glass-sunset rounded-full px-4 py-2 text-[13px] font-semibold text-[#211715] hover:text-[#A8432E] transition-colors shrink-0"
+                className="glass-sunset rounded-full px-4 py-2 text-[13px] font-semibold text-[#15201B] hover:text-[#2D634E] transition-colors shrink-0"
               >
                 View All Trips →
               </Link>

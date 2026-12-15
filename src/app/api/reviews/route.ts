@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
-import { getOptionalCustomer } from "@/lib/auth/guards";
+import { requireCustomerApi } from "@/lib/auth/guards";
 
 const submitReviewSchema = z.object({
   tripSlug: z.string().trim().min(1, "Trip slug is required").max(160),
@@ -34,12 +34,9 @@ const submitReviewSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const auth = await getOptionalCustomer();
-  if (!auth) {
-    return NextResponse.json(
-      { ok: false, error: "Please sign in to submit a traveller review." },
-      { status: 401 }
-    );
+  const auth = await requireCustomerApi(request);
+  if (!auth.ok) {
+    return auth.response;
   }
 
   try {
@@ -58,8 +55,8 @@ export async function POST(request: Request) {
     }
 
     const d = parsed.data;
-    const trip = await prisma.trip.findUnique({
-      where: { slug: d.tripSlug },
+    const trip = await prisma.trip.findFirst({
+      where: { slug: d.tripSlug, isPublished: true },
       select: { id: true, name: true },
     });
 

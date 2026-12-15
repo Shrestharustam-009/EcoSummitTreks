@@ -99,11 +99,11 @@ export default function AltitudeMeter() {
             const isActive = idx === activeIndex;
             const colorClass = onDuskBand
               ? isActive
-                ? "text-[#E8A07A]"
-                : "text-[#CBB9B0]/65"
+                ? "text-[#88BFA1]"
+                : "text-[#B5C4BC]/65"
               : isActive
-                ? "text-[#A8432E]"
-                : "text-[#78655E]";
+                ? "text-[#2D634E]"
+                : "text-[#62746A]";
 
             return (
               <div
@@ -120,7 +120,7 @@ export default function AltitudeMeter() {
 
         <div
           className={`relative h-56 w-px transition-colors duration-300 ${
-            onDuskBand ? "bg-white/20" : "bg-[#211715]/18"
+            onDuskBand ? "bg-white/20" : "bg-[#15201B]/18"
           }`}
         >
           {MICRO_TICKS.map((pct) => {
@@ -131,7 +131,7 @@ export default function AltitudeMeter() {
                 key={`micro-${pct}`}
                 style={{ top: `${pct}%` }}
                 className={`absolute right-0 h-px w-1 -translate-y-1/2 transition-colors duration-300 ${
-                  onDuskBand ? "bg-white/22" : "bg-[#211715]/20"
+                  onDuskBand ? "bg-white/22" : "bg-[#15201B]/20"
                 }`}
               />
             );
@@ -144,11 +144,11 @@ export default function AltitudeMeter() {
               className={`absolute right-0 h-px -translate-y-1/2 transition-all duration-300 ${
                 idx === activeIndex
                   ? onDuskBand
-                    ? "w-2.5 bg-[#E8A07A]"
-                    : "w-2.5 bg-[#A8432E]"
+                    ? "w-2.5 bg-[#88BFA1]"
+                    : "w-2.5 bg-[#2D634E]"
                   : onDuskBand
                     ? "w-1.5 bg-white/32"
-                    : "w-1.5 bg-[#211715]/28"
+                    : "w-1.5 bg-[#15201B]/28"
               }`}
             />
           ))}
@@ -158,8 +158,8 @@ export default function AltitudeMeter() {
             style={{ top: "0%" }}
             className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-300 ${
               onDuskBand
-                ? "bg-[#E8A07A] shadow-[0_0_12px_rgba(232,160,122,0.9)]"
-                : "bg-[#A8432E] shadow-[0_0_10px_rgba(168,67,46,0.75)]"
+                ? "bg-[#88BFA1] shadow-[0_0_12px_rgba(136, 191, 161,0.9)]"
+                : "bg-[#2D634E] shadow-[0_0_10px_rgba(45, 99, 78,0.75)]"
             }`}
           />
         </div>

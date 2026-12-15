@@ -128,17 +128,16 @@ export default function StorefrontHeader({
     const seen = new Set<string>();
     for (const sub of companyNavItems) {
       const href =
-        sub.slug === "about" || sub.slug === "about-us"
+        sub.slug === "about"
           ? "/about"
           : `/company/${encodeURIComponent(sub.slug)}`;
       if (seen.has(href)) continue;
       seen.add(href);
       items.push({ label: sub.navLabel, href });
     }
-    if (!seen.has("/about")) {
-      items.unshift({ label: "About Us", href: "/about" });
-    }
-    if (!seen.has("/company/legal-documents")) {
+    // Only synthesize fallback links if no published DB company nav items exist at all
+    if (items.length === 0) {
+      items.push({ label: "About Us", href: "/about" });
       items.push({ label: "Legal Documents", href: "/company/legal-documents" });
     }
     return items;
@@ -155,7 +154,10 @@ export default function StorefrontHeader({
     () => [
       {
         id: "regions",
-        label: "Trekking Regions",
+        label:
+          language === "en"
+            ? "Trekking Regions"
+            : t("nav.treks", "Trekking Regions"),
         dropdown: "regions",
       },
       {
@@ -165,17 +167,20 @@ export default function StorefrontHeader({
       },
       {
         id: "destinations",
-        label: "All Destinations",
+        label:
+          language === "en"
+            ? "All Destinations"
+            : t("nav.destinations", "All Destinations"),
         href: "/destinations",
       },
       {
         id: "blog",
-        label: "Blog",
+        label: language === "en" ? "Blog" : t("nav.blog", "Blog"),
         href: "/blog",
       },
       {
         id: "company",
-        label: "Company",
+        label: language === "en" ? "Company" : t("nav.about", "Company"),
         dropdown: "company",
       },
       {
@@ -185,7 +190,7 @@ export default function StorefrontHeader({
       },
       {
         id: "contact",
-        label: "Contact",
+        label: language === "en" ? "Contact" : t("nav.contact", "Contact"),
         href: "/contact",
       },
       {
@@ -195,7 +200,7 @@ export default function StorefrontHeader({
         isCompare: true,
       },
     ],
-    [t]
+    [language, t]
   );
 
   const activeIdx = useMemo(() => {
@@ -366,97 +371,16 @@ export default function StorefrontHeader({
   };
 
   const renderDropdownPanel = (key: NavDropdownKey) => {
-    if (key === "regions") {
-      return (
-        <div className="glass-sunset w-[280px] rounded-2xl !bg-[#F4E9E0]/97 p-2 shadow-[0_22px_48px_-14px_rgba(33,23,21,0.3)]">
-          <div className="space-y-0.5 max-h-[65vh] overflow-y-auto">
-            {activeRegions.map((region) => (
-              <Link
-                key={region.id}
-                href={`/destinations/region/${encodeURIComponent(region.slug)}`}
-                onClick={() => setOpenMenu(null)}
-                className="group/item flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors"
-              >
-                <span className="truncate">{region.name}</span>
-                <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-45 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" />
-              </Link>
-            ))}
-
-            {activeCountries.length > 0 && (
-              <div className="my-1.5 border-t border-[#211715]/10 pt-1.5">
-                <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#78655E]">
-                  More Himalayan Countries
-                </p>
-                {activeCountries.map((country) => (
-                  <Link
-                    key={country.id}
-                    href={`/destinations/country/${encodeURIComponent(country.slug)}`}
-                    onClick={() => setOpenMenu(null)}
-                    className="group/item flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#4A3C37] hover:bg-white/85 hover:text-[#A8432E] transition-colors"
-                  >
-                    <span className="truncate">{country.name}</span>
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-45 group-hover/item:opacity-100" />
-                  </Link>
-                ))}
-              </div>
-            )}
-
-            <div className="mt-1.5 border-t border-[#211715]/10 pt-1.5">
-              <Link
-                href="/treks"
-                onClick={() => setOpenMenu(null)}
-                className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#A8432E] hover:bg-[#A8432E]/10 transition-colors"
-              >
-                <span>All Trekking Routes</span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    if (key === "activities") {
-      return (
-        <div className="glass-sunset w-[268px] rounded-2xl !bg-[#F4E9E0]/97 p-2 shadow-[0_22px_48px_-14px_rgba(33,23,21,0.3)]">
-          <div className="space-y-0.5 max-h-[65vh] overflow-y-auto">
-            {activeCategories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/destinations/category/${encodeURIComponent(cat.slug)}`}
-                onClick={() => setOpenMenu(null)}
-                className="group/item flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors"
-              >
-                <span className="truncate">{cat.name}</span>
-                <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-45 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" />
-              </Link>
-            ))}
-
-            <div className="mt-1.5 border-t border-[#211715]/10 pt-1.5">
-              <Link
-                href="/destinations"
-                onClick={() => setOpenMenu(null)}
-                className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#A8432E] hover:bg-[#A8432E]/10 transition-colors"
-              >
-                <span>Explore All Expeditions</span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
     if (key === "company") {
       return (
-        <div className="glass-sunset w-[256px] rounded-2xl !bg-[#F4E9E0]/97 p-2 shadow-[0_22px_48px_-14px_rgba(33,23,21,0.3)]">
+        <div className="glass-sunset w-[256px] rounded-2xl !bg-[#ECF0EB]/97 p-2 shadow-[0_22px_48px_-14px_rgba(21, 32, 27,0.3)]">
           <div className="space-y-0.5 max-h-[65vh] overflow-y-auto">
             {companyLinks.map((sub) => (
               <Link
                 key={sub.href}
                 href={sub.href}
                 onClick={() => setOpenMenu(null)}
-                className="group/item flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors"
+                className="group/item flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#15201B] hover:bg-white/85 hover:text-[#2D634E] transition-colors"
               >
                 <span className="truncate">{sub.label}</span>
                 <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-45 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" />
@@ -467,26 +391,28 @@ export default function StorefrontHeader({
       );
     }
 
+    if (key !== "travel-info") return null;
+
     // travel-info
     return (
-      <div className="glass-sunset w-[264px] rounded-2xl !bg-[#F4E9E0]/97 p-2 shadow-[0_22px_48px_-14px_rgba(33,23,21,0.3)]">
+      <div className="glass-sunset w-[264px] rounded-2xl !bg-[#ECF0EB]/97 p-2 shadow-[0_22px_48px_-14px_rgba(21, 32, 27,0.3)]">
         <div className="space-y-0.5 max-h-[65vh] overflow-y-auto">
           {travelInfoLinks.map((sub) => (
             <Link
               key={sub.href}
               href={sub.href}
               onClick={() => setOpenMenu(null)}
-              className="group/item flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors"
+              className="group/item flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#15201B] hover:bg-white/85 hover:text-[#2D634E] transition-colors"
             >
               <span className="truncate">{sub.label}</span>
               <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-45 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" />
             </Link>
           ))}
-          <div className="mt-1.5 border-t border-[#211715]/10 pt-1.5">
+          <div className="mt-1.5 border-t border-[#15201B]/10 pt-1.5">
             <Link
               href="/travel-info"
               onClick={() => setOpenMenu(null)}
-              className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#A8432E] hover:bg-[#A8432E]/10 transition-colors"
+              className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13.5px] font-semibold text-[#2D634E] hover:bg-[#2D634E]/10 transition-colors"
             >
               <span>All Travel Info Guides</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -514,8 +440,8 @@ export default function StorefrontHeader({
             tabIndex={isHeaderHidden ? -1 : undefined}
             className={`${isHeaderHidden ? "pointer-events-none" : "pointer-events-auto"} flex items-center gap-1.5 min-[1360px]:gap-2 transition-colors shrink-0 min-[1540px]:justify-self-start ${
               isOverDarkHero
-                ? "text-[#FFF8F2] hover:text-[#E8A07A] drop-shadow-[0_1px_10px_rgba(33,23,21,0.5)]"
-                : "text-[#211715] hover:text-[#A8432E] drop-shadow-[0_1px_6px_rgba(244,233,224,0.9)]"
+                ? "text-[#F7FAF7] hover:text-[#88BFA1] drop-shadow-[0_1px_10px_rgba(21, 32, 27,0.5)]"
+                : "text-[#15201B] hover:text-[#2D634E] drop-shadow-[0_1px_6px_rgba(236, 240, 235,0.9)]"
             }`}
           >
             {hasUploadedLogo ? (
@@ -529,7 +455,7 @@ export default function StorefrontHeader({
               <svg
                 viewBox="0 0 28 20"
                 className={`h-4 w-6 min-[1360px]:h-4.5 min-[1360px]:w-6.5 shrink-0 ${
-                  isOverDarkHero ? "text-[#E8A07A]" : "text-[#A8432E]"
+                  isOverDarkHero ? "text-[#88BFA1]" : "text-[#2D634E]"
                 }`}
                 fill="none"
                 aria-hidden="true"
@@ -552,7 +478,7 @@ export default function StorefrontHeader({
             ref={pillRef}
             className={`${isHeaderHidden ? "pointer-events-none" : "pointer-events-auto"} glass-sunset flex h-[52px] items-center justify-between gap-1.5 min-[1360px]:gap-2.5 rounded-full px-2.5 min-[1360px]:px-3.5 transition-all duration-300 shrink-0 lg:mx-auto min-[1540px]:mx-0 min-[1540px]:justify-self-center ${
               condensed
-                ? "!bg-[rgba(255,248,242,0.88)] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_14px_34px_-12px_rgba(45,24,18,0.2)]"
+                ? "!bg-[rgba(246, 250, 246,0.88)] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_14px_34px_-12px_rgba(18, 36, 28,0.2)]"
                 : ""
             }`}
           >
@@ -568,7 +494,7 @@ export default function StorefrontHeader({
               <span
                 aria-hidden="true"
                 data-header-glass-bubble
-                className="pointer-events-none absolute top-0.5 bottom-0.5 rounded-full bg-white/68 border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),0_4px_14px_rgba(33,23,21,0.08)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute top-0.5 bottom-0.5 rounded-full bg-white/68 border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),0_4px_14px_rgba(21, 32, 27,0.08)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
                   left: `${bubble.left}px`,
                   width: `${bubble.width}px`,
@@ -580,8 +506,8 @@ export default function StorefrontHeader({
                 const isHighlighted = targetIdx === idx;
                 const baseItemClass = `relative z-10 inline-flex items-center gap-0.5 min-[1360px]:gap-1 whitespace-nowrap rounded-full px-1.5 min-[1360px]:px-2 py-1.5 text-[12px] min-[1360px]:text-[13px] font-semibold uppercase tracking-[0.015em] min-[1360px]:tracking-[0.025em] transition-colors duration-200 cursor-pointer ${
                   isHighlighted
-                    ? "text-[#211715]"
-                    : "text-[#4A3C37] hover:text-[#211715]"
+                    ? "text-[#15201B]"
+                    : "text-[#3A4A42] hover:text-[#15201B]"
                 }`;
 
                 if (item.dropdown) {
@@ -615,7 +541,7 @@ export default function StorefrontHeader({
                         <span>{item.label}</span>
                         <ChevronDown
                           className={`h-3.5 w-3.5 shrink-0 opacity-75 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-[#A8432E]" : ""
+                            isOpen ? "rotate-180 text-[#2D634E]" : ""
                           }`}
                         />
                       </button>
@@ -657,7 +583,7 @@ export default function StorefrontHeader({
                     {item.isCompare && compareSlugs.length > 0 && (
                       <span
                         data-compare-count-badge
-                        className="tabular-meta inline-flex h-[19px] min-w-[19px] items-center justify-center rounded-full bg-[#A8432E] px-1 text-[11px] font-bold leading-none text-[#FFF8F2]"
+                        className="tabular-meta inline-flex h-[19px] min-w-[19px] items-center justify-center rounded-full bg-[#2D634E] px-1 text-[11px] font-bold leading-none text-[#F7FAF7]"
                       >
                         {compareSlugs.length}
                       </span>
@@ -681,7 +607,7 @@ export default function StorefrontHeader({
                     onClick={() =>
                       setOpenMenu((prev) => (prev === "lang" ? null : "lang"))
                     }
-                    className="inline-flex h-8 items-center gap-1 rounded-full border border-white/80 bg-white/60 px-2 min-[1360px]:px-2.5 text-[11.5px] min-[1360px]:text-[12px] font-semibold tracking-[0.02em] text-[#211715] hover:bg-white/90 transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex h-8 items-center gap-1 rounded-full border border-white/80 bg-white/60 px-2 min-[1360px]:px-2.5 text-[11.5px] min-[1360px]:text-[12px] font-semibold tracking-[0.02em] text-[#15201B] hover:bg-white/90 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <CountryFlag
                       countryCode={activeLangMeta.countryCode}
@@ -701,7 +627,7 @@ export default function StorefrontHeader({
                       role="menu"
                       aria-label="Allowed languages"
                       data-header-language-menu
-                      className="glass-sunset absolute right-0 top-full z-[70] mt-2.5 w-56 rounded-2xl !bg-[#F4E9E0]/97 p-1.5 shadow-[0_20px_48px_-14px_rgba(33,23,21,0.28)]"
+                      className="glass-sunset absolute right-0 top-full z-[70] mt-2.5 w-56 rounded-2xl !bg-[#ECF0EB]/97 p-1.5 shadow-[0_20px_48px_-14px_rgba(21, 32, 27,0.28)]"
                     >
                       {localizationConfig.enabledLanguages.map((code) => {
                         const meta = getLanguageMeta(code);
@@ -718,8 +644,8 @@ export default function StorefrontHeader({
                             }}
                             className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-[13.5px] transition-colors cursor-pointer ${
                               isSelected
-                                ? "bg-[#A8432E]/12 font-semibold text-[#A8432E]"
-                                : "font-medium text-[#4A3C37] hover:bg-white/80 hover:text-[#211715]"
+                                ? "bg-[#2D634E]/12 font-semibold text-[#2D634E]"
+                                : "font-medium text-[#3A4A42] hover:bg-white/80 hover:text-[#15201B]"
                             }`}
                           >
                             <span className="flex items-center gap-2 min-w-0">
@@ -736,7 +662,7 @@ export default function StorefrontHeader({
                                 {meta.short}
                               </span>
                               {isSelected && (
-                                <Check className="h-3.5 w-3.5 text-[#A8432E]" />
+                                <Check className="h-3.5 w-3.5 text-[#2D634E]" />
                               )}
                             </span>
                           </button>
@@ -761,10 +687,10 @@ export default function StorefrontHeader({
                         prev === "currency" ? null : "currency"
                       )
                     }
-                    className="tabular-meta inline-flex h-8 items-center gap-1 rounded-full border border-white/80 bg-white/60 px-2 min-[1360px]:px-2.5 text-[11.5px] min-[1360px]:text-[12px] font-semibold tracking-[0.02em] text-[#211715] hover:bg-white/90 transition-colors cursor-pointer whitespace-nowrap"
+                    className="tabular-meta inline-flex h-8 items-center gap-1 rounded-full border border-white/80 bg-white/60 px-2 min-[1360px]:px-2.5 text-[11.5px] min-[1360px]:text-[12px] font-semibold tracking-[0.02em] text-[#15201B] hover:bg-white/90 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {activeCurrencyMeta.symbol !== activeCurrencyMeta.code && (
-                      <span className="text-[#A8432E]">
+                      <span className="text-[#2D634E]">
                         {activeCurrencyMeta.symbol}
                       </span>
                     )}
@@ -781,7 +707,7 @@ export default function StorefrontHeader({
                       role="menu"
                       aria-label="Allowed currencies"
                       data-header-currency-menu
-                      className="glass-sunset absolute right-0 top-full z-[70] mt-2.5 w-56 rounded-2xl !bg-[#F4E9E0]/97 p-1.5 shadow-[0_20px_48px_-14px_rgba(33,23,21,0.28)]"
+                      className="glass-sunset absolute right-0 top-full z-[70] mt-2.5 w-56 rounded-2xl !bg-[#ECF0EB]/97 p-1.5 shadow-[0_20px_48px_-14px_rgba(21, 32, 27,0.28)]"
                     >
                       {currencyConfig.enabledCurrencies.map((code) => {
                         const meta = getCurrencyMeta(code);
@@ -798,8 +724,8 @@ export default function StorefrontHeader({
                             }}
                             className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-[13.5px] transition-colors cursor-pointer ${
                               isSelected
-                                ? "bg-[#A8432E]/12 font-semibold text-[#A8432E]"
-                                : "font-medium text-[#4A3C37] hover:bg-white/80 hover:text-[#211715]"
+                                ? "bg-[#2D634E]/12 font-semibold text-[#2D634E]"
+                                : "font-medium text-[#3A4A42] hover:bg-white/80 hover:text-[#15201B]"
                             }`}
                           >
                             <span className="flex items-center gap-2 min-w-0">
@@ -817,7 +743,7 @@ export default function StorefrontHeader({
                                 {meta.symbol}
                               </span>
                               {isSelected && (
-                                <Check className="h-3.5 w-3.5 text-[#A8432E]" />
+                                <Check className="h-3.5 w-3.5 text-[#2D634E]" />
                               )}
                             </span>
                           </button>
@@ -833,7 +759,7 @@ export default function StorefrontHeader({
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-expanded={mobileOpen}
                 aria-label="Toggle navigation menu"
-                className="inline-flex lg:hidden h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/60 text-[#211715] hover:bg-white/90 transition-colors cursor-pointer"
+                className="inline-flex lg:hidden h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/60 text-[#15201B] hover:bg-white/90 transition-colors cursor-pointer"
               >
                 {mobileOpen ? (
                   <X className="h-4 w-4" />
@@ -872,7 +798,7 @@ export default function StorefrontHeader({
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 overflow-y-auto bg-[#F4E9E0]/97 backdrop-blur-xl lg:hidden flex flex-col justify-between gap-6 px-6 pt-24 pb-8 text-[#211715]"
+          className="fixed inset-0 z-40 overflow-y-auto bg-[#ECF0EB]/97 backdrop-blur-xl lg:hidden flex flex-col justify-between gap-6 px-6 pt-24 pb-8 text-[#15201B]"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
@@ -888,6 +814,10 @@ export default function StorefrontHeader({
                           label: r.name,
                           href: `/destinations/region/${encodeURIComponent(r.slug)}`,
                         })),
+                        ...activeCountries.map((c) => ({
+                          label: c.name,
+                          href: `/destinations/country/${encodeURIComponent(c.slug)}`,
+                        })),
                         { label: "All Trekking Routes", href: "/treks" },
                       ]
                     : item.dropdown === "activities"
@@ -897,12 +827,18 @@ export default function StorefrontHeader({
                         }))
                       : item.dropdown === "company"
                         ? companyLinks
-                        : travelInfoLinks;
+                        : [
+                            ...travelInfoLinks,
+                            {
+                              label: "All Travel Info Guides",
+                              href: "/travel-info",
+                            },
+                          ];
 
                 return (
                   <div
                     key={item.id}
-                    className="border-b border-[#211715]/10 py-2.5"
+                    className="border-b border-[#15201B]/10 py-2.5"
                   >
                     <button
                       type="button"
@@ -911,11 +847,11 @@ export default function StorefrontHeader({
                           prev === item.dropdown ? null : item.dropdown!
                         )
                       }
-                      className="flex w-full items-center justify-between py-1 font-display text-xl font-bold uppercase tracking-[-0.01em] text-[#211715] cursor-pointer"
+                      className="flex w-full items-center justify-between py-1 font-display text-xl font-bold uppercase tracking-[-0.01em] text-[#15201B] cursor-pointer"
                     >
                       <span>{item.label}</span>
                       <ChevronDown
-                        className={`h-5 w-5 text-[#A8432E] transition-transform ${
+                        className={`h-5 w-5 text-[#2D634E] transition-transform ${
                           expanded ? "rotate-180" : ""
                         }`}
                       />
@@ -926,7 +862,7 @@ export default function StorefrontHeader({
                           <Link
                             key={sub.href}
                             href={sub.href}
-                            className="py-1.5 text-[15px] font-medium text-[#4A3C37] hover:text-[#A8432E]"
+                            className="py-1.5 text-[15px] font-medium text-[#3A4A42] hover:text-[#2D634E]"
                           >
                             {sub.label}
                           </Link>
@@ -947,13 +883,13 @@ export default function StorefrontHeader({
                 <Link
                   key={item.id}
                   href={item.href || "/"}
-                  className={`flex items-center justify-between border-b border-[#211715]/10 py-3.5 font-display text-xl font-bold uppercase tracking-[-0.01em] transition-colors ${
-                    active ? "text-[#A8432E]" : "text-[#211715]"
+                  className={`flex items-center justify-between border-b border-[#15201B]/10 py-3.5 font-display text-xl font-bold uppercase tracking-[-0.01em] transition-colors ${
+                    active ? "text-[#2D634E]" : "text-[#15201B]"
                   }`}
                 >
                   <span>{item.label}</span>
                   {item.isCompare && compareSlugs.length > 0 && (
-                    <span className="tabular-meta rounded-full bg-[#A8432E] px-2.5 py-0.5 text-xs font-semibold text-[#FFF8F2]">
+                    <span className="tabular-meta rounded-full bg-[#2D634E] px-2.5 py-0.5 text-xs font-semibold text-[#F7FAF7]">
                       {compareSlugs.length}
                     </span>
                   )}
@@ -963,7 +899,7 @@ export default function StorefrontHeader({
 
             <Link
               href="/account"
-              className="border-b border-[#211715]/10 py-3.5 font-display text-lg font-bold text-[#4A3C37]"
+              className="border-b border-[#15201B]/10 py-3.5 font-display text-lg font-bold text-[#3A4A42]"
             >
               {t("nav.account", "Traveler Portal")}
             </Link>
@@ -973,7 +909,7 @@ export default function StorefrontHeader({
             {/* Mobile Language Picker (SVG Flags, Admin-enabled only) */}
             {showLanguageSelector && (
               <div className="space-y-2">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#78655E]">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#62746A]">
                   Language
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -987,8 +923,8 @@ export default function StorefrontHeader({
                         onClick={() => setLanguage(code)}
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                           active
-                            ? "border-[#A8432E] bg-[#A8432E] text-[#FFF8F2]"
-                            : "border-white/85 bg-white/65 text-[#4A3C37]"
+                            ? "border-[#2D634E] bg-[#2D634E] text-[#F7FAF7]"
+                            : "border-white/85 bg-white/65 text-[#3A4A42]"
                         }`}
                       >
                         <CountryFlag
@@ -1006,7 +942,7 @@ export default function StorefrontHeader({
             {/* Mobile Currency Picker (Admin-enabled only) */}
             {showCurrencySelector && (
               <div className="space-y-2">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#78655E]">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#62746A]">
                   Currency
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -1020,8 +956,8 @@ export default function StorefrontHeader({
                         onClick={() => setCurrency(code)}
                         className={`tabular-meta inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                           active
-                            ? "border-[#A8432E] bg-[#A8432E] text-[#FFF8F2]"
-                            : "border-white/85 bg-white/65 text-[#4A3C37]"
+                            ? "border-[#2D634E] bg-[#2D634E] text-[#F7FAF7]"
+                            : "border-white/85 bg-white/65 text-[#3A4A42]"
                         }`}
                       >
                         {meta.symbol !== meta.code && (

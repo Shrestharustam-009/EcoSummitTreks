@@ -24,10 +24,10 @@ export default function AnimatedElevationGraph({
   midLabel,
   peakLabel,
   className = "",
-  strokeColor = "#A8432E",
+  strokeColor = "#2D634E",
   fillColor = "rgba(232, 138, 96, 0.22)",
-  peakStrokeColor = "#FFF8F2",
-  labelClassName = "text-[#78655E]",
+  peakStrokeColor = "#F7FAF7",
+  labelClassName = "text-[#62746A]",
   viewBox = "0 0 300 40",
   height = "h-10",
 }: AnimatedElevationGraphProps) {
@@ -86,11 +86,11 @@ export default function AnimatedElevationGraph({
           <defs>
             <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor={strokeColor} />
-              <stop offset="100%" stopColor="#E88A60" />
+              <stop offset="100%" stopColor="#88BFA1" />
             </linearGradient>
             <linearGradient id={fillGradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#E88A60" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#E88A60" stopOpacity="0" />
+              <stop offset="0%" stopColor="#88BFA1" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#88BFA1" stopOpacity="0" />
             </linearGradient>
             <filter id={glowId} x="-10%" y="-35%" width="120%" height="170%">
               <feGaussianBlur stdDeviation="1.8" result="blur" />
@@ -136,9 +136,9 @@ export default function AnimatedElevationGraph({
               opacity: revealed ? 1 : 0,
             }}
           >
-            <span className="block h-2.5 w-2.5 rounded-full bg-[#E88A60]/35 flex items-center justify-center">
+            <span className="block h-2.5 w-2.5 rounded-full bg-[#88BFA1]/35 flex items-center justify-center">
               <span
-                className="block h-1.5 w-1.5 rounded-full bg-[#A8432E] ring-[1.5px]"
+                className="block h-1.5 w-1.5 rounded-full bg-[#2D634E] ring-[1.5px]"
                 style={{ ["--tw-ring-color" as string]: peakStrokeColor }}
               />
             </span>

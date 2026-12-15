@@ -233,6 +233,7 @@ interface FaqDraft {
 }
 
 interface ReviewDraft {
+  id?: string;
   authorName: string;
   authorCountry: string;
   rating: number;
@@ -364,8 +365,8 @@ function buildInitialFormState(
       categories: categories[0] ? [categories[0].slug] : ["trekking"],
       region: "",
       area: "",
-      image: "/images/trips/everest.jpg",
-      gallery: ["/images/trips/everest.jpg"],
+      image: "/images/redesign/trip-khumbu.jpg",
+      gallery: ["/images/redesign/trip-khumbu.jpg"],
       mapImage: "",
       videoUrl: "",
       days: "12",
@@ -542,6 +543,7 @@ function buildInitialFormState(
       answer: f.answer,
     })),
     reviews: trip.reviews.map((r) => ({
+      id: r.id,
       authorName: r.authorName,
       authorCountry: r.authorCountry ?? "",
       rating: r.rating,
@@ -1139,6 +1141,7 @@ export default function AdminTripEditorClient({
   );
   const [slugTouched, setSlugTouched] = useState(mode === "edit");
   const [saving, setSaving] = useState(false);
+  const [deletedReviewIds, setDeletedReviewIds] = useState<string[]>([]);
   const [geoSearching, setGeoSearching] = useState(false);
   const [geoError, setGeoError] = useState("");
   const [geoResults, setGeoResults] = useState<
@@ -1469,6 +1472,7 @@ export default function AdminTripEditorClient({
         (r) => r.authorName.trim().length >= 2 && r.comment.trim().length >= 5
       )
       .map((r) => ({
+        id: r.id ?? null,
         authorName: r.authorName.trim(),
         authorCountry: r.authorCountry.trim() || null,
         rating: Math.min(5, Math.max(1, r.rating || 5)),
@@ -1486,7 +1490,7 @@ export default function AdminTripEditorClient({
       categories: form.categories,
       region: form.region.trim() || null,
       area: form.area.trim(),
-      image: form.image.trim() || "/images/trips/everest.jpg",
+      image: form.image.trim() || "/images/redesign/trip-khumbu.jpg",
       gallery: uniqueGalleryPhotos,
       mapImage: form.mapImage.trim() || null,
       videoUrl: form.videoUrl.trim() || null,
@@ -1603,6 +1607,7 @@ export default function AdminTripEditorClient({
       departures: cleanDepartures,
       faqs: cleanFaqs,
       reviews: cleanReviews,
+      ...(isEdit ? { deletedReviewIds } : {}),
     };
 
     try {
@@ -1613,7 +1618,32 @@ export default function AdminTripEditorClient({
       const json = (await res.json()) as {
         ok: boolean;
         error?: string;
-        trip?: { id: string; slug: string };
+        trip?: {
+          id: string;
+          slug: string;
+          departures?: Array<{
+            id: string;
+            startDate: string;
+            endDate: string | null;
+            priceOverride: number | null;
+            seatsTotal: number;
+            seatsBooked: number;
+            status: DepartureDraft["status"];
+            notes: string | null;
+            _count?: { bookings: number };
+          }>;
+          reviews?: Array<{
+            id: string;
+            authorName: string;
+            authorCountry: string | null;
+            rating: number;
+            title: string | null;
+            comment: string;
+            tripDate: string | null;
+            verified: boolean;
+            isPublished: boolean;
+          }>;
+        };
       };
       if (!res.ok || !json.ok || !json.trip) {
         setStatusMsg({
@@ -1629,10 +1659,44 @@ export default function AdminTripEditorClient({
         return;
       }
 
+      setDeletedReviewIds([]);
       setForm((prev) => ({
         ...prev,
         slug: json.trip?.slug ?? prev.slug,
         isPublished: nextPublished,
+        ...(Array.isArray(json.trip?.departures)
+          ? {
+              departures: json.trip.departures.map((dep) => ({
+                id: dep.id,
+                startDate: toDateInputValue(dep.startDate),
+                endDate: toDateInputValue(dep.endDate),
+                priceOverride:
+                  dep.priceOverride !== null && dep.priceOverride !== undefined
+                    ? String(dep.priceOverride)
+                    : "",
+                seatsTotal: String(dep.seatsTotal),
+                seatsBooked: String(dep.seatsBooked),
+                status: dep.status,
+                notes: dep.notes ?? "",
+                bookingCount: dep._count?.bookings ?? 0,
+              })),
+            }
+          : {}),
+        ...(Array.isArray(json.trip?.reviews)
+          ? {
+              reviews: json.trip.reviews.map((r) => ({
+                id: r.id,
+                authorName: r.authorName,
+                authorCountry: r.authorCountry ?? "",
+                rating: r.rating,
+                title: r.title ?? "",
+                comment: r.comment,
+                tripDate: toDateInputValue(r.tripDate),
+                verified: r.verified,
+                isPublished: r.isPublished,
+              })),
+            }
+          : {}),
       }));
       setStatusMsg({
         type: "ok",
@@ -4912,14 +4976,19 @@ export default function AdminTripEditorClient({
                       {canWrite && (
                         <button
                           type="button"
-                          onClick={() =>
+                          onClick={() => {
+                            if (rev.id) {
+                              setDeletedReviewIds((ids) =>
+                                ids.includes(rev.id!) ? ids : [...ids, rev.id!]
+                              );
+                            }
                             setForm((prev) => ({
                               ...prev,
                               reviews: prev.reviews.filter(
                                 (_, rIdx) => rIdx !== idx
                               ),
-                            }))
-                          }
+                            }));
+                          }}
                           className="rounded p-1 text-rose-500 hover:bg-rose-50 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />

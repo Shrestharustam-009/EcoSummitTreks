@@ -119,7 +119,7 @@ export default function CategoryTripsSlider({
   return (
     <section
       id="categories"
-      className="relative z-[2] w-full overflow-hidden bg-[#ECDDD2] py-14 md:py-20"
+      className="relative z-[2] w-full overflow-hidden bg-[#E4EBE3] py-14 md:py-20"
     >
       {/* Soft warm amber-rose ambient light orbs refracting gently behind Liquid Glass cards */}
       <div
@@ -130,14 +130,14 @@ export default function CategoryTripsSlider({
           className="absolute -right-24 top-1/4 h-[420px] w-[420px] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(232, 160, 122, 0.32) 0%, rgba(232, 160, 122, 0) 70%)",
+              "radial-gradient(circle, rgba(136, 191, 161, 0.32) 0%, rgba(136, 191, 161, 0) 70%)",
           }}
         />
         <div
           className="absolute -left-24 bottom-8 h-[380px] w-[380px] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(209, 134, 108, 0.22) 0%, rgba(209, 134, 108, 0) 70%)",
+              "radial-gradient(circle, rgba(102, 154, 126, 0.22) 0%, rgba(102, 154, 126, 0) 70%)",
           }}
         />
       </div>
@@ -145,17 +145,17 @@ export default function CategoryTripsSlider({
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-10 space-y-6">
         {/* Header Row */}
         <div className="space-y-2 max-w-2xl">
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
             {cleanEyebrow(config.eyebrow, "Curated Expeditions")}
           </p>
           <h2
             data-reveal-heading
-            className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#211715]"
+            className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#15201B]"
           >
             {config.title || "Explore by Category"}
           </h2>
           {config.subtitle && (
-            <p className="text-[14.5px] md:text-[15px] leading-[1.68] text-[#4A3C37]">
+            <p className="text-[14.5px] md:text-[15px] leading-[1.68] text-[#3A4A42]">
               {config.subtitle}
             </p>
           )}
@@ -173,7 +173,7 @@ export default function CategoryTripsSlider({
               <span
                 aria-hidden="true"
                 data-category-glass-bubble
-                className="pointer-events-none absolute top-1 bottom-1 rounded-full bg-white/65 border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(33,23,21,0.08)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute top-1 bottom-1 rounded-full bg-white/65 border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(21, 32, 27,0.08)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
                   left: `${tabBubble.left}px`,
                   width: `${tabBubble.width}px`,
@@ -192,12 +192,12 @@ export default function CategoryTripsSlider({
                 onMouseEnter={() => setHoveredSlug("all")}
                 className={`relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                   targetTabSlug === "all"
-                    ? "text-[#211715]"
-                    : "text-[#4A3C37] hover:text-[#211715]"
+                    ? "text-[#15201B]"
+                    : "text-[#3A4A42] hover:text-[#15201B]"
                 }`}
               >
                 <span>All</span>
-                <span className="tabular-meta inline-flex items-center justify-center rounded-full bg-[#A8432E]/12 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#A8432E]">
+                <span className="tabular-meta inline-flex items-center justify-center rounded-full bg-[#2D634E]/12 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#2D634E]">
                   {trips.length}
                 </span>
               </button>
@@ -218,12 +218,12 @@ export default function CategoryTripsSlider({
                     onMouseEnter={() => setHoveredSlug(cat.slug)}
                     className={`relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                       isHighlighted
-                        ? "text-[#211715]"
-                        : "text-[#4A3C37] hover:text-[#211715]"
+                        ? "text-[#15201B]"
+                        : "text-[#3A4A42] hover:text-[#15201B]"
                     }`}
                   >
                     <span>{cat.name}</span>
-                    <span className="tabular-meta inline-flex items-center justify-center rounded-full bg-[#A8432E]/12 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#A8432E]">
+                    <span className="tabular-meta inline-flex items-center justify-center rounded-full bg-[#2D634E]/12 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#2D634E]">
                       {count}
                     </span>
                   </button>
@@ -237,7 +237,7 @@ export default function CategoryTripsSlider({
               type="button"
               onClick={() => scrollRail(-1)}
               aria-label="Previous trips"
-              className="glass-sunset flex h-9 w-9 items-center justify-center rounded-full text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors cursor-pointer"
+              className="glass-sunset flex h-9 w-9 items-center justify-center rounded-full text-[#15201B] hover:bg-white/85 hover:text-[#2D634E] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
             </button>
@@ -245,7 +245,7 @@ export default function CategoryTripsSlider({
               type="button"
               onClick={() => scrollRail(1)}
               aria-label="Next trips"
-              className="glass-sunset flex h-9 w-9 items-center justify-center rounded-full text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors cursor-pointer"
+              className="glass-sunset flex h-9 w-9 items-center justify-center rounded-full text-[#15201B] hover:bg-white/85 hover:text-[#2D634E] transition-colors cursor-pointer"
             >
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -259,10 +259,10 @@ export default function CategoryTripsSlider({
             hoverLift={false}
             className="rounded-2xl p-8 text-center"
           >
-            <p className="relative z-10 font-display text-xl font-bold tracking-[-0.02em] text-[#211715]">
+            <p className="relative z-10 font-display text-xl font-bold tracking-[-0.02em] text-[#15201B]">
               No routes assigned to this category yet.
             </p>
-            <p className="relative z-10 mt-1.5 text-[14px] text-[#4A3C37]">
+            <p className="relative z-10 mt-1.5 text-[14px] text-[#3A4A42]">
               Select another category tab or view all published expeditions.
             </p>
           </GlassCard>
@@ -322,7 +322,7 @@ export default function CategoryTripsSlider({
                     className="flex h-full flex-col rounded-2xl"
                   >
                     {/* Upper ~65% Full-Bleed Photography + Hover Elevation Curve & Summit Altitude Pill */}
-                    <div className="relative h-[205px] w-full overflow-hidden bg-[#2B1817]">
+                    <div className="relative h-[205px] w-full overflow-hidden bg-[#162620]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={imgSrc}
@@ -330,7 +330,7 @@ export default function CategoryTripsSlider({
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211715]/62 via-[#211715]/12 to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15201B]/62 via-[#15201B]/12 to-transparent" />
                       <div className="absolute top-2.5 right-2.5 z-10">
                         <CompareToggleButton
                           slug={trip.slug}
@@ -346,12 +346,12 @@ export default function CategoryTripsSlider({
 
                     {/* Lower ~35% Frosted Liquid Glass Bottom Dock */}
                     <div className="relative z-10 flex flex-1 flex-col justify-between gap-2.5 p-4 sm:p-5">
-                      <h3 className="font-display text-[17px] sm:text-[18px] font-bold tracking-[-0.02em] leading-snug text-[#211715] group-hover:text-[#A8432E] transition-colors line-clamp-1">
+                      <h3 className="font-display text-[17px] sm:text-[18px] font-bold tracking-[-0.02em] leading-snug text-[#15201B] group-hover:text-[#2D634E] transition-colors line-clamp-1">
                         {trip.name}
                       </h3>
 
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 tabular-meta text-[11.5px] font-medium text-[#78655E]">
+                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 tabular-meta text-[11.5px] font-medium text-[#62746A]">
                           <span>
                             {trip.days} Days ·{" "}
                             {trip.maxAltitude.toLocaleString("en-US")}m ·
@@ -359,10 +359,14 @@ export default function CategoryTripsSlider({
                           <TripPriceDisplay
                             trip={trip}
                             variant="compact"
-                            prefix="From "
+                            prefix={
+                              trip.priceDisplayMode === "STARTING_FROM"
+                                ? "From "
+                                : ""
+                            }
                           />
                         </div>
-                        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#A8432E] whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#2D634E] whitespace-nowrap">
                           <span>View Itinerary</span>
                           <ArrowRight className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
                         </span>

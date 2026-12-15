@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import prisma from "@/lib/prisma";
+import { REDESIGN_MEDIA, resolveMediaUrl } from "@/lib/media";
 import { absoluteUrl, getSiteUrl } from "@/lib/seo";
 
 async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
@@ -54,7 +55,7 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, image: true, updatedAt: true },
       }),
       prisma.journalPost.findMany({
-        where: { isPublished: true },
+        where: { isPublished: true, publishedAt: { lte: new Date() } },
         select: { slug: true, image: true, updatedAt: true },
       }),
       prisma.companyPage.findMany({
@@ -70,20 +71,25 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/`, changeFrequency: "weekly", priority: 1.0 },
     { url: `${base}/destinations`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/compare`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${base}/treks`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${base}/travel-info`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/process`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/archive`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.75 },
   ];
 
+  const safeImage = (src: string | null | undefined, fallback: string = REDESIGN_MEDIA.tripKhumbu) =>
+    absoluteUrl(resolveMediaUrl(src, fallback));
+
   const countryRoutes: MetadataRoute.Sitemap = countries.map((c) => ({
     url: `${base}/destinations/country/${c.slug}`,
     lastModified: c.updatedAt,
     changeFrequency: "weekly",
     priority: 0.9,
-    images: c.heroImage ? [absoluteUrl(c.heroImage)] : undefined,
+    images: c.heroImage ? [safeImage(c.heroImage)] : undefined,
   }));
 
   const regionRoutes: MetadataRoute.Sitemap = regions.map((r) => ({
@@ -91,7 +97,7 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     lastModified: r.updatedAt,
     changeFrequency: "weekly",
     priority: 0.9,
-    images: r.heroImage ? [absoluteUrl(r.heroImage)] : undefined,
+    images: r.heroImage ? [safeImage(r.heroImage)] : undefined,
   }));
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => ({
@@ -99,7 +105,7 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     lastModified: cat.updatedAt,
     changeFrequency: "weekly",
     priority: 0.85,
-    images: cat.heroImage ? [absoluteUrl(cat.heroImage)] : undefined,
+    images: cat.heroImage ? [safeImage(cat.heroImage)] : undefined,
   }));
 
   const tripRoutes: MetadataRoute.Sitemap = trips.map((trip) => {
@@ -109,9 +115,11 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
           trip.image,
           ...(trip.gallery ?? []),
           ...(trip.mapImage ? [trip.mapImage] : []),
-        ].filter(Boolean)
+        ]
+          .filter(Boolean)
+          .map((img) => safeImage(img))
       )
-    ).map((img) => absoluteUrl(img));
+    );
 
     return {
       url: `${base}/destinations/${trip.slug}`,
@@ -127,7 +135,7 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     lastModified: trek.updatedAt,
     changeFrequency: "monthly",
     priority: 0.8,
-    images: trek.image ? [absoluteUrl(trek.image)] : undefined,
+    images: trek.image ? [safeImage(trek.image)] : undefined,
   }));
 
   const journalRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
@@ -135,23 +143,27 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     lastModified: post.updatedAt,
     changeFrequency: "monthly",
     priority: 0.8,
-    images: post.image ? [absoluteUrl(post.image)] : undefined,
+    images: post.image ? [safeImage(post.image, REDESIGN_MEDIA.blogGear)] : undefined,
   }));
 
-  const companyRoutes: MetadataRoute.Sitemap = companyPages.map((cp) => ({
-    url: `${base}/company/${cp.slug}`,
-    lastModified: cp.updatedAt,
-    changeFrequency: "monthly",
-    priority: 0.7,
-    images: cp.heroImage ? [absoluteUrl(cp.heroImage)] : undefined,
-  }));
+  const companyRoutes: MetadataRoute.Sitemap = companyPages
+    .filter((cp) => cp.slug !== "about")
+    .map((cp) => ({
+      url: `${base}/company/${cp.slug}`,
+      lastModified: cp.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: cp.heroImage
+        ? [safeImage(cp.heroImage, REDESIGN_MEDIA.aboutExpedition)]
+        : undefined,
+    }));
 
   const travelInfoRoutes: MetadataRoute.Sitemap = travelInfoPages.map((tip) => ({
     url: `${base}/travel-info/${tip.slug}`,
     lastModified: tip.updatedAt,
     changeFrequency: "monthly",
     priority: 0.7,
-    images: tip.heroImage ? [absoluteUrl(tip.heroImage)] : undefined,
+    images: tip.heroImage ? [safeImage(tip.heroImage)] : undefined,
   }));
 
   return [

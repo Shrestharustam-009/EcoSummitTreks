@@ -1213,46 +1213,44 @@ export default function AdminHomepageClient({
               />
             </div>
 
-            {form.heroShowHeadline && (
-              <div className="grid gap-4 md:grid-cols-3 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-                <div>
-                  <label className={LABEL_CLS}>Eyebrow Label</label>
-                  <input
-                    type="text"
-                    value={form.heroEyebrow}
-                    onChange={(e) =>
-                      setForm({ ...form, heroEyebrow: e.target.value })
-                    }
-                    className={INPUT_CLS}
-                    disabled={!canWrite}
-                  />
-                </div>
-                <div>
-                  <label className={LABEL_CLS}>Hero Headline</label>
-                  <input
-                    type="text"
-                    value={form.heroHeadline}
-                    onChange={(e) =>
-                      setForm({ ...form, heroHeadline: e.target.value })
-                    }
-                    className={INPUT_CLS}
-                    disabled={!canWrite}
-                  />
-                </div>
-                <div>
-                  <label className={LABEL_CLS}>Hero Subtitle</label>
-                  <input
-                    type="text"
-                    value={form.heroSubtitle}
-                    onChange={(e) =>
-                      setForm({ ...form, heroSubtitle: e.target.value })
-                    }
-                    className={INPUT_CLS}
-                    disabled={!canWrite}
-                  />
-                </div>
+            <div className="grid gap-4 md:grid-cols-3 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+              <div>
+                <label className={LABEL_CLS}>Eyebrow Label</label>
+                <input
+                  type="text"
+                  value={form.heroEyebrow}
+                  onChange={(e) =>
+                    setForm({ ...form, heroEyebrow: e.target.value })
+                  }
+                  className={INPUT_CLS}
+                  disabled={!canWrite}
+                />
               </div>
-            )}
+              <div>
+                <label className={LABEL_CLS}>Hero Headline</label>
+                <input
+                  type="text"
+                  value={form.heroHeadline}
+                  onChange={(e) =>
+                    setForm({ ...form, heroHeadline: e.target.value })
+                  }
+                  className={INPUT_CLS}
+                  disabled={!canWrite}
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Hero Subtitle</label>
+                <input
+                  type="text"
+                  value={form.heroSubtitle}
+                  onChange={(e) =>
+                    setForm({ ...form, heroSubtitle: e.target.value })
+                  }
+                  className={INPUT_CLS}
+                  disabled={!canWrite}
+                />
+              </div>
+            </div>
 
             {form.heroShowSearchBar && (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
@@ -1314,13 +1312,19 @@ export default function AdminHomepageClient({
       {tab === "most-selling" && (
         <form onSubmit={handleSave} className="space-y-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
-            <div className="border-b border-slate-100 pb-4">
+            <div className="border-b border-slate-100 pb-4 space-y-2">
               <h2 className="font-heading text-xl font-bold text-[#1c1917]">
-                Most Selling Trips Section
+                Most Selling Trips Section (Legacy)
               </h2>
               <p className="text-xs text-[#57534d]">
                 Customize headings, filter tabs, and hand-pick or reorder the exact trips shown right below the Hero.
               </p>
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-900">
+                Note: The active redesigned homepage uses the{" "}
+                <strong>Categories Showcase</strong> and{" "}
+                <strong>Luxury Trips</strong> tabs to curate homepage trip sliders.
+                Settings here are preserved for legacy compatibility.
+              </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -2671,10 +2675,10 @@ export default function AdminHomepageClient({
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="font-heading text-xl font-bold text-[#1c1917]">
-                  Trekking Regions Slider
+                  Trekking Regions Slider (Legacy)
                 </h2>
                 <p className="text-xs text-[#57534d]">
-                  Control the dynamic database-driven regions carousel displayed directly below Welcome &amp; About Us.
+                  Control the dynamic database-driven regions carousel. Note: On the active redesigned homepage, regions are featured in the floating navigation mega-menu and the <strong>Categories Showcase</strong> tab.
                 </p>
               </div>
               <Link

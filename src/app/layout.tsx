@@ -117,7 +117,7 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       className={`${dmSans.variable} ${inter.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-[#F4E9E0] font-sans text-[#211715] antialiased selection:bg-[#A8432E] selection:text-[#F5EDE4]">
+      <body className="min-h-screen flex flex-col bg-[#ECF0EB] font-sans text-[#15201B] antialiased selection:bg-[#2D634E] selection:text-[#F1F5F2]">
         <JsonLd data={buildOrganizationJsonLd(settings)} />
         <JsonLd data={buildWebSiteJsonLd(settings)} />
         <Suspense fallback={null}>

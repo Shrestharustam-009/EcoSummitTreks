@@ -20,7 +20,7 @@ export default function CustomerSignupPage() {
           Already registered?{" "}
           <Link
             href="/login"
-            className="text-[#A8432E] font-semibold hover:underline"
+            className="text-[#2D634E] font-semibold hover:underline"
           >
             Sign in →
           </Link>
@@ -29,7 +29,7 @@ export default function CustomerSignupPage() {
     >
       <Suspense
         fallback={
-          <div className="py-10 text-center text-xs font-medium text-[#78655E]">
+          <div className="py-10 text-center text-xs font-medium text-[#62746A]">
             Loading signup form...
           </div>
         }

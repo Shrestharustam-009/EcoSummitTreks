@@ -5,6 +5,10 @@ import { getSiteSettings } from "@/lib/data";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { SITE_LANGUAGE_CODES } from "@/lib/languages";
 import {
+  normalizeLanguageCode,
+  parseLocalizationConfig,
+} from "@/lib/localization";
+import {
   revalidateHomepage,
   revalidatePublicCatalog,
   revalidateSeoAndSettings,
@@ -114,6 +118,23 @@ export async function PATCH(request: Request) {
     const d = parsed.data;
 
     if (d.type === "settings") {
+      const existingSetting = await prisma.siteSetting.findUnique({
+        where: { id: "default" },
+        select: { localizationConfig: true },
+      });
+      const currentLoc = parseLocalizationConfig(
+        existingSetting?.localizationConfig,
+        d.defaultLanguage
+      );
+      const nextDefaultLang =
+        normalizeLanguageCode(d.defaultLanguage) ?? currentLoc.defaultLanguage;
+      const nextLocalizationConfig = {
+        defaultLanguage: nextDefaultLang,
+        enabledLanguages: currentLoc.enabledLanguages.includes(nextDefaultLang)
+          ? currentLoc.enabledLanguages
+          : [nextDefaultLang, ...currentLoc.enabledLanguages],
+      };
+
       const settings = await prisma.siteSetting.upsert({
         where: { id: "default" },
         update: {
@@ -127,6 +148,7 @@ export async function PATCH(request: Request) {
             ? { expertAdviceAvatarUrl: d.expertAdviceAvatarUrl }
             : {}),
           defaultLanguage: d.defaultLanguage,
+          localizationConfig: nextLocalizationConfig,
           officeAddress: d.officeAddress,
           registrationNo: d.registrationNo,
           defaultMetaTitle: d.defaultMetaTitle,
@@ -154,6 +176,7 @@ export async function PATCH(request: Request) {
             ? { expertAdviceAvatarUrl: d.expertAdviceAvatarUrl }
             : {}),
           defaultLanguage: d.defaultLanguage,
+          localizationConfig: nextLocalizationConfig,
           officeAddress: d.officeAddress,
           registrationNo: d.registrationNo,
           defaultMetaTitle: d.defaultMetaTitle,

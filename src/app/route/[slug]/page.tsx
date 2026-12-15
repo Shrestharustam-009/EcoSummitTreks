@@ -53,20 +53,20 @@ async function RouteDetailContent({
 
   if (!trek) {
     return (
-      <div className="min-h-[75vh] bg-[#F4E9E0] pt-28 flex flex-col items-center justify-center px-6 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+      <div className="min-h-[75vh] bg-[#ECF0EB] pt-28 flex flex-col items-center justify-center px-6 text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
           Survey Ledger
         </p>
-        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#211715]">
+        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#15201B]">
           Route Dossier Not Found
         </h1>
-        <p className="mt-3 text-[15px] text-[#4A3C37] max-w-md leading-relaxed">
+        <p className="mt-3 text-[15px] text-[#3A4A42] max-w-md leading-relaxed">
           This technical route specification could not be found in our survey
           archive.
         </p>
         <Link
           href="/treks"
-          className="mt-6 rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-6 py-2.5 text-sm font-semibold text-[#FFF8F2] transition-colors"
+          className="mt-6 rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-6 py-2.5 text-sm font-semibold text-[#F7FAF7] transition-colors"
         >
           Browse All Treks
         </Link>
@@ -98,8 +98,8 @@ export default function RouteDetailsPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F4E9E0] flex items-center justify-center">
-          <p className="text-sm font-medium text-[#A8432E]">
+        <div className="min-h-screen bg-[#ECF0EB] flex items-center justify-center">
+          <p className="text-sm font-medium text-[#2D634E]">
             Loading Expedition Dossier…
           </p>
         </div>

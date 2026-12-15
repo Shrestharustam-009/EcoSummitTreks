@@ -20,42 +20,42 @@ export function CompanyPageView({
   return (
     <div
       data-company-page={page.slug}
-      className="relative min-h-screen overflow-x-clip bg-[#F4E9E0] text-[#211715] font-sans"
+      className="relative min-h-screen overflow-x-clip bg-[#ECF0EB] text-[#15201B] font-sans"
     >
       <TopographicContours corners={["bottom-left", "top-right"]} />
 
       {/* Editorial Header Band */}
-      <div className="relative z-10 border-b border-[#211715]/8 pt-28 md:pt-32 pb-10">
+      <div className="relative z-10 border-b border-[#15201B]/8 pt-28 md:pt-32 pb-10">
         <div className="mx-auto max-w-[1160px] px-6 lg:px-10 space-y-4">
           <nav
             aria-label="Breadcrumb"
-            className="text-xs font-medium flex flex-wrap items-center gap-2 text-[#78655E]"
+            className="text-xs font-medium flex flex-wrap items-center gap-2 text-[#62746A]"
           >
-            <Link href="/" className="hover:text-[#A8432E] transition-colors">
+            <Link href="/" className="hover:text-[#2D634E] transition-colors">
               Home
             </Link>
             <span className="opacity-45">/</span>
             <Link
               href="/about"
-              className="hover:text-[#A8432E] transition-colors"
+              className="hover:text-[#2D634E] transition-colors"
             >
               Company
             </Link>
             <span className="opacity-45">/</span>
-            <span className="text-[#A8432E] font-semibold">
+            <span className="text-[#2D634E] font-semibold">
               {page.navLabel}
             </span>
           </nav>
 
           <div className="space-y-2 max-w-3xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
               {(page.eyebrow || "Company").replace(/^\d+\s*[\/—–-]\s*/, "")}
             </p>
-            <h1 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-bold text-[#211715] tracking-[-0.03em] leading-[1.08]">
+            <h1 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-bold text-[#15201B] tracking-[-0.03em] leading-[1.08]">
               {page.title}
             </h1>
             {page.subtitle && (
-              <p className="text-[15px] text-[#4A3C37] leading-[1.68] max-w-2xl">
+              <p className="text-[15px] text-[#3A4A42] leading-[1.68] max-w-2xl">
                 {page.subtitle}
               </p>
             )}
@@ -69,7 +69,7 @@ export function CompanyPageView({
           {/* Left Main Content */}
           <div className="space-y-6 min-w-0">
             {heroSrc && (
-              <div className="rounded-3xl border border-white/80 bg-[#EADAD0] overflow-hidden shadow-md aspect-[16/9] max-h-[380px] w-full">
+              <div className="rounded-3xl border border-white/80 bg-[#DFE8DF] overflow-hidden shadow-md aspect-[16/9] max-h-[380px] w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={heroSrc}
@@ -102,7 +102,7 @@ export function CompanyPageView({
                     className="rounded-2xl flex flex-col"
                   >
                     {card.imageUrl && (
-                      <div className="aspect-[16/10] w-full bg-[#EADAD0] overflow-hidden">
+                      <div className="aspect-[16/10] w-full bg-[#DFE8DF] overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={resolveMediaUrl(
@@ -116,15 +116,15 @@ export function CompanyPageView({
                     )}
                     <div className="relative z-10 p-5 space-y-2 flex-1">
                       {card.subtitle && (
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#A8432E]">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#2D634E]">
                           {card.subtitle}
                         </span>
                       )}
-                      <h2 className="font-display text-lg font-bold text-[#211715] leading-snug">
+                      <h2 className="font-display text-lg font-bold text-[#15201B] leading-snug">
                         {card.title}
                       </h2>
                       {card.description && (
-                        <p className="text-[14px] text-[#4A3C37] leading-relaxed">
+                        <p className="text-[14px] text-[#3A4A42] leading-relaxed">
                           {card.description}
                         </p>
                       )}
@@ -147,7 +147,7 @@ export function CompanyPageView({
                   aria-label="Company sections"
                   className="relative z-10 space-y-2"
                 >
-                  <p className="px-2.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                  <p className="px-2.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                     Company Directory
                   </p>
                   <div className="space-y-1">
@@ -159,14 +159,14 @@ export function CompanyPageView({
                           href={`/company/${encodeURIComponent(item.slug)}`}
                           className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13px] transition-colors ${
                             active
-                              ? "bg-[#A8432E] text-[#FFF8F2] font-semibold shadow-xs"
-                              : "text-[#4A3C37] hover:bg-white/65 hover:text-[#211715] font-medium"
+                              ? "bg-[#2D634E] text-[#F7FAF7] font-semibold shadow-xs"
+                              : "text-[#3A4A42] hover:bg-white/65 hover:text-[#15201B] font-medium"
                           }`}
                         >
                           <span className="truncate">{item.navLabel}</span>
                           <ChevronRight
                             className={`h-3.5 w-3.5 shrink-0 ${
-                              active ? "text-[#FFF8F2]" : "text-[#78655E]"
+                              active ? "text-[#F7FAF7]" : "text-[#62746A]"
                             }`}
                           />
                         </Link>
@@ -183,25 +183,25 @@ export function CompanyPageView({
               className="rounded-2xl p-5"
             >
               <div className="relative z-10 space-y-3">
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                   <Compass className="h-3.5 w-3.5" />
                   <span>Need Assistance?</span>
                 </p>
-                <p className="text-[13px] text-[#4A3C37] leading-relaxed">
+                <p className="text-[13px] text-[#3A4A42] leading-relaxed">
                   Questions about custom Himalayan itineraries, permits, or
                   payments? Reach our Kathmandu team directly.
                 </p>
                 <div className="flex flex-col gap-2 pt-1">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-4 py-2.5 text-xs font-semibold text-[#FFF8F2] transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-4 py-2.5 text-xs font-semibold text-[#F7FAF7] transition-colors"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     <span>Contact Our Team</span>
                   </Link>
                   <Link
                     href="/destinations"
-                    className="inline-flex items-center justify-center gap-1 rounded-full border border-white/85 bg-white/65 px-4 py-2 text-xs font-semibold text-[#211715] hover:border-[#A8432E]/45 hover:text-[#A8432E] transition-colors"
+                    className="inline-flex items-center justify-center gap-1 rounded-full border border-white/85 bg-white/65 px-4 py-2 text-xs font-semibold text-[#15201B] hover:border-[#2D634E]/45 hover:text-[#2D634E] transition-colors"
                   >
                     <span>Browse Treks</span>
                     <ArrowRight className="h-3.5 w-3.5" />

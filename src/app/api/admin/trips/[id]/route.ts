@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth/guards";
-import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
+import {
+  revalidateHomepage,
+  revalidatePublicCatalog,
+  slugify,
+} from "@/lib/admin-cache";
 import { tripPatchSchema } from "@/lib/admin-trip-schemas";
 
 class DepartureConflictError extends Error {}
@@ -272,21 +276,62 @@ export async function PATCH(
       }
 
       if (d.reviews !== undefined) {
-        await tx.tripReview.deleteMany({ where: { tripId: id } });
-        if (d.reviews.length > 0) {
-          await tx.tripReview.createMany({
-            data: d.reviews.map((r) => ({
-              tripId: id,
-              authorName: r.authorName,
-              authorCountry: r.authorCountry || null,
-              rating: r.rating,
-              title: r.title || null,
-              comment: r.comment,
-              tripDate: r.tripDate ? new Date(r.tripDate) : null,
-              verified: r.verified,
-              isPublished: r.isPublished,
-            })),
-          });
+        const existingReviews = await tx.tripReview.findMany({
+          where: { tripId: id },
+          select: { id: true },
+        });
+        const existingReviewIds = new Set(existingReviews.map((r) => r.id));
+
+        if (d.deletedReviewIds !== undefined) {
+          const validDeletes = d.deletedReviewIds.filter((rid) =>
+            existingReviewIds.has(rid)
+          );
+          if (validDeletes.length > 0) {
+            await tx.tripReview.deleteMany({
+              where: { id: { in: validDeletes }, tripId: id },
+            });
+          }
+        } else {
+          const submittedReviewIds = new Set(
+            d.reviews
+              .map((r) => r.id)
+              .filter((rid): rid is string => Boolean(rid))
+          );
+          const toDeleteReviewIds = existingReviews
+            .map((r) => r.id)
+            .filter((rid) => !submittedReviewIds.has(rid));
+          if (toDeleteReviewIds.length > 0) {
+            await tx.tripReview.deleteMany({
+              where: { id: { in: toDeleteReviewIds }, tripId: id },
+            });
+          }
+        }
+
+        for (const r of d.reviews) {
+          const reviewData = {
+            authorName: r.authorName,
+            authorCountry: r.authorCountry || null,
+            rating: r.rating,
+            title: r.title || null,
+            comment: r.comment,
+            tripDate: r.tripDate ? new Date(r.tripDate) : null,
+            verified: r.verified,
+            isPublished: r.isPublished,
+          };
+
+          if (r.id && existingReviewIds.has(r.id)) {
+            await tx.tripReview.update({
+              where: { id: r.id },
+              data: reviewData,
+            });
+          } else {
+            await tx.tripReview.create({
+              data: {
+                tripId: id,
+                ...reviewData,
+              },
+            });
+          }
         }
       }
 
@@ -345,7 +390,27 @@ export async function PATCH(
         }
       }
 
-      return trip;
+      const refreshed = await tx.trip.findUnique({
+        where: { id },
+        include: {
+          departures: {
+            orderBy: { startDate: "asc" },
+            include: { _count: { select: { bookings: true } } },
+          },
+          reviews: { orderBy: { createdAt: "desc" } },
+          _count: {
+            select: {
+              itinerary: true,
+              departures: true,
+              bookings: true,
+              faqs: true,
+              reviews: true,
+            },
+          },
+        },
+      });
+
+      return refreshed ?? trip;
     });
 
     revalidatePublicCatalog([
@@ -353,6 +418,7 @@ export async function PATCH(
       `/destinations/${updated.slug}`,
       "/compare",
     ]);
+    revalidateHomepage();
     return NextResponse.json({ ok: true, trip: updated });
   } catch (err) {
     if (err instanceof DepartureConflictError) {

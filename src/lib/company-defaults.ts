@@ -79,7 +79,7 @@ We believe great alpine travel is never rushed. By building generous acclimatiza
     title: "About Nepal Society Treks",
     subtitle:
       "Kathmandu-based mountain outfitters crafting safe, authentic Himalayan journeys led by licensed local Sherpa and trekking guides.",
-    heroImage: "/images/about-himalayan-trail.jpg",
+    heroImage: "/images/redesign/about-expedition.jpg",
     content: `## Who We Are
 
 Founded in Thamel, Kathmandu by experienced Himalayan trekking leaders, **Nepal Society Treks** pairs bilingual mountain hospitality with deep regional trail knowledge across Nepal, Tibet, and Bhutan.
@@ -132,7 +132,7 @@ We run every expedition and teahouse trek directly through our own local crew â€
     title: "Our Team",
     subtitle:
       "Meet the certified sirdars, alpine guides, high-altitude porters, and Kathmandu trip planners behind every Nepal Society Treks departure.",
-    heroImage: "/images/welcomes-to-mountains.jpg",
+    heroImage: "/images/redesign/trip-khumbu.jpg",
     content: `## Led by People Who Grew Up in the Himalaya
 
 Behind every smooth crossing of Cho La, Larkya La, or Thorong La is a dedicated local crew who know the mountain weather, valley villages, and teahouse hosts by name.
@@ -148,28 +148,28 @@ Behind every smooth crossing of Cho La, Larkya La, or Thorong La is a dedicated 
         subtitle: "Senior Trekking Sirdar Â· Khumbu",
         description:
           "Over 18 years leading Everest Base Camp, Gokyo Lakes, and Three High Passes crossings with a calm, safety-first approach.",
-        imageUrl: "/images/trips/everest.jpg",
+        imageUrl: "/images/redesign/trip-khumbu.jpg",
       },
       {
         title: "Dawa Tamang",
         subtitle: "Lead Alpine & Langtang Specialist",
         description:
           "Certified NATHM guide specializing in Langtang Valley, Helambu, Gosainkunda, and Manaslu Circuit cultural treks.",
-        imageUrl: "/images/trips/langtang.jpg",
+        imageUrl: "/images/redesign/trip-manaslu.jpg",
       },
       {
         title: "Nima Gurung",
         subtitle: "Annapurna & Upper Mustang Guide",
         description:
           "Deep knowledge of Mustang's rain-shadow trails, Annapurna Sanctuary, and Nar Phu restricted-area itineraries.",
-        imageUrl: "/images/trips/annapurna.jpg",
+        imageUrl: "/images/redesign/trip-annapurna.jpg",
       },
       {
         title: "Kathmandu Operations Desk",
         subtitle: "Permits, Flights & Guest Concierge",
         description:
           "Handles TIMS, National Park & Restricted Area permits, Lukla flights, hotel transfers, and 24/7 traveler assistance.",
-        imageUrl: "/images/trips/kathmandu.jpg",
+        imageUrl: "/images/redesign/about-expedition.jpg",
       },
     ],
     isLegalDocs: false,
@@ -187,7 +187,7 @@ Behind every smooth crossing of Cho La, Larkya La, or Thorong La is a dedicated 
     title: "Our Vision & Mission",
     subtitle:
       "Elevating slow, respectful Himalayan mountain travel that safeguards fragile alpine valleys and empowers mountain communities.",
-    heroImage: "/images/hero-himalayan-sunrise.jpg",
+    heroImage: "/images/redesign/trip-khumbu.jpg",
     content: `## Our Guiding Vision
 
 Mountain travel should leave both the traveler and the host valley stronger than before. We envision a Himalayan trekking culture centered on **unhurried exploration, genuine cultural respect, and measurable local benefit**.
@@ -256,7 +256,7 @@ Mountain travel should leave both the traveler and the host valley stronger than
     title: "Why Travel With Nepal Society Treks",
     subtitle:
       "Transparent all-inclusive planning, handpicked mountain lodges, and reliable Kathmandu-to-pass logistics every step of the way.",
-    heroImage: "/images/why-us-mountain.jpg",
+    heroImage: "/images/redesign/trip-annapurna.jpg",
     content: `## Built Around Clarity, Safety & Warmth
 
 Choosing a mountain outfitter means trusting a team with your health, time, and once-in-a-lifetime Himalayan memories. Here is why guests return to trek with us season after season:
@@ -305,7 +305,7 @@ Choosing a mountain outfitter means trusting a team with your health, time, and 
     title: "Responsible Travel Policy",
     subtitle:
       "Fair porter welfare, environmental protection, and respectful cultural engagement across every trail we walk.",
-    heroImage: "/images/hero-himalayan-meadow.jpg",
+    heroImage: "/images/redesign/trip-manaslu.jpg",
     content: `## Protecting the Mountains & People Who Host Us
 
 Trekking in fragile alpine ecosystems carries a shared responsibility. Nepal Society Treks upholds strict welfare and sustainability commitments across all operations:

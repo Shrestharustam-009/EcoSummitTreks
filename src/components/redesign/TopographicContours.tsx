@@ -106,7 +106,7 @@ export default function TopographicContours({
           className="absolute -bottom-8 -left-8 h-[72%] w-[56%] max-w-[680px] min-w-[340px] will-change-transform"
         >
           <g
-            stroke="#8E6C5D"
+            stroke="#5F7B6C"
             strokeWidth="1"
             strokeOpacity="0.14"
             strokeLinecap="round"
@@ -128,7 +128,7 @@ export default function TopographicContours({
           className="absolute -top-8 -right-8 h-[72%] w-[56%] max-w-[680px] min-w-[340px] will-change-transform"
         >
           <g
-            stroke="#8E6C5D"
+            stroke="#5F7B6C"
             strokeWidth="1"
             strokeOpacity="0.14"
             strokeLinecap="round"

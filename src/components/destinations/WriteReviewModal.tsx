@@ -11,6 +11,7 @@ import {
   UserPlus,
   X,
 } from "lucide-react";
+import { authFetch } from "@/lib/auth/client";
 
 interface CustomerInfo {
   fullName: string;
@@ -54,8 +55,8 @@ export function WriteReviewModal({
         if (!active) return;
         if (data?.authenticated && data?.customer) {
           setCustomer(data.customer);
-          if (!authorCountry && data.customer.country) {
-            setAuthorCountry(data.customer.country);
+          if (data.customer.country) {
+            setAuthorCountry((prev) => prev || data.customer.country);
           }
         } else {
           setCustomer(null);
@@ -71,7 +72,7 @@ export function WriteReviewModal({
     return () => {
       active = false;
     };
-  }, [open, authorCountry]);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -96,10 +97,8 @@ export function WriteReviewModal({
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/reviews", {
+      const res = await authFetch("/api/reviews", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
         body: JSON.stringify({
           tripSlug,
           rating,
@@ -130,29 +129,29 @@ export function WriteReviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-[75] flex items-center justify-center bg-[#1E1315]/70 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[75] flex items-center justify-center bg-[#111C18]/70 p-4 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="write-review-modal-title"
     >
       <div
-        className="relative w-full max-w-lg rounded-3xl border border-white/75 bg-[#F4E9E0]/95 backdrop-blur-2xl shadow-2xl overflow-hidden text-[#211715]"
+        className="relative w-full max-w-lg rounded-3xl border border-white/75 bg-[#ECF0EB]/95 backdrop-blur-2xl shadow-2xl overflow-hidden text-[#15201B]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#211715]/10 bg-white/45 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#15201B]/10 bg-white/45 px-6 py-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
               Share Your Experience
             </p>
             <h3
               id="write-review-modal-title"
-              className="font-display text-xl font-bold tracking-[-0.02em] text-[#211715] mt-0.5"
+              className="font-display text-xl font-bold tracking-[-0.02em] text-[#15201B] mt-0.5"
             >
               Write a Traveller Review
             </h3>
-            <p className="text-xs text-[#78655E] mt-0.5 line-clamp-1">
+            <p className="text-xs text-[#62746A] mt-0.5 line-clamp-1">
               {tripName}
             </p>
           </div>
@@ -160,7 +159,7 @@ export function WriteReviewModal({
             type="button"
             onClick={onClose}
             aria-label="Close review modal"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/80 bg-white/70 text-[#4A3C37] hover:text-[#211715] transition-colors cursor-pointer"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/80 bg-white/70 text-[#3A4A42] hover:text-[#15201B] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -169,8 +168,8 @@ export function WriteReviewModal({
         {/* Body */}
         <div className="p-6">
           {checkingAuth ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-sm text-[#78655E]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#A8432E]" />
+            <div className="flex items-center justify-center gap-2 py-10 text-sm text-[#62746A]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#2D634E]" />
               <span>Checking account status…</span>
             </div>
           ) : submittedMsg ? (
@@ -179,10 +178,10 @@ export function WriteReviewModal({
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <div className="space-y-1.5">
-                <h4 className="font-display text-lg font-bold text-[#211715]">
+                <h4 className="font-display text-lg font-bold text-[#15201B]">
                   Review Submitted for Approval
                 </h4>
-                <p className="text-sm text-[#4A3C37] leading-relaxed max-w-sm mx-auto">
+                <p className="text-sm text-[#3A4A42] leading-relaxed max-w-sm mx-auto">
                   {submittedMsg}
                 </p>
               </div>
@@ -192,21 +191,21 @@ export function WriteReviewModal({
                   setSubmittedMsg(null);
                   onClose();
                 }}
-                className="inline-flex items-center justify-center rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-6 py-2.5 text-sm font-semibold text-[#FFF8F2] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-6 py-2.5 text-sm font-semibold text-[#F7FAF7] transition-colors cursor-pointer"
               >
                 Back to Trip Page
               </button>
             </div>
           ) : !customer ? (
             <div className="py-2 text-center space-y-4">
-              <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#A8432E]/12 text-[#A8432E]">
+              <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#2D634E]/12 text-[#2D634E]">
                 <PenLine className="h-5 w-5" />
               </div>
               <div className="space-y-1.5">
-                <h4 className="font-display text-lg font-bold text-[#211715]">
+                <h4 className="font-display text-lg font-bold text-[#15201B]">
                   Sign in required to write a review
                 </h4>
-                <p className="text-sm text-[#4A3C37] leading-relaxed max-w-sm mx-auto">
+                <p className="text-sm text-[#3A4A42] leading-relaxed max-w-sm mx-auto">
                   To keep feedback authentic, only signed-in travellers can
                   submit ratings and comments. New reviews go live once approved
                   by our Kathmandu team.
@@ -215,14 +214,14 @@ export function WriteReviewModal({
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 <Link
                   href={`/login?next=${returnPath}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#FFF8F2] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#F7FAF7] transition-colors"
                 >
                   <LogIn className="h-4 w-4" />
                   <span>Sign In to Review</span>
                 </Link>
                 <Link
                   href={`/signup?next=${returnPath}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#211715] hover:border-[#A8432E]/45 hover:text-[#A8432E] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#15201B] hover:border-[#2D634E]/45 hover:text-[#2D634E] transition-colors"
                 >
                   <UserPlus className="h-4 w-4" />
                   <span>Create Account</span>
@@ -232,9 +231,9 @@ export function WriteReviewModal({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="flex items-center justify-between rounded-2xl border border-white/80 bg-white/55 px-4 py-2.5 text-xs">
-                <span className="text-[#4A3C37]">
+                <span className="text-[#3A4A42]">
                   Posting as{" "}
-                  <strong className="font-semibold text-[#211715]">
+                  <strong className="font-semibold text-[#15201B]">
                     {customer.fullName}
                   </strong>
                 </span>
@@ -245,7 +244,7 @@ export function WriteReviewModal({
 
               {/* Star Rating */}
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#78655E] mb-1.5">
+                <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#62746A] mb-1.5">
                   Your Rating *
                 </label>
                 <div className="flex items-center gap-1">
@@ -265,13 +264,13 @@ export function WriteReviewModal({
                           className={`h-6 w-6 ${
                             active
                               ? "fill-[#D97A3E] text-[#D97A3E]"
-                              : "text-[#211715]/20"
+                              : "text-[#15201B]/20"
                           }`}
                         />
                       </button>
                     );
                   })}
-                  <span className="tabular-meta ml-2 text-xs font-semibold text-[#4A3C37]">
+                  <span className="tabular-meta ml-2 text-xs font-semibold text-[#3A4A42]">
                     {rating} / 5
                   </span>
                 </div>
@@ -279,7 +278,7 @@ export function WriteReviewModal({
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#78655E] mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#62746A] mb-1">
                     Review Title
                   </label>
                   <input
@@ -288,11 +287,11 @@ export function WriteReviewModal({
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Incredible Sherpa team"
                     maxLength={160}
-                    className="w-full rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-sm text-[#211715] placeholder:text-[#78655E]/70 focus:border-[#A8432E] focus:outline-none"
+                    className="w-full rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-sm text-[#15201B] placeholder:text-[#62746A]/70 focus:border-[#2D634E] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#78655E] mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#62746A] mb-1">
                     Your Country
                   </label>
                   <input
@@ -301,25 +300,25 @@ export function WriteReviewModal({
                     onChange={(e) => setAuthorCountry(e.target.value)}
                     placeholder="e.g. France, UK, USA"
                     maxLength={80}
-                    className="w-full rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-sm text-[#211715] placeholder:text-[#78655E]/70 focus:border-[#A8432E] focus:outline-none"
+                    className="w-full rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-sm text-[#15201B] placeholder:text-[#62746A]/70 focus:border-[#2D634E] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#78655E] mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#62746A] mb-1">
                   Trek Date (Optional)
                 </label>
                 <input
                   type="date"
                   value={tripDate}
                   onChange={(e) => setTripDate(e.target.value)}
-                  className="w-full rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-sm text-[#211715] focus:border-[#A8432E] focus:outline-none"
+                  className="w-full rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-sm text-[#15201B] focus:border-[#2D634E] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#78655E] mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#62746A] mb-1">
                   Your Review *
                 </label>
                 <textarea
@@ -329,7 +328,7 @@ export function WriteReviewModal({
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share how your guides, lodges, acclimatization pace, and mountain views were..."
                   maxLength={3000}
-                  className="w-full rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-sm text-[#211715] placeholder:text-[#78655E]/70 leading-relaxed focus:border-[#A8432E] focus:outline-none"
+                  className="w-full rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-sm text-[#15201B] placeholder:text-[#62746A]/70 leading-relaxed focus:border-[#2D634E] focus:outline-none"
                 />
               </div>
 
@@ -343,14 +342,14 @@ export function WriteReviewModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-full border border-white/80 bg-white/65 px-4 py-2 text-xs sm:text-sm font-medium text-[#4A3C37] hover:text-[#211715] cursor-pointer"
+                  className="rounded-full border border-white/80 bg-white/65 px-4 py-2 text-xs sm:text-sm font-medium text-[#3A4A42] hover:text-[#15201B] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-5 py-2 text-xs sm:text-sm font-semibold text-[#FFF8F2] disabled:opacity-60 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-5 py-2 text-xs sm:text-sm font-semibold text-[#F7FAF7] disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Submit Review</span>

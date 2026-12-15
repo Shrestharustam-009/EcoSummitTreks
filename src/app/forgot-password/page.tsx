@@ -17,7 +17,7 @@ export default function CustomerForgotPasswordPage() {
       footer={
         <Link
           href="/login"
-          className="text-[#A8432E] font-semibold hover:underline"
+          className="text-[#2D634E] font-semibold hover:underline"
         >
           ← Return to Sign In
         </Link>

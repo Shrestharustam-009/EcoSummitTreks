@@ -81,14 +81,14 @@ export function ElevationProfile({
       >
         <defs>
           <linearGradient id={`fill-${gid}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#E88A60" stopOpacity="0.32" />
-            <stop offset="60%" stopColor="#A8432E" stopOpacity="0.11" />
-            <stop offset="100%" stopColor="#F4E9E0" stopOpacity="0" />
+            <stop offset="0%" stopColor="#88BFA1" stopOpacity="0.32" />
+            <stop offset="60%" stopColor="#2D634E" stopOpacity="0.11" />
+            <stop offset="100%" stopColor="#ECF0EB" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`stroke-${gid}`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#A8432E" />
+            <stop offset="0%" stopColor="#2D634E" />
             <stop offset="55%" stopColor="#D66B44" />
-            <stop offset="100%" stopColor="#E88A60" />
+            <stop offset="100%" stopColor="#88BFA1" />
           </linearGradient>
           <filter id={`glow-${gid}`} x="-10%" y="-30%" width="120%" height="160%">
             <feGaussianBlur stdDeviation="2.5" result="blur" />
@@ -106,7 +106,7 @@ export function ElevationProfile({
             x2={W}
             y1={padTop + f * (H - padTop - padBottom)}
             y2={padTop + f * (H - padTop - padBottom)}
-            stroke="#211715"
+            stroke="#15201B"
             strokeOpacity="0.1"
             strokeDasharray="4 6"
             vectorEffect="non-scaling-stroke"
@@ -130,7 +130,7 @@ export function ElevationProfile({
             x2={coords[hover]!.x}
             y1={0}
             y2={H}
-            stroke="#A8432E"
+            stroke="#2D634E"
             strokeOpacity="0.35"
             strokeDasharray="3 3"
             vectorEffect="non-scaling-stroke"
@@ -155,28 +155,28 @@ export function ElevationProfile({
             style={{ left: `${(c.x / W) * 100}%`, top: c.y }}
           >
             <span
-              className={`block rounded-full border-2 border-[#FFF8F2] transition-transform ${
+              className={`block rounded-full border-2 border-[#F7FAF7] transition-transform ${
                 isPeak
-                  ? "h-3.5 w-3.5 bg-[#A8432E] ring-4 ring-[#E88A60]/45 shadow-[0_0_12px_rgba(232,138,96,0.65)]"
+                  ? "h-3.5 w-3.5 bg-[#2D634E] ring-4 ring-[#88BFA1]/45 shadow-[0_0_12px_rgba(232,138,96,0.65)]"
                   : hover === i
-                    ? "h-3 w-3 scale-125 bg-[#E88A60]"
-                    : "h-2.5 w-2.5 bg-[#A8432E]"
+                    ? "h-3 w-3 scale-125 bg-[#88BFA1]"
+                    : "h-2.5 w-2.5 bg-[#2D634E]"
               }`}
             />
             {show && (
               <div
                 className={`absolute bottom-full mb-2.5 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-center shadow-md backdrop-blur-md ${alignClass} ${
                   isPeak || hover === i
-                    ? "border-white/20 bg-[#2B1817]/92 text-[#F5EDE4] z-20"
-                    : "border-white/80 bg-white/75 text-[#211715] z-10"
+                    ? "border-white/20 bg-[#162620]/92 text-[#F1F5F2] z-20"
+                    : "border-white/80 bg-white/75 text-[#15201B] z-10"
                 }`}
               >
                 {points[i]!.sub && (
                   <div
                     className={`text-[9.5px] font-semibold uppercase tracking-[0.08em] ${
                       isPeak || hover === i
-                        ? "text-[#E8A07A]"
-                        : "text-[#A8432E]"
+                        ? "text-[#88BFA1]"
+                        : "text-[#2D634E]"
                     }`}
                   >
                     {points[i]!.sub}

@@ -115,7 +115,7 @@ export default function TripPriceDisplay({
     return (
       <span
         className={`font-display font-bold ${
-          variant === "dusk" ? "text-[#E8A07A]" : "text-[#211715]"
+          variant === "dusk" ? "text-[#88BFA1]" : "text-[#15201B]"
         } ${priceClassName} ${className}`}
       >
         On Request
@@ -141,17 +141,17 @@ export default function TripPriceDisplay({
 
   const defaultPriceTextClass =
     variant === "dusk"
-      ? "font-display tabular-meta text-[12.5px] font-bold text-[#F5EDE4]"
+      ? "font-display tabular-meta text-[12.5px] font-bold text-[#F1F5F2]"
       : variant === "detail"
-        ? "font-display tabular-meta text-[18px] font-bold text-[#211715]"
+        ? "font-display tabular-meta text-[18px] font-bold text-[#15201B]"
         : variant === "compact"
-          ? "tabular-meta text-[11.5px] font-semibold text-[#211715]"
-          : "font-display tabular-meta text-[15px] font-bold text-[#211715]";
+          ? "tabular-meta text-[11.5px] font-semibold text-[#15201B]"
+          : "font-display tabular-meta text-[15px] font-bold text-[#15201B]";
 
   const triggerClass =
     variant === "dusk"
-      ? "border-white/25 bg-white/12 text-[#F5EDE4] hover:border-[#E8A07A]/60 hover:bg-white/20"
-      : "border-white/85 bg-white/75 text-[#4A3C37] hover:border-[#A8432E]/45 hover:text-[#A8432E]";
+      ? "border-white/25 bg-white/12 text-[#F1F5F2] hover:border-[#88BFA1]/60 hover:bg-white/20"
+      : "border-white/85 bg-white/75 text-[#3A4A42] hover:border-[#2D634E]/45 hover:text-[#2D634E]";
 
   const portalMenu =
     open && canSwitch && menuPos && typeof document !== "undefined"
@@ -171,10 +171,10 @@ export default function TripPriceDisplay({
               transform: menuPos.openUp ? "translateY(-100%)" : undefined,
               zIndex: 9999,
             }}
-            className={`w-[176px] rounded-2xl border p-1.5 shadow-[0_20px_48px_-12px_rgba(33,23,21,0.34)] backdrop-blur-xl ${
+            className={`w-[176px] rounded-2xl border p-1.5 shadow-[0_20px_48px_-12px_rgba(21, 32, 27,0.34)] backdrop-blur-xl ${
               variant === "dusk"
-                ? "border-white/20 bg-[#241617]/96 text-[#F5EDE4]"
-                : "border-white/85 bg-[#F4E9E0]/98 text-[#211715]"
+                ? "border-white/20 bg-[#241617]/96 text-[#F1F5F2]"
+                : "border-white/85 bg-[#ECF0EB]/98 text-[#15201B]"
             }`}
           >
             {currencyConfig.enabledCurrencies.map((code) => {
@@ -195,11 +195,11 @@ export default function TripPriceDisplay({
                   className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-[11.5px] transition-colors cursor-pointer ${
                     isSelected
                       ? variant === "dusk"
-                        ? "bg-[#E8A07A]/20 font-semibold text-[#E8A07A]"
-                        : "bg-[#A8432E]/12 font-semibold text-[#A8432E]"
+                        ? "bg-[#88BFA1]/20 font-semibold text-[#88BFA1]"
+                        : "bg-[#2D634E]/12 font-semibold text-[#2D634E]"
                       : variant === "dusk"
-                        ? "text-[#F5EDE4]/85 hover:bg-white/10"
-                        : "text-[#4A3C37] hover:bg-white/85 hover:text-[#211715]"
+                        ? "text-[#F1F5F2]/85 hover:bg-white/10"
+                        : "text-[#3A4A42] hover:bg-white/85 hover:text-[#15201B]"
                   }`}
                 >
                   <span className="flex items-center gap-1.5 shrink-0">

@@ -78,6 +78,7 @@ export const faqInputSchema = z.object({
 });
 
 export const reviewInputSchema = z.object({
+  id: z.string().trim().min(1).nullable().optional(),
   authorName: z.string().trim().min(2, "Reviewer name is required").max(120),
   authorCountry: optionalTrimmedString(80),
   rating: z.coerce.number().int().min(1).max(5).default(5),
@@ -169,7 +170,7 @@ export const tripCreateSchema = z.object({
     .trim()
     .min(2, "Area / region display label is required")
     .max(120),
-  image: z.string().trim().min(1).max(300).default("/images/trips/everest.jpg"),
+  image: z.string().trim().min(1).max(300).default("/images/redesign/trip-khumbu.jpg"),
   gallery: z.array(z.string().trim().min(1)).optional().default([]),
   mapImage: optionalTrimmedString(300),
   videoUrl: optionalTrimmedString(300),
@@ -295,4 +296,5 @@ export const tripPatchSchema = z.object({
   departures: z.array(departureInputSchema).optional(),
   faqs: z.array(faqInputSchema).optional(),
   reviews: z.array(reviewInputSchema).optional(),
+  deletedReviewIds: z.array(z.string().trim().min(1)).optional(),
 });

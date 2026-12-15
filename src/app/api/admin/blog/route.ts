@@ -61,7 +61,7 @@ const createBlogPostSchema = z.object({
     .trim()
     .min(10, "Article content must be at least 10 characters")
     .max(100000),
-  image: mediaUrlSchema.default("/images/hero-himalayan-sunrise.jpg"),
+  image: mediaUrlSchema.default("/images/redesign/blog-gear.jpg"),
   authorName: z.string().trim().min(2).max(120).default("Nepal Society Treks Team"),
   authorRole: z.string().trim().min(2).max(120).default("Mountain Guides"),
   category: z.string().trim().min(2).max(80).default("Trekking Guides"),

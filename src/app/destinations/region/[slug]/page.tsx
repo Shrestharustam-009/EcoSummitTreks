@@ -10,9 +10,9 @@ import {
   getSiteSettings,
 } from "@/lib/data";
 import {
-  absoluteUrl,
   buildBreadcrumbJsonLd,
   buildCollectionItemListJsonLd,
+  buildPageMetadata,
 } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -42,11 +42,9 @@ export async function generateMetadata({
   const description =
     region.blurb?.trim() ||
     `Discover acclimatization-first trekking itineraries, altitudes, permits, and Sherpa-guided departures across ${region.name}, ${region.country.name}.`;
-  const canonical = absoluteUrl(`/destinations/region/${region.slug}`);
-  const ogImage = absoluteUrl(region.heroImage || settings.defaultOgImage);
 
-  return {
-    title: { absolute: title },
+  return buildPageMetadata(`/destinations/region/${region.slug}`, {
+    title,
     description,
     keywords: [
       `${region.name} trek`,
@@ -54,22 +52,8 @@ export async function generateMetadata({
       `${region.country.name} trekking`,
       settings.siteName,
     ],
-    alternates: { canonical },
-    openGraph: {
-      type: "website",
-      siteName: settings.siteName,
-      title,
-      description,
-      url: canonical,
-      images: [{ url: ogImage, alt: region.name }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+    ogImage: region.heroImage || settings.defaultOgImage,
+  });
 }
 
 async function RegionLandingContent({
@@ -153,7 +137,7 @@ export default function RegionLandingPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F4E9E0] flex items-center justify-center text-sm font-medium text-[#A8432E]">
+        <div className="min-h-screen bg-[#ECF0EB] flex items-center justify-center text-sm font-medium text-[#2D634E]">
           Loading Regional Routes…
         </div>
       }

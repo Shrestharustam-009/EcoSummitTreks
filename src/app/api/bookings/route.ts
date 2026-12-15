@@ -1,10 +1,20 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { getOptionalCustomer } from "@/lib/auth/guards";
 import { bookingReference, clampTravellers } from "@/lib/booking";
 import { parsePriceTiers, resolveTierPrice } from "@/lib/weather-locations";
+
+class DepartureAvailabilityError extends Error {
+  status: number;
+  constructor(message: string, status = 409) {
+    super(message);
+    this.name = "DepartureAvailabilityError";
+    this.status = status;
+  }
+}
 
 const bookingSchema = z.object({
   tripSlug: z.string().min(1, "Trip slug is required"),
@@ -87,6 +97,40 @@ export async function POST(request: Request) {
     const loggedIn = await getOptionalCustomer();
 
     const result = await prisma.$transaction(async (tx) => {
+      let lockedDeparture = departureRecord;
+      if (departureRecord) {
+        lockedDeparture = await tx.tripDeparture.findFirst({
+          where: { id: departureRecord.id, tripId: trip.id },
+        });
+        if (!lockedDeparture) {
+          throw new DepartureAvailabilityError(
+            "Selected departure date is no longer available",
+            404
+          );
+        }
+        if (
+          lockedDeparture.status === "SOLD_OUT" ||
+          lockedDeparture.status === "CANCELLED"
+        ) {
+          throw new DepartureAvailabilityError(
+            "This departure date is sold out or cancelled. Please choose another date.",
+            409
+          );
+        }
+        const spotsLeft = Math.max(
+          lockedDeparture.seatsTotal - lockedDeparture.seatsBooked,
+          0
+        );
+        if (travellers > spotsLeft) {
+          throw new DepartureAvailabilityError(
+            spotsLeft === 0
+              ? "This departure date is now full. Please select another date."
+              : `Only ${spotsLeft} ${spotsLeft === 1 ? "spot" : "spots"} remaining on this departure date.`,
+            409
+          );
+        }
+      }
+
       const existingCustomer = await tx.customer.findUnique({
         where: { email: emailNormalized },
       });
@@ -120,9 +164,9 @@ export async function POST(request: Request) {
           tripId: trip.id,
           tripSlug: trip.slug,
           tripName: trip.name,
-          departureId: departureRecord?.id ?? null,
+          departureId: lockedDeparture?.id ?? null,
           departureDate: resolvedDepartureDate,
-          isCustomDate: Boolean(data.isCustomDate || !departureRecord),
+          isCustomDate: Boolean(data.isCustomDate || !lockedDeparture),
           travellers,
           pricePerPerson,
           totalAmount,
@@ -141,18 +185,18 @@ export async function POST(request: Request) {
         },
       });
 
-      if (departureRecord) {
-        const nextSeatsBooked = departureRecord.seatsBooked + travellers;
-        const remaining = departureRecord.seatsTotal - nextSeatsBooked;
+      if (lockedDeparture) {
+        const nextSeatsBooked = lockedDeparture.seatsBooked + travellers;
+        const remaining = lockedDeparture.seatsTotal - nextSeatsBooked;
         const nextStatus =
           remaining <= 0
             ? "SOLD_OUT"
-            : remaining <= 2 && departureRecord.status === "OPEN"
+            : remaining <= 2 && lockedDeparture.status === "OPEN"
             ? "LIMITED"
-            : departureRecord.status;
+            : lockedDeparture.status;
 
         await tx.tripDeparture.update({
-          where: { id: departureRecord.id },
+          where: { id: lockedDeparture.id },
           data: {
             seatsBooked: nextSeatsBooked,
             status: nextStatus,
@@ -174,6 +218,11 @@ export async function POST(request: Request) {
       return booking;
     });
 
+    if (departureRecord) {
+      revalidateTag("trips", { expire: 0 });
+      revalidatePath(`/destinations/${trip.slug}`);
+    }
+
     return NextResponse.json(
       {
         ok: true,
@@ -184,6 +233,12 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (err) {
+    if (err instanceof DepartureAvailabilityError) {
+      return NextResponse.json(
+        { ok: false, error: err.message },
+        { status: err.status }
+      );
+    }
     console.error("POST /api/bookings error:", err);
     return NextResponse.json(
       { ok: false, error: "Unable to create booking request right now" },

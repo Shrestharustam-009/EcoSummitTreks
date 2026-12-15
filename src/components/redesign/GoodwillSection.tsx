@@ -72,12 +72,12 @@ export default function GoodwillSection({
   return (
     <section
       id="goodwill"
-      className="relative z-[2] w-full overflow-hidden border-t border-[#211715]/8 bg-gradient-to-b from-[#EADAD0] via-[#EADAD0] via-78% to-[#F4E9E0] py-14 md:py-20"
+      className="relative z-[2] w-full overflow-hidden border-t border-[#15201B]/8 bg-gradient-to-b from-[#DFE8DF] via-[#DFE8DF] via-78% to-[#ECF0EB] py-14 md:py-20"
     >
       <TopographicContours corners={["top-right", "bottom-left"]} />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-24 bg-gradient-to-b from-transparent to-[#F4E9E0]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-24 bg-gradient-to-b from-transparent to-[#ECF0EB]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 lg:px-10">
@@ -87,25 +87,25 @@ export default function GoodwillSection({
         >
           {/* Left 5 cols: Story, Compact Frosted Highlight Pills & Burnt-Crimson CTA */}
           <div className="lg:col-span-5 space-y-4">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
               {cleanEyebrow(config.eyebrow, "Goodwill")}
             </p>
 
             <h2
               data-reveal-heading
-              className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#211715] [text-wrap:balance]"
+              className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#15201B] [text-wrap:balance]"
             >
               {config.title || "Giving Back to the Himalaya"}
             </h2>
 
             {config.lead && (
-              <p className="text-[14.5px] md:text-[15px] leading-[1.68] text-[#4A3C37]">
+              <p className="text-[14.5px] md:text-[15px] leading-[1.68] text-[#3A4A42]">
                 {config.lead}
               </p>
             )}
 
             {config.body && (
-              <p className="text-[14px] md:text-[14.5px] leading-[1.66] text-[#4A3C37]/90">
+              <p className="text-[14px] md:text-[14.5px] leading-[1.66] text-[#3A4A42]/90">
                 {config.body}
               </p>
             )}
@@ -119,7 +119,7 @@ export default function GoodwillSection({
                     hoverLift={false}
                     className="rounded-lg px-3 py-1.5"
                   >
-                    <span className="relative z-10 text-[11.5px] font-semibold text-[#211715] whitespace-nowrap">
+                    <span className="relative z-10 text-[11.5px] font-semibold text-[#15201B] whitespace-nowrap">
                       {item}
                     </span>
                   </GlassCard>
@@ -131,7 +131,7 @@ export default function GoodwillSection({
               <div className="pt-1">
                 <Link
                   href={config.ctaHref || "/company/responsible-travel"}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#A8432E] px-5 py-2.5 text-[13px] font-semibold text-[#F5EDE4] shadow-[0_8px_20px_-6px_rgba(168,67,46,0.45)] hover:bg-[#8C3422] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2D634E] px-5 py-2.5 text-[13px] font-semibold text-[#F1F5F2] shadow-[0_8px_20px_-6px_rgba(45, 99, 78,0.45)] hover:bg-[#214D3C] transition-colors"
                 >
                   <span>{config.ctaLabel.replace(/\s*→\s*$/, "")}</span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -151,7 +151,7 @@ export default function GoodwillSection({
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(0)}
-                  className={`group relative overflow-hidden rounded-2xl border border-white/75 bg-[#2B1817] text-left cursor-pointer shadow-[0_16px_36px_-14px_rgba(45,24,18,0.2)] transition-all duration-300 hover:-translate-y-0.5 ${
+                  className={`group relative overflow-hidden rounded-2xl border border-white/75 bg-[#162620] text-left cursor-pointer shadow-[0_16px_36px_-14px_rgba(18, 36, 28,0.2)] transition-all duration-300 hover:-translate-y-0.5 ${
                     restImgs.length > 0
                       ? "sm:col-span-7 h-[270px] sm:h-[310px]"
                       : "h-[300px]"
@@ -169,9 +169,9 @@ export default function GoodwillSection({
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211715]/48 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15201B]/48 via-transparent to-transparent" />
                   {featureImg.caption && (
-                    <span className="glass-sunset absolute left-3 right-3 bottom-3 rounded-lg px-3 py-1.5 text-[11px] font-medium text-[#211715] line-clamp-1">
+                    <span className="glass-sunset absolute left-3 right-3 bottom-3 rounded-lg px-3 py-1.5 text-[11px] font-medium text-[#15201B] line-clamp-1">
                       {featureImg.caption}
                     </span>
                   )}
@@ -193,7 +193,7 @@ export default function GoodwillSection({
                         key={`${img.url}-${globalIndex}`}
                         type="button"
                         onClick={() => setLightboxIdx(globalIndex)}
-                        className="group relative overflow-hidden rounded-2xl border border-white/75 bg-[#2B1817] text-left h-[148px] cursor-pointer shadow-[0_12px_30px_-12px_rgba(45,24,18,0.18)] transition-all duration-300 hover:-translate-y-0.5"
+                        className="group relative overflow-hidden rounded-2xl border border-white/75 bg-[#162620] text-left h-[148px] cursor-pointer shadow-[0_12px_30px_-12px_rgba(18, 36, 28,0.18)] transition-all duration-300 hover:-translate-y-0.5"
                       >
                         <div
                           data-photo-settle
@@ -210,9 +210,9 @@ export default function GoodwillSection({
                             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                           />
                         </div>
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211715]/48 via-transparent to-transparent" />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15201B]/48 via-transparent to-transparent" />
                         {img.caption && (
-                          <span className="glass-sunset absolute left-2.5 right-2.5 bottom-2.5 rounded-lg px-2.5 py-1 text-[10.5px] font-medium text-[#211715] line-clamp-1">
+                          <span className="glass-sunset absolute left-2.5 right-2.5 bottom-2.5 rounded-lg px-2.5 py-1 text-[10.5px] font-medium text-[#15201B] line-clamp-1">
                             {img.caption}
                           </span>
                         )}
@@ -233,27 +233,27 @@ export default function GoodwillSection({
           aria-modal="true"
           aria-label="Goodwill gallery lightbox"
           onClick={() => setLightboxIdx(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1315]/92 p-4 sm:p-8 backdrop-blur-xl text-[#F5EDE4]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111C18]/92 p-4 sm:p-8 backdrop-blur-xl text-[#F1F5F2]"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-4xl w-full space-y-4"
           >
             <div className="flex items-center justify-between">
-              <span className="tabular-meta text-xs font-semibold uppercase tracking-[0.10em] text-[#E8A07A]">
+              <span className="tabular-meta text-xs font-semibold uppercase tracking-[0.10em] text-[#88BFA1]">
                 {lightboxIdx + 1} / {gallery.length}
               </span>
               <button
                 type="button"
                 onClick={() => setLightboxIdx(null)}
                 aria-label="Close lightbox"
-                className="glass-dusk flex h-9 w-9 items-center justify-center rounded-full text-[#F5EDE4] hover:border-[#E8A07A] cursor-pointer"
+                className="glass-dusk flex h-9 w-9 items-center justify-center rounded-full text-[#F1F5F2] hover:border-[#88BFA1] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-white/16 bg-[#1C1315] max-h-[75vh]">
+            <div className="overflow-hidden rounded-2xl border border-white/16 bg-[#111C18] max-h-[75vh]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={gallery[lightboxIdx].url}
@@ -263,7 +263,7 @@ export default function GoodwillSection({
             </div>
 
             <div className="flex items-center justify-between gap-4">
-              <p className="text-sm font-medium text-[#F5EDE4]/85">
+              <p className="text-sm font-medium text-[#F1F5F2]/85">
                 {gallery[lightboxIdx].caption || "Himalayan Mountain Goodwill"}
               </p>
               {gallery.length > 1 && (
@@ -276,7 +276,7 @@ export default function GoodwillSection({
                       )
                     }
                     aria-label="Previous photograph"
-                    className="glass-dusk flex h-9 w-9 items-center justify-center rounded-full text-[#F5EDE4] hover:border-[#E8A07A] cursor-pointer"
+                    className="glass-dusk flex h-9 w-9 items-center justify-center rounded-full text-[#F1F5F2] hover:border-[#88BFA1] cursor-pointer"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -286,7 +286,7 @@ export default function GoodwillSection({
                       setLightboxIdx((lightboxIdx + 1) % gallery.length)
                     }
                     aria-label="Next photograph"
-                    className="glass-dusk flex h-9 w-9 items-center justify-center rounded-full text-[#F5EDE4] hover:border-[#E8A07A] cursor-pointer"
+                    className="glass-dusk flex h-9 w-9 items-center justify-center rounded-full text-[#F1F5F2] hover:border-[#88BFA1] cursor-pointer"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>

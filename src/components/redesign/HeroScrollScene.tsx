@@ -192,7 +192,7 @@ export default function HeroScrollScene({
       ref={containerRef}
       id="hero"
       aria-label={`${brandName} Hero`}
-      className="relative z-[2] h-[100dvh] w-full overflow-hidden bg-[#F4E9E0] select-none"
+      className="relative z-[2] h-[100dvh] w-full overflow-hidden bg-[#ECF0EB] select-none"
     >
       {/* z-0: Base Sky (Scroll 0% Rich, warm late-afternoon Himalayan sky) */}
       <div
@@ -374,14 +374,13 @@ export default function HeroScrollScene({
             "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
         }}
       >
-        {/* Cloud Layer 1: 58s continuous drift, opacity 0.88, reddish alpenglow color grade */}
+        {/* Cloud Layer 1: 58s continuous drift, opacity 0.88, soft alpine mist tone */}
         <div
           ref={mistARef}
           className="absolute -left-[7.5%] bottom-0 h-full w-[115%] opacity-[0.88] will-change-transform"
           style={{
             mixBlendMode: "normal",
-            filter:
-              "sepia(0.28) hue-rotate(-18deg) saturate(1.45) brightness(0.96)",
+            filter: "saturate(0.86) brightness(0.98) contrast(1.02)",
           }}
         >
           <div
@@ -403,14 +402,13 @@ export default function HeroScrollScene({
           </div>
         </div>
 
-        {/* Cloud Layer 2: 74s opposite drift, mirrored, opacity 0.58, matching reddish alpenglow grade */}
+        {/* Cloud Layer 2: 74s opposite drift, mirrored, opacity 0.58, matching soft alpine mist */}
         <div
           ref={mistBRef}
           className="absolute -left-[7.5%] bottom-[-3%] h-[96%] w-[115%] opacity-[0.58] will-change-transform"
           style={{
             mixBlendMode: "normal",
-            filter:
-              "sepia(0.28) hue-rotate(-18deg) saturate(1.45) brightness(0.96)",
+            filter: "saturate(0.86) brightness(0.98) contrast(1.02)",
           }}
         >
           <div
@@ -432,25 +430,25 @@ export default function HeroScrollScene({
           </div>
         </div>
 
-        {/* Scroll-intensified masked sunset alpenglow tint across the cloud band */}
+        {/* Scroll-intensified subtle alpine mist tint across the cloud band */}
         <div
           ref={mistTintRef}
           className="pointer-events-none absolute inset-0 opacity-35 will-change-[opacity]"
           style={{
             mixBlendMode: "soft-light",
             background:
-              "linear-gradient(to top, rgba(198, 86, 66, 0.28) 0%, rgba(198, 86, 66, 0.24) 55%, rgba(198, 86, 66, 0) 100%)",
+              "linear-gradient(to top, rgba(136, 191, 161, 0.22) 0%, rgba(136, 191, 161, 0.14) 55%, rgba(136, 191, 161, 0) 100%)",
           }}
         />
       </div>
 
-      {/* z-[35]: Soft Bottom-Edge Feather blending through warm rose-alpenglow wash into #F4E9E0 */}
+      {/* z-[35]: Soft Bottom-Edge Feather blending smoothly into #ECF0EB */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-[35] h-14 md:h-20"
         style={{
           background:
-            "linear-gradient(to top, #F4E9E0 0%, #F4E9E0 10%, rgba(238, 214, 203, 0.84) 38%, rgba(222, 134, 112, 0.14) 72%, rgba(222, 134, 112, 0) 100%)",
+            "linear-gradient(to top, #ECF0EB 0%, #ECF0EB 10%, rgba(226, 234, 226, 0.86) 38%, rgba(162, 194, 174, 0.14) 72%, rgba(162, 194, 174, 0) 100%)",
         }}
       />
 
@@ -461,18 +459,18 @@ export default function HeroScrollScene({
             {resolvedEyebrow}
           </span>
 
-          <h1 className="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] font-bold leading-[1.03] tracking-[-0.035em] max-w-[11ch] text-white [text-wrap:balance] drop-shadow-[0_2px_20px_rgba(33,23,21,0.34)]">
+          <h1 className="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] font-bold leading-[1.03] tracking-[-0.035em] max-w-[11ch] text-white [text-wrap:balance] drop-shadow-[0_2px_20px_rgba(21,32,27,0.34)]">
             {resolvedHeadline}
           </h1>
 
-          <p className="max-w-[42ch] text-[15px] md:text-[16px] font-medium leading-[1.6] text-white/92 drop-shadow-[0_2px_14px_rgba(33,23,21,0.36)]">
+          <p className="max-w-[42ch] text-[15px] md:text-[16px] font-medium leading-[1.6] text-white/92 drop-shadow-[0_2px_14px_rgba(21,32,27,0.36)]">
             {resolvedSubtitle}
           </p>
 
           <div className="pt-1.5">
             <Link
               href="/destinations"
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-[#211715]/38 px-5 py-2.5 text-[13px] font-semibold text-white backdrop-blur-md shadow-[0_8px_22px_rgba(33,23,21,0.22)] hover:bg-[#211715]/58 transition-colors duration-300"
+              className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-[#15201B]/42 px-5 py-2.5 text-[13px] font-semibold text-white backdrop-blur-md shadow-[0_8px_22px_rgba(21,32,27,0.24)] hover:bg-[#15201B]/62 transition-colors duration-300"
             >
               <span>Explore now</span>
               <ArrowRight className="h-3.5 w-3.5 text-white shrink-0" />

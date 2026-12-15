@@ -89,7 +89,7 @@ export default function LuxuryTripsSection({
   return (
     <section
       id="luxury-trips"
-      className="relative z-[2] w-full overflow-hidden border-t border-[#211715]/8 bg-gradient-to-b from-[#EFE2D8] via-[#EBDDD1] to-[#F3EAE2] pt-14 md:pt-20 pb-0 text-[#211715]"
+      className="relative z-[2] w-full overflow-hidden border-t border-[#15201B]/8 bg-gradient-to-b from-[#E8EFE7] via-[#E2EAE1] to-[#EDF1EC] pt-14 md:pt-20 pb-0 text-[#15201B]"
     >
       {/* Layered Warm Alpenglow Sunrise Arches & Soaring Birds */}
       <NepalSunriseArchesBackdrop />
@@ -98,17 +98,17 @@ export default function LuxuryTripsSection({
         {/* Section Header + Slider Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
               {cleanEyebrow(config.eyebrow, "Signature Expeditions")}
             </p>
             <h2
               data-reveal-heading
-              className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#211715]"
+              className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#15201B]"
             >
               {config.title || "Luxury Himalayan Journeys"}
             </h2>
             {config.subtitle && (
-              <p className="text-[14.5px] md:text-[15px] leading-[1.68] text-[#4A3C37]">
+              <p className="text-[14.5px] md:text-[15px] leading-[1.68] text-[#3A4A42]">
                 {config.subtitle}
               </p>
             )}
@@ -118,10 +118,10 @@ export default function LuxuryTripsSection({
             {config.ctaLabel && (
               <Link
                 href={config.ctaHref || "/destinations"}
-                className="glass-sunset inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-semibold text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors shrink-0"
+                className="glass-sunset inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-semibold text-[#15201B] hover:bg-white/85 hover:text-[#2D634E] transition-colors shrink-0"
               >
                 <span>{config.ctaLabel.replace(/\s*→\s*$/, "")}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#A8432E] shrink-0" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#2D634E] shrink-0" />
               </Link>
             )}
 
@@ -131,7 +131,7 @@ export default function LuxuryTripsSection({
                 onClick={() => scrollRail(-1)}
                 disabled={!canPrev}
                 aria-label="Previous luxury trips"
-                className="glass-sunset flex h-9 w-9 items-center justify-center rounded-full text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default"
+                className="glass-sunset flex h-9 w-9 items-center justify-center rounded-full text-[#15201B] hover:bg-white/85 hover:text-[#2D634E] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
               </button>
@@ -140,7 +140,7 @@ export default function LuxuryTripsSection({
                 onClick={() => scrollRail(1)}
                 disabled={!canNext}
                 aria-label="Next luxury trips"
-                className="glass-sunset flex h-9 w-9 items-center justify-center rounded-full text-[#211715] hover:bg-white/85 hover:text-[#A8432E] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default"
+                className="glass-sunset flex h-9 w-9 items-center justify-center rounded-full text-[#15201B] hover:bg-white/85 hover:text-[#2D634E] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -203,7 +203,7 @@ export default function LuxuryTripsSection({
               >
                 <GlassCard
                   variant="dusk"
-                  className="flex h-full min-h-[370px] sm:min-h-[395px] flex-col justify-between rounded-2xl border border-white/75 p-5 shadow-[0_18px_40px_-14px_rgba(45,24,18,0.28)]"
+                  className="flex h-full min-h-[370px] sm:min-h-[395px] flex-col justify-between rounded-2xl border border-white/75 p-5 shadow-[0_18px_40px_-14px_rgba(18, 36, 28,0.28)]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -212,19 +212,19 @@ export default function LuxuryTripsSection({
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1E1315]/76 via-[#1E1315]/14 to-[#1E1315]/82" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111C18]/76 via-[#111C18]/14 to-[#111C18]/82" />
 
                   <div className="relative z-10 flex items-start justify-between gap-2.5">
                     <div className="space-y-1.5 min-w-0">
                       {idx === 0 && (
-                        <span className="glass-dusk inline-flex rounded-full px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.10em] text-[#E8A07A]">
+                        <span className="glass-dusk inline-flex rounded-full px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.10em] text-[#88BFA1]">
                           {trip.badge || "Signature"}
                         </span>
                       )}
-                      <h3 className="font-display text-[19px] sm:text-[20px] font-bold tracking-[-0.02em] leading-snug text-[#F5EDE4] group-hover:text-[#E8A07A] transition-colors line-clamp-2">
+                      <h3 className="font-display text-[19px] sm:text-[20px] font-bold tracking-[-0.02em] leading-snug text-[#F1F5F2] group-hover:text-[#88BFA1] transition-colors line-clamp-2">
                         {trip.name}
                       </h3>
-                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 tabular-meta text-[12px] font-medium text-[#CBB9B0]">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 tabular-meta text-[12px] font-medium text-[#B5C4BC]">
                         <span>
                           {trip.days} Days ·{" "}
                           {trip.maxAltitude.toLocaleString("en-US")}m ·
@@ -232,7 +232,11 @@ export default function LuxuryTripsSection({
                         <TripPriceDisplay
                           trip={trip}
                           variant="dusk"
-                          prefix="From "
+                          prefix={
+                            trip.priceDisplayMode === "STARTING_FROM"
+                              ? "From "
+                              : ""
+                          }
                         />
                       </div>
                     </div>
@@ -250,9 +254,9 @@ export default function LuxuryTripsSection({
                     className="bottom-[16%] h-28"
                   />
 
-                  <div className="glass-dusk relative z-10 flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[12.5px] font-semibold text-[#F5EDE4] group-hover:border-[#E8A07A]/55 group-hover:bg-white/14 transition-all">
+                  <div className="glass-dusk relative z-10 flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[12.5px] font-semibold text-[#F1F5F2] group-hover:border-[#88BFA1]/55 group-hover:bg-white/14 transition-all">
                     <span>View Expedition</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#E8A07A] transition-transform duration-300 group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#88BFA1] transition-transform duration-300 group-hover:translate-x-0.5" />
                   </div>
                 </GlassCard>
               </Link>

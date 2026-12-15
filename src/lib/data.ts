@@ -107,7 +107,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
     "Nepal Trekking & Himalayan Expeditions | Everest, Annapurna & Manaslu — Nepal Society Treks",
   defaultMetaDescription:
     "Licensed Kathmandu Sherpa guides leading Everest Base Camp, Annapurna Circuit, Manaslu, Langtang, Tibet & Bhutan treks. Transparent pricing, acclimatization-first itineraries, and 24/7 mountain safety.",
-  defaultOgImage: "/images/trips/hero-ama-dablam.jpg",
+  defaultOgImage: "/images/redesign/trip-khumbu.jpg",
 };
 
 type PrismaTripFull = NonNullable<
@@ -900,7 +900,10 @@ export async function getPublishedJournalPosts(): Promise<JournalPostDTO[]> {
   cacheTag("journal");
 
   const rows = await prisma.journalPost.findMany({
-    where: { isPublished: true },
+    where: {
+      isPublished: true,
+      publishedAt: { lte: new Date() },
+    },
     orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
   });
 
@@ -951,7 +954,11 @@ export async function getJournalPostBySlug(
   cacheTag("journal", `journal-${slug}`);
 
   const p = await prisma.journalPost.findFirst({
-    where: { slug, isPublished: true },
+    where: {
+      slug,
+      isPublished: true,
+      publishedAt: { lte: new Date() },
+    },
   });
 
   if (!p) return null;
@@ -1118,32 +1125,7 @@ export async function getCompanyPageBySlug(
   const p = await prisma.companyPage.findFirst({
     where: { slug, isPublished: true },
   });
-  if (!p) {
-    const def = DEFAULT_COMPANY_PAGES.find(
-      (item) => item.slug === slug && item.isPublished
-    );
-    if (!def) return null;
-    const now = new Date().toISOString();
-    return {
-      id: def.slug,
-      slug: def.slug,
-      navLabel: def.navLabel,
-      eyebrow: def.eyebrow,
-      title: def.title,
-      subtitle: def.subtitle,
-      content: def.content,
-      heroImage: def.heroImage,
-      highlights: def.highlights,
-      isLegalDocs: def.isLegalDocs,
-      showInNav: def.showInNav,
-      isPublished: def.isPublished,
-      sortOrder: def.sortOrder,
-      metaTitle: def.metaTitle,
-      metaDescription: def.metaDescription,
-      createdAt: now,
-      updatedAt: now,
-    };
-  }
+  if (!p) return null;
 
   return {
     id: p.id,

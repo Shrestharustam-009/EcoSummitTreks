@@ -3,7 +3,10 @@ import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidateBlog, slugify } from "@/lib/admin-cache";
-import { estimateReadingTimeMin } from "@/lib/blog-markdown";
+import {
+  estimateReadingTimeMin,
+  stripMarkdownFormatting,
+} from "@/lib/blog-markdown";
 import type { AdminBlogPostDTO } from "@/lib/types";
 
 const optionalText = (max: number) =>
@@ -209,16 +212,23 @@ export async function PATCH(
         ? estimateReadingTimeMin(d.content)
         : existing.readingTimeMin);
 
+    const nextContent = d.content ?? existing.content;
+    const nextExcerpt =
+      d.excerpt !== undefined
+        ? d.excerpt.trim() ||
+          stripMarkdownFormatting(nextContent).slice(0, 220).trim()
+        : undefined;
+
     const updated = await prisma.journalPost.update({
       where: { id },
       data: {
         ...(d.title !== undefined ? { title: d.title } : {}),
         ...(nextSlug !== existing.slug ? { slug: nextSlug } : {}),
         ...(d.subtitle !== undefined ? { subtitle: d.subtitle } : {}),
-        ...(d.excerpt !== undefined ? { excerpt: d.excerpt } : {}),
+        ...(nextExcerpt !== undefined ? { excerpt: nextExcerpt } : {}),
         ...(d.content !== undefined ? { content: d.content } : {}),
         ...(d.image !== undefined
-          ? { image: d.image || "/images/hero-himalayan-sunrise.jpg" }
+          ? { image: d.image || "/images/redesign/blog-gear.jpg" }
           : {}),
         ...(d.authorName !== undefined ? { authorName: d.authorName } : {}),
         ...(d.authorRole !== undefined ? { authorRole: d.authorRole } : {}),

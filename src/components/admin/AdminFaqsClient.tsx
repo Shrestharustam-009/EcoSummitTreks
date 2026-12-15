@@ -216,33 +216,44 @@ export default function AdminFaqsClient({
     const targetIdx = index + delta;
     if (targetIdx < 0 || targetIdx >= faqs.length) return;
     const current = faqs[index];
-    const swapWith = faqs[targetIdx];
     setBusyId(current.id);
     setFeedback(null);
 
     try {
-      const [resA, resB] = await Promise.all([
-        authFetch(`/api/admin/faqs/${current.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sortOrder: targetIdx + 1 }),
-        }),
-        authFetch(`/api/admin/faqs/${swapWith.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sortOrder: index + 1 }),
-        }),
-      ]);
-      const [jsonA, jsonB] = await Promise.all([resA.json(), resB.json()]);
-      if (!resA.ok || !resB.ok || !jsonA.ok || !jsonB.ok) {
+      const reordered = [...faqs];
+      const [moved] = reordered.splice(index, 1);
+      reordered.splice(targetIdx, 0, moved);
+
+      const updates = reordered
+        .map((item, idx) => ({ item, nextOrder: idx + 1 }))
+        .filter(({ item, nextOrder }) => item.sortOrder !== nextOrder);
+
+      const responses = await Promise.all(
+        updates.map(({ item, nextOrder }) =>
+          authFetch(`/api/admin/faqs/${item.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sortOrder: nextOrder }),
+          })
+        )
+      );
+      const payloads = (await Promise.all(
+        responses.map((r) => r.json())
+      )) as Array<{ ok?: boolean; faq?: SiteFaqDTO }>;
+      if (responses.some((r) => !r.ok) || payloads.some((j) => !j.ok)) {
         throw new Error("Unable to reorder FAQs.");
       }
-      setFaqs((prev) => {
-        const next = [...prev];
-        next[index] = jsonB.faq;
-        next[targetIdx] = jsonA.faq;
-        return next;
+
+      const updatedById = new Map<string, SiteFaqDTO>();
+      payloads.forEach((p) => {
+        if (p.faq) updatedById.set(p.faq.id, p.faq);
       });
+      setFaqs(
+        reordered.map(
+          (item, idx) =>
+            updatedById.get(item.id) ?? { ...item, sortOrder: idx + 1 }
+        )
+      );
       router.refresh();
     } catch (err) {
       setFeedback({

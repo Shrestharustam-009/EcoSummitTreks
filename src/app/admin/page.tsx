@@ -66,6 +66,7 @@ async function AdminOverviewGate() {
             reference: true,
             fullName: true,
             interest: true,
+            routeName: true,
             type: true,
             status: true,
             priority: true,

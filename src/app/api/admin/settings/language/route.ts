@@ -8,6 +8,10 @@ import {
   revalidateSeoAndSettings,
 } from "@/lib/admin-cache";
 import { parseSiteLanguage, SITE_LANGUAGE_CODES } from "@/lib/languages";
+import {
+  normalizeLanguageCode,
+  parseLocalizationConfig,
+} from "@/lib/localization";
 
 const defaultLanguagePatchSchema = z.object({
   defaultLanguage: z.enum(SITE_LANGUAGE_CODES),
@@ -34,12 +38,33 @@ export async function PATCH(request: Request) {
 
     const { defaultLanguage } = parsed.data;
 
+    const existingSetting = await prisma.siteSetting.findUnique({
+      where: { id: "default" },
+      select: { localizationConfig: true },
+    });
+    const currentLoc = parseLocalizationConfig(
+      existingSetting?.localizationConfig,
+      defaultLanguage
+    );
+    const nextDefaultLang =
+      normalizeLanguageCode(defaultLanguage) ?? currentLoc.defaultLanguage;
+    const nextLocalizationConfig = {
+      defaultLanguage: nextDefaultLang,
+      enabledLanguages: currentLoc.enabledLanguages.includes(nextDefaultLang)
+        ? currentLoc.enabledLanguages
+        : [nextDefaultLang, ...currentLoc.enabledLanguages],
+    };
+
     const updated = await prisma.siteSetting.upsert({
       where: { id: "default" },
-      update: { defaultLanguage },
+      update: {
+        defaultLanguage,
+        localizationConfig: nextLocalizationConfig,
+      },
       create: {
         id: "default",
         defaultLanguage,
+        localizationConfig: nextLocalizationConfig,
       },
       select: {
         defaultLanguage: true,

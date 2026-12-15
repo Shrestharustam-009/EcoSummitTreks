@@ -10,9 +10,9 @@ import {
   getSiteSettings,
 } from "@/lib/data";
 import {
-  absoluteUrl,
   buildBreadcrumbJsonLd,
   buildCollectionItemListJsonLd,
+  buildPageMetadata,
 } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -42,11 +42,9 @@ export async function generateMetadata({
   const description =
     category.blurb?.trim() ||
     `Compare curated ${category.name} packages across Nepal, Tibet, and Bhutan with certified local guides and transparent all-inclusive pricing.`;
-  const canonical = absoluteUrl(`/destinations/category/${category.slug}`);
-  const ogImage = absoluteUrl(category.heroImage || settings.defaultOgImage);
 
-  return {
-    title: { absolute: title },
+  return buildPageMetadata(`/destinations/category/${category.slug}`, {
+    title,
     description,
     keywords: [
       `${category.name} Nepal`,
@@ -54,22 +52,8 @@ export async function generateMetadata({
       "Nepal adventure",
       settings.siteName,
     ],
-    alternates: { canonical },
-    openGraph: {
-      type: "website",
-      siteName: settings.siteName,
-      title,
-      description,
-      url: canonical,
-      images: [{ url: ogImage, alt: category.name }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+    ogImage: category.heroImage || settings.defaultOgImage,
+  });
 }
 
 async function CategoryLandingContent({
@@ -144,7 +128,7 @@ export default function CategoryLandingPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F4E9E0] flex items-center justify-center text-sm font-medium text-[#A8432E]">
+        <div className="min-h-screen bg-[#ECF0EB] flex items-center justify-center text-sm font-medium text-[#2D634E]">
           Loading Category Packages…
         </div>
       }

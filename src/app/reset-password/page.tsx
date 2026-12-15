@@ -17,7 +17,7 @@ export default function CustomerResetPasswordPage() {
       footer={
         <Link
           href="/login"
-          className="text-[#A8432E] font-semibold hover:underline"
+          className="text-[#2D634E] font-semibold hover:underline"
         >
           ← Return to Sign In
         </Link>
@@ -25,7 +25,7 @@ export default function CustomerResetPasswordPage() {
     >
       <Suspense
         fallback={
-          <div className="py-10 text-center text-xs font-medium text-[#78655E]">
+          <div className="py-10 text-center text-xs font-medium text-[#62746A]">
             Loading recovery form...
           </div>
         }

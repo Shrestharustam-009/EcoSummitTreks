@@ -130,15 +130,15 @@ function PackagePickerDropdown({
         }}
         className={
           variant === "add"
-            ? "inline-flex items-center gap-1.5 rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-4 py-2 text-xs font-semibold text-[#FFF8F2] shadow-sm transition-colors cursor-pointer whitespace-nowrap"
-            : "inline-flex w-full items-center justify-between gap-1.5 rounded-xl border border-white/85 bg-white/65 px-2.5 py-1.5 text-[11.5px] font-semibold text-[#4A3C37] hover:border-[#A8432E]/45 hover:text-[#A8432E] transition-colors cursor-pointer"
+            ? "inline-flex items-center gap-1.5 rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-4 py-2 text-xs font-semibold text-[#F7FAF7] shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+            : "inline-flex w-full items-center justify-between gap-1.5 rounded-xl border border-white/85 bg-white/65 px-2.5 py-1.5 text-[11.5px] font-semibold text-[#3A4A42] hover:border-[#2D634E]/45 hover:text-[#2D634E] transition-colors cursor-pointer"
         }
       >
         <span className="inline-flex items-center gap-1.5 truncate">
           {variant === "add" ? (
             <Plus className="h-3.5 w-3.5 shrink-0" />
           ) : (
-            <ArrowLeftRight className="h-3 w-3 shrink-0 text-[#A8432E]" />
+            <ArrowLeftRight className="h-3 w-3 shrink-0 text-[#2D634E]" />
           )}
           <span className="truncate">{triggerLabel}</span>
         </span>
@@ -150,22 +150,22 @@ function PackagePickerDropdown({
       </button>
 
       {open && (
-        <div className="glass-sunset absolute right-0 top-full z-[80] mt-2 w-72 sm:w-80 rounded-2xl !bg-[#F4E9E0]/98 p-2.5 shadow-[0_24px_48px_-14px_rgba(33,23,21,0.3)]">
+        <div className="glass-sunset absolute right-0 top-full z-[80] mt-2 w-72 sm:w-80 rounded-2xl !bg-[#ECF0EB]/98 p-2.5 shadow-[0_24px_48px_-14px_rgba(21, 32, 27,0.3)]">
           <div className="relative mb-2">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#78655E]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#62746A]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search treks, peaks, or regions..."
               autoFocus
-              className="w-full rounded-xl border border-white/85 bg-white/80 pl-8 pr-3 py-2 text-xs text-[#211715] placeholder:text-[#78655E] focus:border-[#A8432E] focus:outline-none"
+              className="w-full rounded-xl border border-white/85 bg-white/80 pl-8 pr-3 py-2 text-xs text-[#15201B] placeholder:text-[#62746A] focus:border-[#2D634E] focus:outline-none"
             />
           </div>
 
           <div className="max-h-64 overflow-y-auto space-y-1 pr-0.5">
             {filtered.length === 0 ? (
-              <p className="px-3 py-4 text-center text-xs text-[#78655E]">
+              <p className="px-3 py-4 text-center text-xs text-[#62746A]">
                 No matching packages available.
               </p>
             ) : (
@@ -180,15 +180,15 @@ function PackagePickerDropdown({
                   className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left hover:bg-white/85 transition-colors cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <p className="font-display text-xs font-bold text-[#211715] truncate">
+                    <p className="font-display text-xs font-bold text-[#15201B] truncate">
                       {t.name}
                     </p>
-                    <p className="tabular-meta text-[10.5px] text-[#78655E] truncate">
+                    <p className="tabular-meta text-[10.5px] text-[#62746A] truncate">
                       {t.area} · {t.days}d ·{" "}
                       {t.maxAltitude.toLocaleString("en-US")}m
                     </p>
                   </div>
-                  <span className="tabular-meta shrink-0 text-[11px] font-bold text-[#A8432E]">
+                  <span className="tabular-meta shrink-0 text-[11px] font-bold text-[#2D634E]">
                     {formatPrice(t)}
                   </span>
                 </button>
@@ -366,7 +366,7 @@ export default function ComparePackagesClient({
   const colMinWidth = activeTrips.length >= 4 ? "min-w-[235px]" : "min-w-[260px]";
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#F4E9E0] pt-28 md:pt-32 pb-20 text-[#211715]">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#ECF0EB] pt-28 md:pt-32 pb-20 text-[#15201B]">
       <TopographicContours corners={["top-right", "bottom-left"]} />
 
       {/* Soft ambient sunset glow orbs behind Liquid Glass cards */}
@@ -378,14 +378,14 @@ export default function ComparePackagesClient({
           className="absolute -right-24 top-20 h-[420px] w-[420px] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(232, 160, 122, 0.28) 0%, rgba(232, 160, 122, 0) 70%)",
+              "radial-gradient(circle, rgba(136, 191, 161, 0.28) 0%, rgba(136, 191, 161, 0) 70%)",
           }}
         />
         <div
           className="absolute -left-24 bottom-28 h-[380px] w-[380px] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(168, 67, 46, 0.14) 0%, rgba(168, 67, 46, 0) 70%)",
+              "radial-gradient(circle, rgba(45, 99, 78, 0.14) 0%, rgba(45, 99, 78, 0) 70%)",
           }}
         />
       </div>
@@ -394,13 +394,13 @@ export default function ComparePackagesClient({
         {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
               {brandName} · Side-by-Side Comparison
             </p>
-            <h1 className="font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#211715]">
+            <h1 className="font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#15201B]">
               {t("compare.title", "Compare Himalayan Treks")}
             </h1>
-            <p className="text-[14.5px] md:text-[15px] leading-[1.65] text-[#4A3C37]">
+            <p className="text-[14.5px] md:text-[15px] leading-[1.65] text-[#3A4A42]">
               Compare elevation profiles, duration, difficulty, seasonal windows,
               inclusions, and live multi-currency pricing across up to{" "}
               {MAX_COMPARE_PACKAGES} expeditions.
@@ -409,18 +409,18 @@ export default function ComparePackagesClient({
 
           <Link
             href="/destinations"
-            className="glass-sunset inline-flex items-center gap-1.5 self-start md:self-auto rounded-full px-4 py-2 text-xs font-semibold text-[#211715] hover:text-[#A8432E] transition-colors shrink-0"
+            className="glass-sunset inline-flex items-center gap-1.5 self-start md:self-auto rounded-full px-4 py-2 text-xs font-semibold text-[#15201B] hover:text-[#2D634E] transition-colors shrink-0"
           >
             <span>Browse All Packages</span>
-            <ArrowRight className="h-3.5 w-3.5 text-[#A8432E]" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#2D634E]" />
           </Link>
         </div>
 
         {/* Liquid Glass Control Toolbar */}
         <div className="glass-sunset rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 relative z-30">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="tabular-meta inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#211715]">
-              <Compass className="h-3.5 w-3.5 text-[#A8432E]" />
+            <span className="tabular-meta inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#15201B]">
+              <Compass className="h-3.5 w-3.5 text-[#2D634E]" />
               <span>
                 Comparing {activeTrips.length} of {MAX_COMPARE_PACKAGES}
               </span>
@@ -433,8 +433,8 @@ export default function ComparePackagesClient({
               onClick={() => setDiffOnly((v) => !v)}
               className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 diffOnly
-                  ? "border-[#A8432E] bg-[#A8432E] text-[#FFF8F2]"
-                  : "border-white/85 bg-white/60 text-[#4A3C37] hover:bg-white/85 hover:text-[#211715]"
+                  ? "border-[#2D634E] bg-[#2D634E] text-[#F7FAF7]"
+                  : "border-white/85 bg-white/60 text-[#3A4A42] hover:bg-white/85 hover:text-[#15201B]"
               }`}
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
@@ -457,7 +457,7 @@ export default function ComparePackagesClient({
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/60 px-3.5 py-2 text-xs font-semibold text-[#4A3C37] hover:bg-white/90 hover:text-[#A8432E] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/60 px-3.5 py-2 text-xs font-semibold text-[#3A4A42] hover:bg-white/90 hover:text-[#2D634E] transition-colors cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -468,10 +468,10 @@ export default function ComparePackagesClient({
         {/* Comparison Matrix */}
         {activeTrips.length === 0 ? (
           <div className="glass-sunset rounded-3xl p-10 text-center space-y-4">
-            <h2 className="font-display text-2xl font-bold text-[#211715]">
+            <h2 className="font-display text-2xl font-bold text-[#15201B]">
               {t("compare.emptyTitle", "Select up to 4 packages to compare")}
             </h2>
-            <p className="mx-auto max-w-md text-sm text-[#4A3C37]">
+            <p className="mx-auto max-w-md text-sm text-[#3A4A42]">
               {t(
                 "compare.emptyBody",
                 "Compare elevation, duration, difficulty, pricing, and inclusions side by side."
@@ -502,12 +502,12 @@ export default function ComparePackagesClient({
                 </colgroup>
                 {/* Column Header Cards */}
                 <thead>
-                  <tr className="border-b border-[#211715]/10 align-top">
+                  <tr className="border-b border-[#15201B]/10 align-top">
                     <th className="w-[175px] min-w-[160px] bg-white/35 p-5 align-bottom">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                         Specifications
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#78655E] font-normal">
+                      <p className="mt-1 text-xs leading-relaxed text-[#62746A] font-normal">
                         Switch currencies globally in the header or directly on
                         any package column.
                       </p>
@@ -521,21 +521,21 @@ export default function ComparePackagesClient({
                       return (
                         <th
                           key={trip.slug}
-                          className={`${colMinWidth} border-l border-[#211715]/10 p-4 sm:p-5 font-normal align-top`}
+                          className={`${colMinWidth} border-l border-[#15201B]/10 p-4 sm:p-5 font-normal align-top`}
                         >
                           <div className="space-y-3">
                             {/* Photo Header */}
-                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#2B1817]">
+                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#162620]">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={imgSrc}
                                 alt={trip.name}
                                 className="h-full w-full object-cover"
                               />
-                              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211715]/70 via-transparent to-[#211715]/20" />
+                              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15201B]/70 via-transparent to-[#15201B]/20" />
 
-                              <span className="absolute left-2.5 top-2.5 inline-flex max-w-[72%] items-center gap-1 rounded-full border border-white/25 bg-[#211715]/58 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#FFF8F2] backdrop-blur-md">
-                                <MapPin className="h-3 w-3 shrink-0 text-[#E8A07A]" />
+                              <span className="absolute left-2.5 top-2.5 inline-flex max-w-[72%] items-center gap-1 rounded-full border border-white/25 bg-[#15201B]/58 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#F7FAF7] backdrop-blur-md">
+                                <MapPin className="h-3 w-3 shrink-0 text-[#88BFA1]" />
                                 <span className="truncate">{trip.area}</span>
                               </span>
 
@@ -544,15 +544,15 @@ export default function ComparePackagesClient({
                                   type="button"
                                   aria-label={`Remove ${trip.name} from comparison`}
                                   onClick={() => handleRemoveColumn(trip.slug)}
-                                  className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full border border-white/30 bg-[#211715]/60 text-[#FFF8F2] hover:bg-[#A8432E] transition-colors cursor-pointer backdrop-blur-md"
+                                  className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full border border-white/30 bg-[#15201B]/60 text-[#F7FAF7] hover:bg-[#2D634E] transition-colors cursor-pointer backdrop-blur-md"
                                 >
                                   <X className="h-3.5 w-3.5" />
                                 </button>
                               )}
 
                               {trip.avgRating !== null && (
-                                <span className="tabular-meta absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#211715]/60 px-2 py-0.5 text-[10.5px] font-semibold text-[#FFF8F2] backdrop-blur-md">
-                                  <Star className="h-3 w-3 fill-[#E8A07A] text-[#E8A07A]" />
+                                <span className="tabular-meta absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#15201B]/60 px-2 py-0.5 text-[10.5px] font-semibold text-[#F7FAF7] backdrop-blur-md">
+                                  <Star className="h-3 w-3 fill-[#88BFA1] text-[#88BFA1]" />
                                   <span>{trip.avgRating.toFixed(1)}</span>
                                   <span className="opacity-70">
                                     ({trip.reviewCount})
@@ -578,7 +578,7 @@ export default function ComparePackagesClient({
                             <div className="space-y-1.5">
                               <Link
                                 href={`/destinations/${trip.slug}`}
-                                className="font-display block text-[16.5px] font-bold leading-snug tracking-[-0.02em] text-[#211715] hover:text-[#A8432E] transition-colors line-clamp-2"
+                                className="font-display block text-[16.5px] font-bold leading-snug tracking-[-0.02em] text-[#15201B] hover:text-[#2D634E] transition-colors line-clamp-2"
                               >
                                 {trip.name}
                               </Link>
@@ -587,7 +587,7 @@ export default function ComparePackagesClient({
                                   trip={trip}
                                   variant="detail"
                                   showInlineSwitcher={true}
-                                  priceClassName="font-display tabular-meta text-[17px] font-bold text-[#A8432E]"
+                                  priceClassName="font-display tabular-meta text-[17px] font-bold text-[#2D634E]"
                                 />
                               </div>
                             </div>
@@ -598,17 +598,17 @@ export default function ComparePackagesClient({
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-[#211715]/10 text-[13.5px]">
+                <tbody className="divide-y divide-[#15201B]/10 text-[13.5px]">
                   {/* 1. Price */}
                   {showRow(priceDiff) && (
-                    <tr className={diffOnly && priceDiff ? "bg-[#A8432E]/[0.04]" : ""}>
-                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                    <tr className={diffOnly && priceDiff ? "bg-[#2D634E]/[0.04]" : ""}>
+                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         Price
                       </td>
                       {activeTrips.map((trip) => (
                         <td
                           key={trip.slug}
-                          className="border-l border-[#211715]/10 px-5 py-4 align-middle"
+                          className="border-l border-[#15201B]/10 px-5 py-4 align-middle"
                         >
                           <div className="flex flex-wrap items-center gap-2">
                             <TripPriceDisplay
@@ -622,10 +622,12 @@ export default function ComparePackagesClient({
                               </span>
                             )}
                           </div>
-                          <p className="mt-0.5 text-[11px] text-[#78655E]">
-                            {trip.priceDisplayMode === "STARTING_FROM"
-                              ? "Starting from · per person"
-                              : "Per person"}
+                          <p className="mt-0.5 text-[11px] text-[#62746A]">
+                            {trip.priceDisplayMode === "HIDDEN"
+                              ? "Custom quote"
+                              : trip.priceDisplayMode === "STARTING_FROM"
+                                ? "Starting from · per person"
+                                : "Per person"}
                           </p>
                         </td>
                       ))}
@@ -634,17 +636,17 @@ export default function ComparePackagesClient({
 
                   {/* 2. Duration */}
                   {showRow(daysDiff) && (
-                    <tr className={diffOnly && daysDiff ? "bg-[#A8432E]/[0.04]" : ""}>
-                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                    <tr className={diffOnly && daysDiff ? "bg-[#2D634E]/[0.04]" : ""}>
+                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-[#A8432E]" />
+                          <Calendar className="h-3.5 w-3.5 text-[#2D634E]" />
                           Duration
                         </span>
                       </td>
                       {activeTrips.map((trip) => (
                         <td
                           key={trip.slug}
-                          className="border-l border-[#211715]/10 px-5 py-4 font-display tabular-meta text-[15px] font-bold text-[#211715]"
+                          className="border-l border-[#15201B]/10 px-5 py-4 font-display tabular-meta text-[15px] font-bold text-[#15201B]"
                         >
                           {trip.days} {trip.days === 1 ? "Day" : "Days"}
                         </td>
@@ -654,10 +656,10 @@ export default function ComparePackagesClient({
 
                   {/* 3. Max Altitude */}
                   {showRow(altDiff) && (
-                    <tr className={diffOnly && altDiff ? "bg-[#A8432E]/[0.04]" : ""}>
-                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                    <tr className={diffOnly && altDiff ? "bg-[#2D634E]/[0.04]" : ""}>
+                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         <span className="inline-flex items-center gap-1.5">
-                          <Mountain className="h-3.5 w-3.5 text-[#A8432E]" />
+                          <Mountain className="h-3.5 w-3.5 text-[#2D634E]" />
                           Max Altitude
                         </span>
                       </td>
@@ -669,14 +671,14 @@ export default function ComparePackagesClient({
                         return (
                           <td
                             key={trip.slug}
-                            className="border-l border-[#211715]/10 px-5 py-4"
+                            className="border-l border-[#15201B]/10 px-5 py-4"
                           >
-                            <p className="font-display tabular-meta text-[15px] font-bold text-[#211715]">
+                            <p className="font-display tabular-meta text-[15px] font-bold text-[#15201B]">
                               {trip.maxAltitude.toLocaleString("en-US")} m
                             </p>
-                            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#211715]/10">
+                            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#15201B]/10">
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-[#A8432E] to-[#E8A07A]"
+                                className="h-full rounded-full bg-gradient-to-r from-[#2D634E] to-[#88BFA1]"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
@@ -688,16 +690,16 @@ export default function ComparePackagesClient({
 
                   {/* 4. Difficulty */}
                   {showRow(difficultyDiff) && (
-                    <tr className={diffOnly && difficultyDiff ? "bg-[#A8432E]/[0.04]" : ""}>
-                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                    <tr className={diffOnly && difficultyDiff ? "bg-[#2D634E]/[0.04]" : ""}>
+                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         Difficulty
                       </td>
                       {activeTrips.map((trip) => (
                         <td
                           key={trip.slug}
-                          className="border-l border-[#211715]/10 px-5 py-4"
+                          className="border-l border-[#15201B]/10 px-5 py-4"
                         >
-                          <span className="inline-flex items-center rounded-full border border-[#A8432E]/25 bg-[#A8432E]/10 px-3 py-0.5 text-xs font-semibold text-[#A8432E]">
+                          <span className="inline-flex items-center rounded-full border border-[#2D634E]/25 bg-[#2D634E]/10 px-3 py-0.5 text-xs font-semibold text-[#2D634E]">
                             {trip.difficulty}
                           </span>
                         </td>
@@ -707,14 +709,14 @@ export default function ComparePackagesClient({
 
                   {/* 5. Best Season */}
                   {showRow(seasonDiff) && (
-                    <tr className={diffOnly && seasonDiff ? "bg-[#A8432E]/[0.04]" : ""}>
-                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                    <tr className={diffOnly && seasonDiff ? "bg-[#2D634E]/[0.04]" : ""}>
+                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         Best Season
                       </td>
                       {activeTrips.map((trip) => (
                         <td
                           key={trip.slug}
-                          className="border-l border-[#211715]/10 px-5 py-4 font-medium text-[#211715]"
+                          className="border-l border-[#15201B]/10 px-5 py-4 font-medium text-[#15201B]"
                         >
                           {trip.bestSeason}
                         </td>
@@ -724,23 +726,23 @@ export default function ComparePackagesClient({
 
                   {/* 6. Region & Category */}
                   {showRow(regionDiff) && (
-                    <tr className={diffOnly && regionDiff ? "bg-[#A8432E]/[0.04]" : ""}>
-                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                    <tr className={diffOnly && regionDiff ? "bg-[#2D634E]/[0.04]" : ""}>
+                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         Region &amp; Category
                       </td>
                       {activeTrips.map((trip) => (
                         <td
                           key={trip.slug}
-                          className="border-l border-[#211715]/10 px-5 py-4 space-y-1.5"
+                          className="border-l border-[#15201B]/10 px-5 py-4 space-y-1.5"
                         >
-                          <p className="font-semibold text-[#211715]">
+                          <p className="font-semibold text-[#15201B]">
                             {trip.area}
                           </p>
                           <div className="flex flex-wrap gap-1">
                             {trip.categories.slice(0, 3).map((cat) => (
                               <span
                                 key={cat}
-                                className="rounded-full border border-white/80 bg-white/65 px-2 py-0.5 text-[10.5px] font-medium text-[#4A3C37]"
+                                className="rounded-full border border-white/80 bg-white/65 px-2 py-0.5 text-[10.5px] font-medium text-[#3A4A42]"
                               >
                                 {formatCategoryLabel(cat)}
                               </span>
@@ -753,17 +755,17 @@ export default function ComparePackagesClient({
 
                   {/* 7. Group Size */}
                   {showRow(groupDiff) && (
-                    <tr className={diffOnly && groupDiff ? "bg-[#A8432E]/[0.04]" : ""}>
-                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                    <tr className={diffOnly && groupDiff ? "bg-[#2D634E]/[0.04]" : ""}>
+                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                         <span className="inline-flex items-center gap-1.5">
-                          <Users className="h-3.5 w-3.5 text-[#A8432E]" />
+                          <Users className="h-3.5 w-3.5 text-[#2D634E]" />
                           Group Size
                         </span>
                       </td>
                       {activeTrips.map((trip) => (
                         <td
                           key={trip.slug}
-                          className="border-l border-[#211715]/10 px-5 py-4 tabular-meta font-medium text-[#211715]"
+                          className="border-l border-[#15201B]/10 px-5 py-4 tabular-meta font-medium text-[#15201B]"
                         >
                           Up to {trip.groupMax} trekkers
                         </td>
@@ -773,25 +775,25 @@ export default function ComparePackagesClient({
 
                   {/* 8. Accommodation & Meals */}
                   {showRow(logisticsDiff) && (
-                    <tr className={diffOnly && logisticsDiff ? "bg-[#A8432E]/[0.04]" : ""}>
-                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E] align-top">
+                    <tr className={diffOnly && logisticsDiff ? "bg-[#2D634E]/[0.04]" : ""}>
+                      <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A] align-top">
                         <span className="inline-flex items-center gap-1.5">
-                          <Utensils className="h-3.5 w-3.5 text-[#A8432E]" />
+                          <Utensils className="h-3.5 w-3.5 text-[#2D634E]" />
                           Stay &amp; Meals
                         </span>
                       </td>
                       {activeTrips.map((trip) => (
                         <td
                           key={trip.slug}
-                          className="border-l border-[#211715]/10 px-5 py-4 align-top space-y-1.5 text-[12.5px] text-[#4A3C37]"
+                          className="border-l border-[#15201B]/10 px-5 py-4 align-top space-y-1.5 text-[12.5px] text-[#3A4A42]"
                         >
                           <p>
-                            <strong className="text-[#211715]">Stay:</strong>{" "}
+                            <strong className="text-[#15201B]">Stay:</strong>{" "}
                             {trip.accommodationSummary ||
                               "Handpicked mountain lodges & boutique city hotels"}
                           </p>
                           <p>
-                            <strong className="text-[#211715]">Meals:</strong>{" "}
+                            <strong className="text-[#15201B]">Meals:</strong>{" "}
                             {trip.mealsSummary ||
                               "Full-board trail meals + Kathmandu breakfast"}
                           </p>
@@ -802,21 +804,21 @@ export default function ComparePackagesClient({
 
                   {/* 9. Key Highlights */}
                   <tr>
-                    <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E] align-top">
+                    <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A] align-top">
                       Key Highlights
                     </td>
                     {activeTrips.map((trip) => (
                       <td
                         key={trip.slug}
-                        className="border-l border-[#211715]/10 px-5 py-4 align-top"
+                        className="border-l border-[#15201B]/10 px-5 py-4 align-top"
                       >
-                        <ul className="space-y-1.5 text-[12.5px] leading-relaxed text-[#4A3C37]">
+                        <ul className="space-y-1.5 text-[12.5px] leading-relaxed text-[#3A4A42]">
                           {(trip.highlights.length > 0
                             ? trip.highlights.slice(0, 4)
                             : [trip.tagline]
                           ).map((item, i) => (
                             <li key={i} className="flex items-start gap-2">
-                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8432E]" />
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2D634E]" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -827,15 +829,15 @@ export default function ComparePackagesClient({
 
                   {/* 10. Included */}
                   <tr>
-                    <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E] align-top">
+                    <td className="bg-white/35 px-5 py-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A] align-top">
                       Included
                     </td>
                     {activeTrips.map((trip) => (
                       <td
                         key={trip.slug}
-                        className="border-l border-[#211715]/10 px-5 py-4 align-top"
+                        className="border-l border-[#15201B]/10 px-5 py-4 align-top"
                       >
-                        <ul className="space-y-1.5 text-[12.5px] leading-relaxed text-[#4A3C37]">
+                        <ul className="space-y-1.5 text-[12.5px] leading-relaxed text-[#3A4A42]">
                           {(trip.includes.length > 0
                             ? trip.includes.slice(0, 5)
                             : [
@@ -845,7 +847,7 @@ export default function ComparePackagesClient({
                               ]
                           ).map((item, i) => (
                             <li key={i} className="flex items-start gap-2">
-                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A8432E]" />
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2D634E]" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -856,25 +858,25 @@ export default function ComparePackagesClient({
 
                   {/* 11. Direct Actions */}
                   <tr className="bg-white/35">
-                    <td className="px-5 py-5 text-xs font-semibold uppercase tracking-[0.08em] text-[#78655E]">
+                    <td className="px-5 py-5 text-xs font-semibold uppercase tracking-[0.08em] text-[#62746A]">
                       Next Step
                     </td>
                     {activeTrips.map((trip) => (
                       <td
                         key={trip.slug}
-                        className="border-l border-[#211715]/10 px-5 py-5"
+                        className="border-l border-[#15201B]/10 px-5 py-5"
                       >
                         <div className="flex flex-col gap-2">
                           <Link
                             href={`/destinations/${trip.slug}#book`}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-4 py-2.5 text-xs font-semibold text-[#FFF8F2] shadow-sm transition-colors"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-4 py-2.5 text-xs font-semibold text-[#F7FAF7] shadow-sm transition-colors"
                           >
                             <span>{t("trip.bookNow", "Book Now")}</span>
                             <ArrowRight className="h-3.5 w-3.5" />
                           </Link>
                           <Link
                             href={`/destinations/${trip.slug}`}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/85 bg-white/70 hover:bg-white px-4 py-2 text-xs font-semibold text-[#211715] hover:text-[#A8432E] transition-colors"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/85 bg-white/70 hover:bg-white px-4 py-2 text-xs font-semibold text-[#15201B] hover:text-[#2D634E] transition-colors"
                           >
                             <span>
                               {t("trip.viewItinerary", "View Itinerary")}

@@ -44,7 +44,7 @@ export default function TripElevationContour({
   const profile = MULTI_CONTOUR_PROFILES[idx];
   const areaPoints = `${profile.primary} 320,100 0,100`;
 
-  const strokeColor = "#E88A60";
+  const strokeColor = "#88BFA1";
   const peakLeftPct = Math.min(72, Math.max(28, (profile.peak.x / 320) * 100));
 
   return (
@@ -58,8 +58,8 @@ export default function TripElevationContour({
           style={{ left: `${peakLeftPct.toFixed(1)}%` }}
           className="absolute top-0 z-20 -translate-x-1/2 -translate-y-1/2 opacity-0 scale-95 transition-all duration-400 delay-100 ease-out group-hover:opacity-100 group-hover:scale-100"
         >
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/45 bg-[#211715]/58 px-2.5 py-1 font-sans text-[10px] font-semibold tracking-[0.02em] text-[#FFF8F2] backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.28)] tabular-meta">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#E88A60] shadow-[0_0_8px_#E88A60]" />
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/45 bg-[#15201B]/58 px-2.5 py-1 font-sans text-[10px] font-semibold tracking-[0.02em] text-[#F7FAF7] backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.28)] tabular-meta">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#88BFA1] shadow-[0_0_8px_#88BFA1]" />
             <span>{summitLabel}</span>
           </span>
         </div>
@@ -120,7 +120,7 @@ export default function TripElevationContour({
           className="opacity-30 transition-opacity duration-500 group-hover:opacity-15"
         />
 
-        {/* Glowing ember #E88A60 ridge curve drawing smoothly on card hover */}
+        {/* Glowing ember #88BFA1 ridge curve drawing smoothly on card hover */}
         <polyline
           fill="none"
           stroke={strokeColor}
@@ -144,7 +144,7 @@ export default function TripElevationContour({
           cx={profile.peak.x}
           cy={profile.peak.y}
           r="3.2"
-          fill="#FFF8F2"
+          fill="#F7FAF7"
           filter={`url(#${glowId})`}
           className="opacity-0 transition-opacity duration-500 delay-150 group-hover:opacity-100"
         />

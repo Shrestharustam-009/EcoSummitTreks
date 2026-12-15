@@ -11,12 +11,12 @@ export function NepalSunriseArchesBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Subtle warm golden-rose ambient illumination refracting behind cards & controls */}
+      {/* Subtle alpine sage-mist ambient illumination refracting behind cards & controls */}
       <div
         className="absolute left-1/2 top-[6%] h-[460px] w-[860px] -translate-x-1/2 rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(232, 160, 122, 0.28) 0%, rgba(212, 130, 100, 0.12) 48%, rgba(236, 221, 210, 0) 76%)",
+            "radial-gradient(ellipse, rgba(136, 191, 161, 0.26) 0%, rgba(102, 154, 126, 0.12) 48%, rgba(228, 235, 227, 0) 76%)",
         }}
       />
 
@@ -29,24 +29,24 @@ export function NepalSunriseArchesBackdrop() {
       >
         <defs>
           <linearGradient id="nepalArchOuter" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#D48466" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#E6B296" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="#60947A" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#9AC2AC" stopOpacity="0.03" />
           </linearGradient>
           <linearGradient id="nepalArchMid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#DF9678" stopOpacity="0.21" />
-            <stop offset="100%" stopColor="#EFC6AE" stopOpacity="0.05" />
+            <stop offset="0%" stopColor="#76A88E" stopOpacity="0.19" />
+            <stop offset="100%" stopColor="#B3D4C1" stopOpacity="0.04" />
           </linearGradient>
           <linearGradient id="nepalArchInner" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#E8A888" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#F5DDD0" stopOpacity="0.06" />
+            <stop offset="0%" stopColor="#94C0A8" stopOpacity="0.23" />
+            <stop offset="100%" stopColor="#D6E8DD" stopOpacity="0.05" />
           </linearGradient>
           <linearGradient id="nepalRidgeSoft" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#A86852" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#A86852" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#52806A" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#52806A" stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
-        {/* Concentric Layered Alpenglow Sunrise Arches rising behind header & skyline */}
+        {/* Concentric Layered Alpine Mist Sunrise Arches rising behind header & skyline */}
         <g>
           <path
             d="M210 560 A510 495 0 0 1 1230 560 Z"
@@ -62,8 +62,8 @@ export function NepalSunriseArchesBackdrop() {
           />
           <path
             d="M475 560 A245 240 0 0 1 965 560 Z"
-            fill="#FFF3E8"
-            fillOpacity="0.38"
+            fill="#F2F8F4"
+            fillOpacity="0.4"
           />
         </g>
 
@@ -75,11 +75,11 @@ export function NepalSunriseArchesBackdrop() {
 
         {/* Soaring Himalayan Birds in upper sky */}
         <g
-          stroke="#7A4436"
+          stroke="#2A5242"
           strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"
-          opacity="0.34"
+          opacity="0.32"
         >
           <path d="M582 118 Q587 110 593 116 Q598 110 604 117" />
           <path d="M610 128 Q614 122 619 126 Q623 122 628 127" />
@@ -90,12 +90,12 @@ export function NepalSunriseArchesBackdrop() {
         </g>
       </svg>
 
-      {/* Top soft feather from Why Travel (#EFE2D8) */}
+      {/* Top soft feather from Why Travel (#E8EFE7) */}
       <div
         className="absolute inset-x-0 top-0 h-20"
         style={{
           background:
-            "linear-gradient(180deg, #EFE2D8 0%, rgba(239, 226, 216, 0) 100%)",
+            "linear-gradient(180deg, #E8EFE7 0%, rgba(232, 239, 231, 0) 100%)",
         }}
       />
     </div>
@@ -107,7 +107,7 @@ export function NepalSunriseArchesBackdrop() {
  * positioned right beneath the Luxury Trips slider cards: Krishna Mandir, Dharahara,
  * seated Buddha, Durbar Square shrines, Boudhanath Stupa with wisdom eyes & prayer
  * flags, Himalayan monastery complex, yaks, and 5-tier Nyatapola Pagoda — softly
- * blending at the base into Field Notes (#F3EAE2).
+ * blending at the base into Field Notes (#EDF1EC).
  */
 export function NepalSkylineFrieze() {
   return (
@@ -124,19 +124,19 @@ export function NepalSkylineFrieze() {
       >
         <defs>
           <linearGradient id="nepalFriezeFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8A4D3B" stopOpacity="0.36" />
-            <stop offset="72%" stopColor="#6B372A" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#6B372A" stopOpacity="0.06" />
+            <stop offset="0%" stopColor="#2D5C4A" stopOpacity="0.34" />
+            <stop offset="72%" stopColor="#1F4537" stopOpacity="0.30" />
+            <stop offset="100%" stopColor="#1F4537" stopOpacity="0.06" />
           </linearGradient>
         </defs>
 
         {/* Birds gliding near Boudhanath & Nyatapola */}
         <g
-          stroke="#7A4436"
+          stroke="#2A5242"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
-          opacity="0.38"
+          opacity="0.36"
         >
           <path d="M770 86 Q774 80 779 84 Q783 80 788 85" />
           <path d="M794 74 Q798 69 802 73 Q806 69 810 73" />
@@ -197,40 +197,40 @@ export function NepalSkylineFrieze() {
         {/* Fine Architectural Cutout Details: Stupa Eyes, Prayer Flags, Carved Windows, Steps & Yaks */}
         <g
           transform="translate(0, -252)"
-          stroke="#F4E9E0"
+          stroke="#ECF0EB"
           strokeWidth="1.4"
-          opacity="0.7"
+          opacity="0.72"
         >
           {/* Stupa Wisdom Eyes */}
           <path d="M723 374 Q727 371 730 374 M734 374 Q737 371 741 374" />
           {/* Sweeping Prayer Flag Lines from Boudhanath Spire */}
           <path
             d="M732 340 Q672 362 616 370"
-            stroke="#8A4D3B"
+            stroke="#2D5C4A"
             strokeWidth="1.3"
             strokeDasharray="3 3"
-            opacity="0.78"
+            opacity="0.76"
           />
           <path
             d="M732 348 Q676 374 624 384"
-            stroke="#8A4D3B"
+            stroke="#2D5C4A"
             strokeWidth="1.15"
             strokeDasharray="3 3"
-            opacity="0.65"
+            opacity="0.62"
           />
           <path
             d="M732 340 Q792 362 854 368"
-            stroke="#8A4D3B"
+            stroke="#2D5C4A"
             strokeWidth="1.3"
             strokeDasharray="3 3"
-            opacity="0.78"
+            opacity="0.76"
           />
           <path
             d="M732 348 Q788 374 846 382"
-            stroke="#8A4D3B"
+            stroke="#2D5C4A"
             strokeWidth="1.15"
             strokeDasharray="3 3"
-            opacity="0.65"
+            opacity="0.62"
           />
 
           {/* Monastery & Palace Carved Window Grid */}
@@ -243,7 +243,7 @@ export function NepalSkylineFrieze() {
                 width="8"
                 height="13"
                 rx="1"
-                fill="#F4E9E0"
+                fill="#ECF0EB"
                 fillOpacity="0.62"
                 stroke="none"
               />
@@ -258,7 +258,7 @@ export function NepalSkylineFrieze() {
                 width="8"
                 height="14"
                 rx="1"
-                fill="#F4E9E0"
+                fill="#ECF0EB"
                 fillOpacity="0.52"
                 stroke="none"
               />
@@ -274,7 +274,7 @@ export function NepalSkylineFrieze() {
           {/* Himalayan Yaks Accent Silhouettes near Stupa/Monastery Base */}
           <g
             fill="none"
-            stroke="#F4E9E0"
+            stroke="#ECF0EB"
             strokeWidth="1.4"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -286,12 +286,12 @@ export function NepalSkylineFrieze() {
         </g>
       </svg>
 
-      {/* Soft seamless melt at the bottom edge into Field Notes (#F3EAE2) */}
+      {/* Soft seamless melt at the bottom edge into Field Notes (#EDF1EC) */}
       <div
         className="absolute inset-x-0 bottom-0 h-12"
         style={{
           background:
-            "linear-gradient(0deg, #F3EAE2 0%, rgba(243, 234, 226, 0.72) 45%, rgba(243, 234, 226, 0) 100%)",
+            "linear-gradient(0deg, #EDF1EC 0%, rgba(237, 241, 236, 0.72) 45%, rgba(237, 241, 236, 0) 100%)",
         }}
       />
     </div>

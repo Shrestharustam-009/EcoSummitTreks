@@ -140,7 +140,7 @@ export default function AdminBlogEditorClient({
   const [excerpt, setExcerpt] = useState(initialPost?.excerpt ?? "");
   const [content, setContent] = useState(initialPost?.content ?? "");
   const [image, setImage] = useState(
-    initialPost?.image ?? "/images/hero-himalayan-sunrise.jpg"
+    initialPost?.image ?? "/images/redesign/blog-gear.jpg"
   );
   const [authorName, setAuthorName] = useState(
     initialPost?.authorName ?? admin.name ?? "Nepal Society Treks Team"
@@ -375,7 +375,7 @@ export default function AdminBlogEditorClient({
       subtitle: subtitle.trim(),
       excerpt: excerpt.trim(),
       content: content.trim(),
-      image: image.trim() || "/images/hero-himalayan-sunrise.jpg",
+      image: image.trim() || "/images/redesign/blog-gear.jpg",
       authorName: authorName.trim() || "Nepal Society Treks Team",
       authorRole: authorRole.trim() || "Mountain Guides",
       category: category.trim() || "Trekking Guides",
@@ -626,9 +626,16 @@ export default function AdminBlogEditorClient({
                   value={slug}
                   onChange={(e) => {
                     setSlugTouched(true);
-                    setSlug(slugifyTitle(e.target.value));
+                    setSlug(
+                      e.target.value
+                        .toLowerCase()
+                        .replace(/[^a-z0-9-]+/g, "-")
+                        .replace(/-{2,}/g, "-")
+                        .slice(0, 96)
+                    );
                     markDirty();
                   }}
+                  onBlur={() => setSlug((prev) => slugifyTitle(prev))}
                   placeholder="everest-base-camp-packing-guide"
                   className="w-full bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:outline-none"
                 />

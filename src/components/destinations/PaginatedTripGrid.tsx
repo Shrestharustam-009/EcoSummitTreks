@@ -116,13 +116,13 @@ export function PaginatedTripGrid({
           data-region-pagination="true"
           className="glass-sunset rounded-2xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3"
         >
-          <p className="tabular-meta text-[12.5px] text-[#4A3C37]">
+          <p className="tabular-meta text-[12.5px] text-[#3A4A42]">
             Showing{" "}
-            <span className="font-semibold text-[#211715]">
+            <span className="font-semibold text-[#15201B]">
               {rangeStart}–{rangeEnd}
             </span>{" "}
             of{" "}
-            <span className="font-semibold text-[#211715]">{trips.length}</span>{" "}
+            <span className="font-semibold text-[#15201B]">{trips.length}</span>{" "}
             {trips.length === 1 ? "package" : "packages"}
           </p>
 
@@ -132,7 +132,7 @@ export function PaginatedTripGrid({
               onClick={() => goToPage(safePage - 1)}
               disabled={safePage === 1}
               aria-label="Previous page"
-              className="inline-flex items-center gap-1 rounded-full border border-white/75 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-[#211715] transition-colors hover:border-[#A8432E]/45 hover:text-[#A8432E] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-white/75 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-[#15201B] transition-colors hover:border-[#2D634E]/45 hover:text-[#2D634E] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span>Previous</span>
@@ -142,7 +142,7 @@ export function PaginatedTripGrid({
               item === "ellipsis" ? (
                 <span
                   key={`ellipsis-${idx}`}
-                  className="px-2 text-xs text-[#78655E] select-none"
+                  className="px-2 text-xs text-[#62746A] select-none"
                   aria-hidden="true"
                 >
                   …
@@ -156,8 +156,8 @@ export function PaginatedTripGrid({
                   aria-label={`Page ${item}`}
                   className={`tabular-meta min-w-[34px] h-[34px] rounded-full px-2.5 text-xs font-semibold transition-all cursor-pointer ${
                     item === safePage
-                      ? "bg-[#A8432E] text-[#FFF8F2] shadow-sm"
-                      : "border border-white/75 bg-white/60 text-[#4A3C37] hover:border-[#A8432E]/45 hover:text-[#A8432E]"
+                      ? "bg-[#2D634E] text-[#F7FAF7] shadow-sm"
+                      : "border border-white/75 bg-white/60 text-[#3A4A42] hover:border-[#2D634E]/45 hover:text-[#2D634E]"
                   }`}
                 >
                   {item}
@@ -170,7 +170,7 @@ export function PaginatedTripGrid({
               onClick={() => goToPage(safePage + 1)}
               disabled={safePage === totalPages}
               aria-label="Next page"
-              className="inline-flex items-center gap-1 rounded-full border border-white/75 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-[#211715] transition-colors hover:border-[#A8432E]/45 hover:text-[#A8432E] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-white/75 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-[#15201B] transition-colors hover:border-[#2D634E]/45 hover:text-[#2D634E] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" />

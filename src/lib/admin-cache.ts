@@ -39,6 +39,7 @@ export function revalidateHomepage(): void {
   revalidateTag("homepage", { expire: 0 });
   revalidatePath("/", "layout");
   revalidatePath("/");
+  revalidatePath("/about");
 }
 
 export function revalidateCompanyCertificates(): void {

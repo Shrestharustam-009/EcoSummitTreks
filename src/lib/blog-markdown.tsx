@@ -105,13 +105,13 @@ function renderInlineNodes(text: string, keyPrefix: string): ReactNode[] {
 
     if (token.startsWith("**") && token.endsWith("**")) {
       nodes.push(
-        <strong key={tokenKey} className="font-semibold text-[#211715]">
+        <strong key={tokenKey} className="font-semibold text-[#15201B]">
           {renderInlineNodes(token.slice(2, -2), `${tokenKey}-b`)}
         </strong>
       );
     } else if (token.startsWith("*") && token.endsWith("*")) {
       nodes.push(
-        <em key={tokenKey} className="italic text-[#211715]/90">
+        <em key={tokenKey} className="italic text-[#15201B]/90">
           {renderInlineNodes(token.slice(1, -1), `${tokenKey}-i`)}
         </em>
       );
@@ -119,7 +119,7 @@ function renderInlineNodes(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <span
           key={tokenKey}
-          className="rounded-md bg-white/75 border border-[#211715]/12 px-1.5 py-0.5 font-sans font-semibold text-[13px] text-[#A8432E]"
+          className="rounded-md bg-white/75 border border-[#15201B]/12 px-1.5 py-0.5 font-sans font-semibold text-[13px] text-[#2D634E]"
         >
           {token.slice(1, -1)}
         </span>
@@ -136,7 +136,7 @@ function renderInlineNodes(text: string, keyPrefix: string): ReactNode[] {
             href={linkMatch[2]}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
-            className="font-semibold text-[#A8432E] underline underline-offset-4 decoration-[#A8432E]/40 hover:decoration-[#A8432E] transition-colors"
+            className="font-semibold text-[#2D634E] underline underline-offset-4 decoration-[#2D634E]/40 hover:decoration-[#2D634E] transition-colors"
           >
             {linkMatch[1]}
           </a>
@@ -178,7 +178,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <hr
           key={`hr-${blockKey++}`}
-          className="my-6 border-t border-[#211715]/10"
+          className="my-6 border-t border-[#15201B]/10"
         />
       );
       i += 1;
@@ -208,7 +208,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
           <h2
             key={`h2-${blockKey++}`}
             id={id}
-            className="scroll-mt-[120px] pt-4 font-display text-[21px] sm:text-[24px] font-bold text-[#211715] tracking-[-0.025em] leading-snug"
+            className="scroll-mt-[120px] pt-4 font-display text-[21px] sm:text-[24px] font-bold text-[#15201B] tracking-[-0.025em] leading-snug"
           >
             {renderInlineNodes(rawHeading, `h2-${blockKey}`)}
           </h2>
@@ -218,7 +218,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
           <h3
             key={`h3-${blockKey++}`}
             id={id}
-            className="scroll-mt-[120px] pt-2 font-display text-[17px] sm:text-[18.5px] font-bold text-[#A8432E] tracking-[-0.018em] leading-snug"
+            className="scroll-mt-[120px] pt-2 font-display text-[17px] sm:text-[18.5px] font-bold text-[#2D634E] tracking-[-0.018em] leading-snug"
           >
             {renderInlineNodes(rawHeading, `h3-${blockKey}`)}
           </h3>
@@ -248,7 +248,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
             className="w-full max-h-[480px] object-cover"
           />
           {caption && (
-            <figcaption className="border-t border-[#211715]/8 bg-white/60 px-4 py-2.5 text-xs font-medium text-[#78655E]">
+            <figcaption className="border-t border-[#15201B]/8 bg-white/60 px-4 py-2.5 text-xs font-medium text-[#62746A]">
               {caption}
             </figcaption>
           )}
@@ -269,7 +269,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <blockquote
           key={`quote-${blockKey++}`}
-          className="my-3 rounded-r-2xl border-l-[3px] border-[#A8432E] bg-white/55 px-5 py-3.5 text-[15px] italic text-[#211715]/90 leading-relaxed"
+          className="my-3 rounded-r-2xl border-l-[3px] border-[#2D634E] bg-white/55 px-5 py-3.5 text-[15px] italic text-[#15201B]/90 leading-relaxed"
         >
           {renderInlineNodes(quoteText, `q-${blockKey}`)}
         </blockquote>
@@ -287,14 +287,14 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <ul
           key={`ul-${blockKey++}`}
-          className="space-y-2.5 rounded-2xl border border-white/80 bg-white/45 px-5 py-4 text-[14.5px] sm:text-[15.5px] text-[#4A3C37]"
+          className="space-y-2.5 rounded-2xl border border-white/80 bg-white/45 px-5 py-4 text-[14.5px] sm:text-[15.5px] text-[#3A4A42]"
         >
           {items.map((item, itemIdx) => (
             <li
               key={itemIdx}
               className="flex items-start gap-2.5 leading-relaxed"
             >
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#A8432E] shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#2D634E] shrink-0" />
               <span>
                 {renderInlineNodes(item, `ul-${blockKey}-${itemIdx}`)}
               </span>
@@ -315,14 +315,14 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <ol
           key={`ol-${blockKey++}`}
-          className="space-y-2.5 rounded-2xl border border-white/80 bg-white/45 px-5 py-4 text-[14.5px] sm:text-[15.5px] text-[#4A3C37]"
+          className="space-y-2.5 rounded-2xl border border-white/80 bg-white/45 px-5 py-4 text-[14.5px] sm:text-[15.5px] text-[#3A4A42]"
         >
           {items.map((item, itemIdx) => (
             <li
               key={itemIdx}
               className="flex items-start gap-2.5 leading-relaxed"
             >
-              <span className="tabular-meta mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#A8432E]/12 text-[11px] font-bold text-[#A8432E]">
+              <span className="tabular-meta mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2D634E]/12 text-[11px] font-bold text-[#2D634E]">
                 {itemIdx + 1}
               </span>
               <span>
@@ -358,7 +358,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <p
           key={`p-${blockKey++}`}
-          className="text-[14.5px] sm:text-[15.5px] text-[#4A3C37] leading-[1.76]"
+          className="text-[14.5px] sm:text-[15.5px] text-[#3A4A42] leading-[1.76]"
         >
           {renderInlineNodes(paragraph, `p-${blockKey}`)}
         </p>

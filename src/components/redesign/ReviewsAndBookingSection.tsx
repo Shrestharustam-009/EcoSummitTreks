@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ExternalLink,
   Loader2,
   MessageCircle,
   Star,
@@ -43,9 +44,23 @@ export default function ReviewsAndBookingSection({
   whatsappNumber: string;
 }) {
   const showcase = config.reviewsShowcaseConfig;
+  const showReviewsColumn = config.reviewsEnabled !== false;
+  const showGoogleTab = config.googleReviewsEnabled !== false;
 
   const websiteReviewItems = useMemo<NormalizedReviewItem[]>(() => {
     const selectedIds = showcase.selectedTripReviewIds ?? [];
+    const adminVisible: NormalizedReviewItem[] = (config.reviewsAdminItems ?? [])
+      .filter((r) => r.visible !== false)
+      .map((r) => ({
+        id: r.id,
+        quote: r.comment,
+        authorName: r.authorName,
+        attribution: [r.tripName, r.authorOrigin, r.dateLabel]
+          .filter(Boolean)
+          .join(" · "),
+        rating: r.rating,
+      }));
+
     if (tripReviews.length > 0) {
       const byId = new Map(tripReviews.map((r) => [r.id, r]));
       const chosen =
@@ -55,7 +70,7 @@ export default function ReviewsAndBookingSection({
               .filter((r): r is RedesignTripReviewDTO => Boolean(r))
           : tripReviews;
       const source = chosen.length > 0 ? chosen : tripReviews;
-      return source.map((r) => ({
+      const tripItems: NormalizedReviewItem[] = source.map((r) => ({
         id: r.id,
         quote: r.comment,
         authorName: r.authorName,
@@ -68,19 +83,19 @@ export default function ReviewsAndBookingSection({
           .join(" · "),
         rating: r.rating,
       }));
+      // When admin explicitly picked trip reviews, honor that exact curation;
+      // otherwise append any visible admin-curated testimonials too.
+      if (selectedIds.length > 0 || adminVisible.length === 0) {
+        return tripItems;
+      }
+      const seenQuotes = new Set(tripItems.map((i) => i.quote.trim().toLowerCase()));
+      const extraAdmin = adminVisible.filter(
+        (a) => !seenQuotes.has(a.quote.trim().toLowerCase())
+      );
+      return [...tripItems, ...extraAdmin];
     }
 
-    return (config.reviewsAdminItems ?? [])
-      .filter((r) => r.visible !== false)
-      .map((r) => ({
-        id: r.id,
-        quote: r.comment,
-        authorName: r.authorName,
-        attribution: [r.tripName, r.authorOrigin, r.dateLabel]
-          .filter(Boolean)
-          .join(" · "),
-        rating: r.rating,
-      }));
+    return adminVisible;
   }, [
     tripReviews,
     showcase.selectedTripReviewIds,
@@ -115,8 +130,11 @@ export default function ReviewsAndBookingSection({
   ]);
 
   const [reviewTab, setReviewTab] = useState<"website" | "google">(
-    websiteReviewItems.length > 0 ? "website" : "google"
+    websiteReviewItems.length > 0 || !showGoogleTab ? "website" : "google"
   );
+  const effectiveReviewTab: "website" | "google" = showGoogleTab
+    ? reviewTab
+    : "website";
   const [hoveredTab, setHoveredTab] = useState<"website" | "google" | null>(
     null
   );
@@ -132,7 +150,9 @@ export default function ReviewsAndBookingSection({
     google: null,
   });
 
-  const targetReviewTab = hoveredTab ?? reviewTab;
+  const targetReviewTab = showGoogleTab
+    ? (hoveredTab ?? effectiveReviewTab)
+    : "website";
 
   const syncReviewBubble = useCallback(() => {
     const el = tabRefs.current[targetReviewTab];
@@ -155,7 +175,7 @@ export default function ReviewsAndBookingSection({
   }, [syncReviewBubble]);
 
   const activeReviews =
-    reviewTab === "website" ? websiteReviewItems : googleReviewItems;
+    effectiveReviewTab === "website" ? websiteReviewItems : googleReviewItems;
   const safeIndex =
     activeReviews.length > 0 ? reviewIndex % activeReviews.length : 0;
   const currentReview = activeReviews[safeIndex] ?? null;
@@ -263,92 +283,107 @@ export default function ReviewsAndBookingSection({
   }
 
   const inputClass =
-    "w-full rounded-xl border border-white/80 bg-white/62 px-3 py-2 text-[13.5px] text-[#211715] placeholder:text-[#78655E]/75 backdrop-blur-md focus:border-[#A8432E] focus:bg-white/88 focus:outline-none transition-colors";
+    "w-full rounded-xl border border-white/80 bg-white/62 px-3 py-2 text-[13.5px] text-[#15201B] placeholder:text-[#62746A]/75 backdrop-blur-md focus:border-[#2D634E] focus:bg-white/88 focus:outline-none transition-colors";
 
   return (
     <section
       id="reviews-booking"
-      className="relative z-[2] w-full border-t border-[#211715]/8 bg-[#F3EAE2] py-14 md:py-20"
+      className="relative z-[2] w-full border-t border-[#15201B]/8 bg-[#EDF1EC] py-14 md:py-20"
     >
       <div className="mx-auto max-w-[1160px] px-6 lg:px-10">
         <div
           data-reveal-block
-          className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+          className={
+            showReviewsColumn
+              ? "grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+              : "mx-auto max-w-xl"
+          }
         >
           {/* Left 6 cols: Curated Reviews */}
+          {showReviewsColumn && (
           <div className="lg:col-span-6 space-y-5">
             <div className="space-y-3">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                 {cleanEyebrow(config.reviewsEyebrow, "Traveler Reviews")}
               </p>
 
               <h2
                 data-reveal-heading
-                className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#211715]"
+                className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.028em] text-[#15201B]"
               >
                 {config.reviewsTitle || "What Our Trekkers Say"}
               </h2>
 
+              {config.reviewsSubtitle && (
+                <p className="text-[14px] leading-[1.65] text-[#3A4A42]">
+                  {config.reviewsSubtitle}
+                </p>
+              )}
+
               {/* Compact Sliding Liquid Glass Bubble Tab Switcher + Verified Rating Pill */}
               <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-                <div
-                  role="tablist"
-                  aria-label="Review source"
-                  onMouseLeave={() => setHoveredTab(null)}
-                  className="glass-sunset relative inline-flex items-center gap-0.5 rounded-full p-1"
-                >
-                  <span
-                    aria-hidden="true"
-                    data-reviews-glass-bubble
-                    className="pointer-events-none absolute top-1 bottom-1 rounded-full bg-white/65 border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(33,23,21,0.08)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{
-                      left: `${tabBubble.left}px`,
-                      width: `${tabBubble.width}px`,
-                      opacity: tabBubble.opacity,
-                    }}
-                  />
-                  <button
-                    ref={(el) => {
-                      tabRefs.current.website = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    aria-selected={reviewTab === "website"}
-                    onClick={() => switchReviewTab("website")}
-                    onMouseEnter={() => setHoveredTab("website")}
-                    className={`relative z-10 whitespace-nowrap rounded-full px-3.5 py-1 text-[12px] font-semibold transition-colors cursor-pointer ${
-                      targetReviewTab === "website"
-                        ? "text-[#211715]"
-                        : "text-[#4A3C37] hover:text-[#211715]"
-                    }`}
+                {showGoogleTab && (
+                  <div
+                    role="tablist"
+                    aria-label="Review source"
+                    onMouseLeave={() => setHoveredTab(null)}
+                    className="glass-sunset relative inline-flex items-center gap-0.5 rounded-full p-1"
                   >
-                    Website Reviews
-                  </button>
-                  <button
-                    ref={(el) => {
-                      tabRefs.current.google = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    aria-selected={reviewTab === "google"}
-                    onClick={() => switchReviewTab("google")}
-                    onMouseEnter={() => setHoveredTab("google")}
-                    className={`relative z-10 whitespace-nowrap rounded-full px-3.5 py-1 text-[12px] font-semibold transition-colors cursor-pointer ${
-                      targetReviewTab === "google"
-                        ? "text-[#211715]"
-                        : "text-[#4A3C37] hover:text-[#211715]"
-                    }`}
-                  >
-                    Google Reviews
-                  </button>
-                </div>
+                    <span
+                      aria-hidden="true"
+                      data-reviews-glass-bubble
+                      className="pointer-events-none absolute top-1 bottom-1 rounded-full bg-white/65 border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(21, 32, 27,0.08)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{
+                        left: `${tabBubble.left}px`,
+                        width: `${tabBubble.width}px`,
+                        opacity: tabBubble.opacity,
+                      }}
+                    />
+                    <button
+                      ref={(el) => {
+                        tabRefs.current.website = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      aria-selected={effectiveReviewTab === "website"}
+                      onClick={() => switchReviewTab("website")}
+                      onMouseEnter={() => setHoveredTab("website")}
+                      className={`relative z-10 whitespace-nowrap rounded-full px-3.5 py-1 text-[12px] font-semibold transition-colors cursor-pointer ${
+                        targetReviewTab === "website"
+                          ? "text-[#15201B]"
+                          : "text-[#3A4A42] hover:text-[#15201B]"
+                      }`}
+                    >
+                      {config.reviewsAdminTitle?.trim() || "Website Reviews"}
+                    </button>
+                    <button
+                      ref={(el) => {
+                        tabRefs.current.google = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      aria-selected={effectiveReviewTab === "google"}
+                      onClick={() => switchReviewTab("google")}
+                      onMouseEnter={() => setHoveredTab("google")}
+                      className={`relative z-10 whitespace-nowrap rounded-full px-3.5 py-1 text-[12px] font-semibold transition-colors cursor-pointer ${
+                        targetReviewTab === "google"
+                          ? "text-[#15201B]"
+                          : "text-[#3A4A42] hover:text-[#15201B]"
+                      }`}
+                    >
+                      {config.googleReviewsTitle?.trim() || "Google Reviews"}
+                    </button>
+                  </div>
+                )}
 
-                <span className="glass-sunset inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold text-[#211715] tabular-meta">
-                  <Star className="h-3 w-3 fill-[#A8432E] text-[#A8432E]" />
-                  <span>
-                    {ratingScore.toFixed(1)} · {ratingCount}+ Verified Reviews
+                {showGoogleTab && (
+                  <span className="glass-sunset inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold text-[#15201B] tabular-meta">
+                    <Star className="h-3 w-3 fill-[#2D634E] text-[#2D634E]" />
+                    <span>
+                      {ratingScore.toFixed(1)} · {ratingCount}+ Verified Reviews
+                    </span>
                   </span>
-                </span>
+                )}
               </div>
             </div>
 
@@ -360,7 +395,7 @@ export default function ReviewsAndBookingSection({
             >
               {currentReview ? (
                 <div className="relative z-10 space-y-5">
-                  <div className="flex items-center gap-0.5 text-[#A8432E]">
+                  <div className="flex items-center gap-0.5 text-[#2D634E]">
                     {Array.from({
                       length: Math.min(
                         5,
@@ -369,34 +404,34 @@ export default function ReviewsAndBookingSection({
                     }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-3.5 w-3.5 fill-[#A8432E] text-[#A8432E]"
+                        className="h-3.5 w-3.5 fill-[#2D634E] text-[#2D634E]"
                       />
                     ))}
                   </div>
 
-                  <blockquote className="font-display text-[19px] md:text-[21px] font-bold tracking-[-0.02em] leading-[1.42] text-[#211715]">
+                  <blockquote className="font-display text-[19px] md:text-[21px] font-bold tracking-[-0.02em] leading-[1.42] text-[#15201B]">
                     &ldquo;{currentReview.quote}&rdquo;
                   </blockquote>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#211715]/10 pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#15201B]/10 pt-4">
                     <div>
-                      <div className="text-[13.5px] font-semibold text-[#211715]">
+                      <div className="text-[13.5px] font-semibold text-[#15201B]">
                         {currentReview.authorName}
                       </div>
-                      <div className="mt-0.5 text-[11.5px] font-medium text-[#78655E] tabular-meta">
+                      <div className="mt-0.5 text-[11.5px] font-medium text-[#62746A] tabular-meta">
                         {currentReview.attribution}
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="tabular-meta text-[11.5px] font-semibold text-[#78655E]">
+                      <span className="tabular-meta text-[11.5px] font-semibold text-[#62746A]">
                         {safeIndex + 1} / {activeReviews.length}
                       </span>
                       <button
                         type="button"
                         onClick={() => stepReview(-1)}
                         aria-label="Previous review"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/60 text-[#211715] hover:bg-white/90 hover:text-[#A8432E] transition-colors cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/60 text-[#15201B] hover:bg-white/90 hover:text-[#2D634E] transition-colors cursor-pointer"
                       >
                         <ArrowLeft className="h-3.5 w-3.5" />
                       </button>
@@ -404,61 +439,81 @@ export default function ReviewsAndBookingSection({
                         type="button"
                         onClick={() => stepReview(1)}
                         aria-label="Next review"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/60 text-[#211715] hover:bg-white/90 hover:text-[#A8432E] transition-colors cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/60 text-[#15201B] hover:bg-white/90 hover:text-[#2D634E] transition-colors cursor-pointer"
                       >
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
+                  {showGoogleTab &&
+                    effectiveReviewTab === "google" &&
+                    config.googleReviewsUrl && (
+                      <div className="pt-1">
+                        <a
+                          href={config.googleReviewsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#2D634E] hover:underline"
+                        >
+                          <span>Read all reviews on Google</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    )}
                 </div>
               ) : (
-                <p className="relative z-10 text-[14px] text-[#4A3C37]">
+                <p className="relative z-10 text-[14px] text-[#3A4A42]">
                   No reviews available for this source yet.
                 </p>
               )}
             </GlassCard>
           </div>
+          )}
 
           {/* Right 6 cols: Compact Direct Book Now Liquid Glass Panel */}
           <GlassCard
             variant="sunset"
             hoverLift={false}
-            className="lg:col-span-6 rounded-2xl p-6"
+            className={
+              showReviewsColumn
+                ? "lg:col-span-6 rounded-2xl p-6"
+                : "rounded-2xl p-6"
+            }
           >
             <div className="relative z-10 space-y-4">
-              <div className="space-y-1 border-b border-[#211715]/10 pb-3.5">
-                <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+              <div className="space-y-1 border-b border-[#15201B]/10 pb-3.5">
+                <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                   {cleanEyebrow(showcase.bookNowEyebrow, "Direct Booking")}
                 </p>
-                <h3 className="font-display text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] leading-tight text-[#211715]">
+                <h3 className="font-display text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] leading-tight text-[#15201B]">
                   {showcase.bookNowTitle || "Book Your Expedition"}
                 </h3>
                 {showcase.bookNowSubtitle && (
-                  <p className="text-[12.5px] leading-relaxed text-[#78655E]">
+                  <p className="text-[12.5px] leading-relaxed text-[#62746A]">
                     {showcase.bookNowSubtitle}
                   </p>
                 )}
               </div>
 
               {confirmedRef ? (
-                <div className="space-y-3.5 rounded-xl border border-[#A8432E]/30 bg-white/75 p-5 backdrop-blur-md">
-                  <div className="flex items-center gap-2 text-[#A8432E]">
+                <div className="space-y-3.5 rounded-xl border border-[#2D634E]/30 bg-white/75 p-5 backdrop-blur-md">
+                  <div className="flex items-center gap-2 text-[#2D634E]">
                     <Check className="h-4 w-4" />
                     <span className="text-[11px] font-semibold uppercase tracking-[0.10em]">
                       Reservation Request Received
                     </span>
                   </div>
-                  <p className="text-[13.5px] text-[#4A3C37] leading-relaxed">
+                  <p className="text-[13.5px] text-[#3A4A42] leading-relaxed">
                     Our Kathmandu expedition desk has logged your request. Your
                     reference code is:
                   </p>
-                  <div className="rounded-xl border border-[#211715]/12 bg-white/90 px-4 py-2.5 font-display text-base font-bold text-[#211715] tabular-meta">
+                  <div className="rounded-xl border border-[#15201B]/12 bg-white/90 px-4 py-2.5 font-display text-base font-bold text-[#15201B] tabular-meta">
                     {confirmedRef}
                   </div>
                   <button
                     type="button"
                     onClick={() => setConfirmedRef(null)}
-                    className="text-xs font-semibold text-[#A8432E] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#2D634E] hover:underline cursor-pointer"
                   >
                     Submit another request →
                   </button>
@@ -481,7 +536,7 @@ export default function ReviewsAndBookingSection({
                   <div>
                     <label
                       htmlFor="home-booking-trip"
-                      className="mb-1 block text-[11.5px] font-semibold text-[#4A3C37]"
+                      className="mb-1 block text-[11.5px] font-semibold text-[#3A4A42]"
                     >
                       Select Expedition
                     </label>
@@ -503,7 +558,7 @@ export default function ReviewsAndBookingSection({
                     <div>
                       <label
                         htmlFor="home-booking-date"
-                        className="mb-1 block text-[11.5px] font-semibold text-[#4A3C37]"
+                        className="mb-1 block text-[11.5px] font-semibold text-[#3A4A42]"
                       >
                         Preferred Date
                       </label>
@@ -519,7 +574,7 @@ export default function ReviewsAndBookingSection({
                     <div>
                       <label
                         htmlFor="home-booking-travellers"
-                        className="mb-1 block text-[11.5px] font-semibold text-[#4A3C37]"
+                        className="mb-1 block text-[11.5px] font-semibold text-[#3A4A42]"
                       >
                         Travellers
                       </label>
@@ -538,7 +593,7 @@ export default function ReviewsAndBookingSection({
                   <div>
                     <label
                       htmlFor="home-booking-name"
-                      className="mb-1 block text-[11.5px] font-semibold text-[#4A3C37]"
+                      className="mb-1 block text-[11.5px] font-semibold text-[#3A4A42]"
                     >
                       Full Name
                     </label>
@@ -557,7 +612,7 @@ export default function ReviewsAndBookingSection({
                     <div>
                       <label
                         htmlFor="home-booking-email"
-                        className="mb-1 block text-[11.5px] font-semibold text-[#4A3C37]"
+                        className="mb-1 block text-[11.5px] font-semibold text-[#3A4A42]"
                       >
                         Email
                       </label>
@@ -574,7 +629,7 @@ export default function ReviewsAndBookingSection({
                     <div>
                       <label
                         htmlFor="home-booking-phone"
-                        className="mb-1 block text-[11.5px] font-semibold text-[#4A3C37]"
+                        className="mb-1 block text-[11.5px] font-semibold text-[#3A4A42]"
                       >
                         Phone / WhatsApp
                       </label>
@@ -592,7 +647,7 @@ export default function ReviewsAndBookingSection({
                   <div>
                     <label
                       htmlFor="home-booking-notes"
-                      className="mb-1 block text-[11.5px] font-semibold text-[#4A3C37]"
+                      className="mb-1 block text-[11.5px] font-semibold text-[#3A4A42]"
                     >
                       Notes (Optional)
                     </label>
@@ -609,7 +664,7 @@ export default function ReviewsAndBookingSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#A8432E] px-5 py-2.5 text-[13px] font-semibold text-[#F5EDE4] shadow-[0_8px_20px_-6px_rgba(168,67,46,0.48)] hover:bg-[#8C3422] transition-colors cursor-pointer disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#2D634E] px-5 py-2.5 text-[13px] font-semibold text-[#F1F5F2] shadow-[0_8px_20px_-6px_rgba(45, 99, 78,0.48)] hover:bg-[#214D3C] transition-colors cursor-pointer disabled:opacity-60"
                   >
                     {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                     <span>
@@ -628,7 +683,7 @@ export default function ReviewsAndBookingSection({
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#78655E] hover:text-[#A8432E] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#62746A] hover:text-[#2D634E] transition-colors"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>Or message our Kathmandu desk on WhatsApp →</span>

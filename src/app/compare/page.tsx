@@ -8,6 +8,7 @@ import {
   getPublishedTrips,
   getSiteSettings,
 } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
 import { formatSeasonRange } from "@/lib/weather-locations";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,10 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
     getHomepageConfig(),
   ]);
   const brand = homepageConfig.brandShortName || settings.siteName;
-  return {
+  return buildPageMetadata("/compare", {
     title: `Compare Himalayan Treks & Expeditions`,
     description: `Compare elevation, duration, difficulty, best seasons, inclusions, and multi-currency pricing side by side across ${brand} packages.`,
-  };
+  });
 }
 
 export default async function ComparePage() {
@@ -39,6 +40,15 @@ export default async function ComparePage() {
             (t.reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount) * 10
           ) / 10
         : null;
+
+    const flatIncludes =
+      t.includes.length > 0
+        ? t.includes
+        : (t.includeGroups ?? []).flatMap((g) => g.items);
+    const flatExcludes =
+      t.excludes.length > 0
+        ? t.excludes
+        : (t.excludeGroups ?? []).flatMap((g) => g.items);
 
     return {
       id: t.id,
@@ -62,8 +72,8 @@ export default async function ComparePage() {
       mealsSummary: t.mealsSummary ?? null,
       transportSummary: t.transportSummary ?? null,
       highlights: t.highlights.slice(0, 5),
-      includes: t.includes.slice(0, 6),
-      excludes: t.excludes.slice(0, 4),
+      includes: flatIncludes.slice(0, 6),
+      excludes: flatExcludes.slice(0, 4),
       image: t.image,
       tagline: t.tagline,
       isFeatured: t.isFeatured,
@@ -76,7 +86,7 @@ export default async function ComparePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F4E9E0] pt-32 pb-20">
+        <div className="min-h-screen bg-[#ECF0EB] pt-32 pb-20">
           <div className="mx-auto max-w-[1160px] px-6 lg:px-10">
             <div className="glass-sunset h-96 rounded-3xl animate-pulse" />
           </div>

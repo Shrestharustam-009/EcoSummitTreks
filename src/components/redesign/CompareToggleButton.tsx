@@ -23,15 +23,15 @@ export default function CompareToggleButton({
   const baseStyle =
     variant === "card-overlay"
       ? active
-        ? "border-[#A8432E] bg-[#A8432E] text-[#FFF8F2] shadow-sm"
-        : "border-white/30 bg-[#211715]/52 text-[#FFF8F2] hover:bg-[#211715]/78 backdrop-blur-md"
+        ? "border-[#2D634E] bg-[#2D634E] text-[#F7FAF7] shadow-sm"
+        : "border-white/30 bg-[#15201B]/52 text-[#F7FAF7] hover:bg-[#15201B]/78 backdrop-blur-md"
       : variant === "dusk"
         ? active
-          ? "border-[#E8A07A] bg-[#A8432E] text-[#FFF8F2]"
-          : "glass-dusk text-[#F5EDE4] hover:border-[#E8A07A]/60 hover:bg-white/15"
+          ? "border-[#88BFA1] bg-[#2D634E] text-[#F7FAF7]"
+          : "glass-dusk text-[#F1F5F2] hover:border-[#88BFA1]/60 hover:bg-white/15"
         : active
-          ? "border-[#A8432E] bg-[#A8432E] text-[#FFF8F2]"
-          : "border-white/85 bg-white/65 text-[#4A3C37] hover:border-[#A8432E]/45 hover:text-[#A8432E] backdrop-blur-md";
+          ? "border-[#2D634E] bg-[#2D634E] text-[#F7FAF7]"
+          : "border-white/85 bg-white/65 text-[#3A4A42] hover:border-[#2D634E]/45 hover:text-[#2D634E] backdrop-blur-md";
 
   return (
     <button

@@ -10,9 +10,9 @@ import {
   getSiteSettings,
 } from "@/lib/data";
 import {
-  absoluteUrl,
   buildBreadcrumbJsonLd,
   buildCollectionItemListJsonLd,
+  buildPageMetadata,
 } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -42,11 +42,9 @@ export async function generateMetadata({
   const description =
     country.blurb?.trim() ||
     `Explore guided Himalayan trekking routes, cultural tours, and mountain expeditions across ${country.name} with licensed local guides.`;
-  const canonical = absoluteUrl(`/destinations/country/${country.slug}`);
-  const ogImage = absoluteUrl(country.heroImage || settings.defaultOgImage);
 
-  return {
-    title: { absolute: title },
+  return buildPageMetadata(`/destinations/country/${country.slug}`, {
+    title,
     description,
     keywords: [
       `${country.name} trekking`,
@@ -54,22 +52,8 @@ export async function generateMetadata({
       `${country.name} expeditions`,
       settings.siteName,
     ],
-    alternates: { canonical },
-    openGraph: {
-      type: "website",
-      siteName: settings.siteName,
-      title,
-      description,
-      url: canonical,
-      images: [{ url: ogImage, alt: country.name }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+    ogImage: country.heroImage || settings.defaultOgImage,
+  });
 }
 
 async function CountryLandingContent({
@@ -154,7 +138,7 @@ export default function CountryLandingPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F4E9E0] flex items-center justify-center text-sm font-medium text-[#A8432E]">
+        <div className="min-h-screen bg-[#ECF0EB] flex items-center justify-center text-sm font-medium text-[#2D634E]">
           Loading Country Expeditions…
         </div>
       }

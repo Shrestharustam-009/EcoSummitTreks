@@ -74,7 +74,7 @@ export default function SlidingGlassTabs({
           className={`pointer-events-none absolute top-1 bottom-1 rounded-full backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isDusk
               ? "bg-white/16 border border-white/28 shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_4px_14px_rgba(0,0,0,0.22)]"
-              : "bg-white/70 border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(33,23,21,0.08)]"
+              : "bg-white/70 border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(21, 32, 27,0.08)]"
           }`}
           style={{
             left: `${bubble.left}px`,
@@ -101,11 +101,11 @@ export default function SlidingGlassTabs({
               className={`relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors cursor-pointer ${
                 isDusk
                   ? isHighlighted
-                    ? "text-[#F5EDE4]"
-                    : "text-[#CBB9B0] hover:text-[#F5EDE4]"
+                    ? "text-[#F1F5F2]"
+                    : "text-[#B5C4BC] hover:text-[#F1F5F2]"
                   : isHighlighted
-                    ? "text-[#211715]"
-                    : "text-[#4A3C37] hover:text-[#211715]"
+                    ? "text-[#15201B]"
+                    : "text-[#3A4A42] hover:text-[#15201B]"
               }`}
             >
               {item.icon}
@@ -114,10 +114,10 @@ export default function SlidingGlassTabs({
                 <span
                   className={`tabular-meta inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold ${
                     isDusk
-                      ? "bg-[#E8A07A]/20 text-[#E8A07A]"
+                      ? "bg-[#88BFA1]/20 text-[#88BFA1]"
                       : isSelected
-                        ? "bg-[#A8432E] text-[#FFF8F2]"
-                        : "bg-[#A8432E]/12 text-[#A8432E]"
+                        ? "bg-[#2D634E] text-[#F7FAF7]"
+                        : "bg-[#2D634E]/12 text-[#2D634E]"
                   }`}
                 >
                   {item.count}

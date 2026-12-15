@@ -42,7 +42,7 @@ export default function GlassCard({
 
   const sheenBackground =
     variant === "dusk"
-      ? "radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(232, 160, 122, 0.22), transparent 65%)"
+      ? "radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(136, 191, 161, 0.22), transparent 65%)"
       : "radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.42), transparent 65%)";
 
   const Tag = as;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CompanyCertificatesGallery } from "@/components/about/CompanyCertificatesGallery";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -27,8 +28,24 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function LegalDocumentsSection() {
-  const certificates = await getPublishedCompanyCertificates();
-  return <CompanyCertificatesGallery certificates={certificates} />;
+  const [page, certificates] = await Promise.all([
+    getCompanyPageBySlug("legal-documents"),
+    getPublishedCompanyCertificates(),
+  ]);
+  if (!page) {
+    notFound();
+  }
+  return (
+    <CompanyCertificatesGallery
+      certificates={certificates}
+      pageMeta={{
+        navLabel: page.navLabel,
+        eyebrow: page.eyebrow,
+        title: page.title,
+        subtitle: page.subtitle,
+      }}
+    />
+  );
 }
 
 export default function LegalDocumentsPage() {
@@ -41,10 +58,10 @@ export default function LegalDocumentsPage() {
           { name: "Legal Documents", path: "/company/legal-documents" },
         ])}
       />
-      <div className="min-h-screen bg-[#F4E9E0] text-[#211715] font-sans">
+      <div className="min-h-screen bg-[#ECF0EB] text-[#15201B] font-sans">
         <Suspense
           fallback={
-            <div className="min-h-[70vh] flex items-center justify-center text-sm font-medium text-[#A8432E]">
+            <div className="min-h-[70vh] flex items-center justify-center text-sm font-medium text-[#2D634E]">
               Loading legal documents &amp; certificates…
             </div>
           }

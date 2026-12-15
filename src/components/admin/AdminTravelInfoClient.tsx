@@ -198,39 +198,44 @@ export default function AdminTravelInfoClient({
     const targetIdx = index + delta;
     if (targetIdx < 0 || targetIdx >= pages.length) return;
     const current = pages[index];
-    const swapWith = pages[targetIdx];
     setBusySlug(current.slug);
     setFeedback(null);
 
     try {
-      const [resA, resB] = await Promise.all([
-        authFetch(
-          `/api/admin/travel-info/${encodeURIComponent(current.slug)}`,
-          {
+      const reordered = [...pages];
+      const [moved] = reordered.splice(index, 1);
+      reordered.splice(targetIdx, 0, moved);
+
+      const updates = reordered
+        .map((item, idx) => ({ item, nextOrder: idx + 1 }))
+        .filter(({ item, nextOrder }) => item.sortOrder !== nextOrder);
+
+      const responses = await Promise.all(
+        updates.map(({ item, nextOrder }) =>
+          authFetch(`/api/admin/travel-info/${encodeURIComponent(item.slug)}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sortOrder: targetIdx + 1 }),
-          }
-        ),
-        authFetch(
-          `/api/admin/travel-info/${encodeURIComponent(swapWith.slug)}`,
-          {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sortOrder: index + 1 }),
-          }
-        ),
-      ]);
-      const [jsonA, jsonB] = await Promise.all([resA.json(), resB.json()]);
-      if (!resA.ok || !resB.ok || !jsonA.ok || !jsonB.ok) {
+            body: JSON.stringify({ sortOrder: nextOrder }),
+          })
+        )
+      );
+      const payloads = (await Promise.all(
+        responses.map((r) => r.json())
+      )) as Array<{ ok?: boolean; page?: TravelInfoPageDTO }>;
+      if (responses.some((r) => !r.ok) || payloads.some((j) => !j.ok)) {
         throw new Error("Unable to reorder items.");
       }
-      setPages((prev) => {
-        const next = [...prev];
-        next[index] = jsonB.page;
-        next[targetIdx] = jsonA.page;
-        return next;
+
+      const updatedBySlug = new Map<string, TravelInfoPageDTO>();
+      payloads.forEach((p) => {
+        if (p.page) updatedBySlug.set(p.page.slug, p.page);
       });
+      setPages(
+        reordered.map(
+          (item, idx) =>
+            updatedBySlug.get(item.slug) ?? { ...item, sortOrder: idx + 1 }
+        )
+      );
       router.refresh();
     } catch (err) {
       setFeedback({
@@ -385,6 +390,14 @@ export default function AdminTravelInfoClient({
         const saved = json.page;
         setPages((prev) =>
           prev.map((p) => (p.slug === saved.slug ? saved : p))
+        );
+        setHighlights(
+          saved.highlights.map((c) => ({
+            title: c.title,
+            subtitle: c.subtitle ?? "",
+            description: c.description,
+            imageUrl: c.imageUrl ?? "",
+          }))
         );
         setFeedback({
           type: "success",
@@ -804,8 +817,17 @@ export default function AdminTravelInfoClient({
                           placeholder="e.g. permits-and-fees"
                           onChange={(e) => {
                             setSlugTouched(true);
-                            setSlugDraft(slugifyClient(e.target.value));
+                            setSlugDraft(
+                              e.target.value
+                                .toLowerCase()
+                                .replace(/[^a-z0-9-]+/g, "-")
+                                .replace(/-{2,}/g, "-")
+                                .slice(0, 96)
+                            );
                           }}
+                          onBlur={() =>
+                            setSlugDraft((prev) => slugifyClient(prev))
+                          }
                           className={`${INPUT_CLS} font-mono text-xs`}
                         />
                       </div>
@@ -913,7 +935,7 @@ export default function AdminTravelInfoClient({
                           <input
                             ref={heroInputRef}
                             type="file"
-                            accept="image/*"
+                            accept="image/jpeg,image/png,image/webp"
                             className="hidden"
                             onChange={async (e) => {
                               const file = e.target.files?.[0];
@@ -1237,7 +1259,7 @@ export default function AdminTravelInfoClient({
                                   <span>Upload</span>
                                   <input
                                     type="file"
-                                    accept="image/*"
+                                    accept="image/jpeg,image/png,image/webp"
                                     className="hidden"
                                     onChange={async (e) => {
                                       const file = e.target.files?.[0];

@@ -20,7 +20,7 @@ export default function CustomerLoginPage() {
           New traveler?{" "}
           <Link
             href="/signup"
-            className="text-[#A8432E] font-semibold hover:underline"
+            className="text-[#2D634E] font-semibold hover:underline"
           >
             Create your account →
           </Link>
@@ -29,7 +29,7 @@ export default function CustomerLoginPage() {
     >
       <Suspense
         fallback={
-          <div className="py-10 text-center text-xs font-medium text-[#78655E]">
+          <div className="py-10 text-center text-xs font-medium text-[#62746A]">
             Loading sign-in form...
           </div>
         }

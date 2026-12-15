@@ -51,8 +51,8 @@ export default function LanguageSwitcher({
 
   const triggerClass =
     variant === "transparent"
-      ? "border-white/30 bg-[#1E1315]/35 text-[#F5EDE4] hover:bg-[#1E1315]/55 backdrop-blur-md"
-      : "border-white/80 bg-white/65 text-[#211715] hover:border-[#A8432E]/45 hover:text-[#A8432E] backdrop-blur-md";
+      ? "border-white/30 bg-[#111C18]/35 text-[#F1F5F2] hover:bg-[#111C18]/55 backdrop-blur-md"
+      : "border-white/80 bg-white/65 text-[#15201B] hover:border-[#2D634E]/45 hover:text-[#2D634E] backdrop-blur-md";
 
   const sizeClass =
     variant === "compact"
@@ -86,7 +86,7 @@ export default function LanguageSwitcher({
         <div
           role="menu"
           aria-label="Language options"
-          className={`absolute top-full z-[70] mt-2 min-w-[186px] rounded-2xl border border-white/85 bg-[#F4E9E0]/96 backdrop-blur-xl p-1.5 shadow-xl text-[#211715] ${
+          className={`absolute top-full z-[70] mt-2 min-w-[186px] rounded-2xl border border-white/85 bg-[#ECF0EB]/96 backdrop-blur-xl p-1.5 shadow-xl text-[#15201B] ${
             align === "left" ? "left-0" : "right-0"
           }`}
         >
@@ -105,8 +105,8 @@ export default function LanguageSwitcher({
                 }}
                 className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-[#A8432E]/12 font-semibold text-[#A8432E]"
-                    : "font-medium text-[#4A3C37] hover:bg-white/75 hover:text-[#211715]"
+                    ? "bg-[#2D634E]/12 font-semibold text-[#2D634E]"
+                    : "font-medium text-[#3A4A42] hover:bg-white/75 hover:text-[#15201B]"
                 }`}
               >
                 <span className="flex items-center gap-2 min-w-0">
@@ -118,12 +118,12 @@ export default function LanguageSwitcher({
                 </span>
                 <span className="flex items-center gap-1.5 shrink-0">
                   {code === localizationConfig.defaultLanguage && (
-                    <span className="text-[10px] font-normal text-[#78655E]">
+                    <span className="text-[10px] font-normal text-[#62746A]">
                       Default
                     </span>
                   )}
                   {isSelected && (
-                    <Check className="h-3.5 w-3.5 text-[#A8432E] shrink-0" />
+                    <Check className="h-3.5 w-3.5 text-[#2D634E] shrink-0" />
                   )}
                 </span>
               </button>

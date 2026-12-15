@@ -434,10 +434,10 @@ export default function AccountPortalClient({
   ];
 
   const inputClass =
-    "w-full rounded-xl border border-white/85 bg-white/65 px-4 py-2.5 text-sm text-[#211715] placeholder:text-[#78655E] focus:border-[#A8432E] focus:bg-white/95 focus:outline-none transition-colors";
+    "w-full rounded-xl border border-white/85 bg-white/65 px-4 py-2.5 text-sm text-[#15201B] placeholder:text-[#62746A] focus:border-[#2D634E] focus:bg-white/95 focus:outline-none transition-colors";
 
   return (
-    <section className="relative min-h-screen overflow-x-clip bg-[#F4E9E0] text-[#211715] pt-28 md:pt-32 pb-20">
+    <section className="relative min-h-screen overflow-x-clip bg-[#ECF0EB] text-[#15201B] pt-28 md:pt-32 pb-20">
       <TopographicContours corners={["bottom-left", "top-right"]} />
 
       <div
@@ -445,7 +445,7 @@ export default function AccountPortalClient({
         className="pointer-events-none absolute -top-24 right-[10%] h-[420px] w-[420px] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(232, 160, 122, 0.28) 0%, rgba(232, 160, 122, 0) 70%)",
+            "radial-gradient(circle, rgba(136, 191, 161, 0.28) 0%, rgba(136, 191, 161, 0) 70%)",
         }}
       />
 
@@ -458,13 +458,13 @@ export default function AccountPortalClient({
         >
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#A8432E]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2D634E]">
                 Traveler Account Portal
               </p>
-              <h1 className="font-display text-3xl sm:text-[34px] font-bold tracking-[-0.03em] text-[#211715]">
+              <h1 className="font-display text-3xl sm:text-[34px] font-bold tracking-[-0.03em] text-[#15201B]">
                 Namaste, {customer.fullName}
               </h1>
-              <p className="text-xs text-[#4A3C37] flex flex-wrap items-center gap-2">
+              <p className="text-xs text-[#3A4A42] flex flex-wrap items-center gap-2">
                 <span>{customer.email}</span>
                 <span>·</span>
                 {customer.mfaEnabled ? (
@@ -482,16 +482,16 @@ export default function AccountPortalClient({
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/destinations"
-                className="rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-5 py-2.5 text-xs font-semibold text-[#FFF8F2] transition-colors shadow-xs"
+                className="rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-5 py-2.5 text-xs font-semibold text-[#F7FAF7] transition-colors shadow-xs"
               >
                 Explore Trips
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/65 hover:bg-white px-4 py-2.5 text-xs font-semibold text-[#211715] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/65 hover:bg-white px-4 py-2.5 text-xs font-semibold text-[#15201B] transition-colors cursor-pointer"
               >
-                <LogOut className="h-3.5 w-3.5 text-[#A8432E]" />
+                <LogOut className="h-3.5 w-3.5 text-[#2D634E]" />
                 <span>Sign Out</span>
               </button>
             </div>
@@ -516,18 +516,18 @@ export default function AccountPortalClient({
                 className="rounded-3xl p-10 text-center"
               >
                 <div className="relative z-10 space-y-3">
-                  <p className="font-display text-xl font-bold text-[#211715]">
+                  <p className="font-display text-xl font-bold text-[#15201B]">
                     No bookings yet
                   </p>
-                  <p className="text-sm text-[#4A3C37] max-w-md mx-auto leading-relaxed">
+                  <p className="text-sm text-[#3A4A42] max-w-md mx-auto leading-relaxed">
                     When you reserve a fixed departure or private expedition
                     using{" "}
-                    <strong className="text-[#211715]">{customer.email}</strong>
+                    <strong className="text-[#15201B]">{customer.email}</strong>
                     , it appears here automatically.
                   </p>
                   <Link
                     href="/destinations"
-                    className="mt-1 inline-block rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-6 py-2.5 text-xs font-semibold text-[#FFF8F2] transition-colors"
+                    className="mt-1 inline-block rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-6 py-2.5 text-xs font-semibold text-[#F7FAF7] transition-colors"
                   >
                     Browse Expeditions
                   </Link>
@@ -545,23 +545,23 @@ export default function AccountPortalClient({
                     <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="tabular-meta text-xs font-bold text-[#A8432E]">
+                          <span className="tabular-meta text-xs font-bold text-[#2D634E]">
                             {b.reference}
                           </span>
-                          <span className="rounded-full bg-[#A8432E]/12 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#A8432E]">
+                          <span className="rounded-full bg-[#2D634E]/12 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#2D634E]">
                             {b.status}
                           </span>
-                          <span className="rounded-full border border-white/85 bg-white/65 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#4A3C37]">
+                          <span className="rounded-full border border-white/85 bg-white/65 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#3A4A42]">
                             Payment: {b.paymentStatus}
                           </span>
                         </div>
                         <Link
                           href={`/destinations/${b.tripSlug}`}
-                          className="block font-display text-xl font-bold text-[#211715] hover:text-[#A8432E] transition-colors"
+                          className="block font-display text-xl font-bold text-[#15201B] hover:text-[#2D634E] transition-colors"
                         >
                           {b.tripName}
                         </Link>
-                        <p className="tabular-meta text-xs text-[#78655E]">
+                        <p className="tabular-meta text-xs text-[#62746A]">
                           {b.departureDate
                             ? `Departure: ${fmtUtcDate(b.departureDate)}`
                             : "Flexible / Custom Date"}{" "}
@@ -571,10 +571,10 @@ export default function AccountPortalClient({
                       </div>
 
                       <div className="sm:text-right">
-                        <p className="font-display tabular-meta text-lg font-bold text-[#211715]">
+                        <p className="font-display tabular-meta text-lg font-bold text-[#15201B]">
                           {b.currency} {b.totalAmount.toLocaleString("en-US")}
                         </p>
-                        <p className="tabular-meta text-[11px] text-[#78655E]">
+                        <p className="tabular-meta text-[11px] text-[#62746A]">
                           Requested {fmtUtcDate(b.createdAt)}
                         </p>
                       </div>
@@ -595,16 +595,16 @@ export default function AccountPortalClient({
                 className="rounded-3xl p-10 text-center"
               >
                 <div className="relative z-10 space-y-3">
-                  <p className="font-display text-xl font-bold text-[#211715]">
+                  <p className="font-display text-xl font-bold text-[#15201B]">
                     No inquiries logged
                   </p>
-                  <p className="text-sm text-[#4A3C37]">
+                  <p className="text-sm text-[#3A4A42]">
                     Custom route quotes and enquiries linked to your email
                     appear here.
                   </p>
                   <Link
                     href="/contact"
-                    className="mt-1 inline-block rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-6 py-2.5 text-xs font-semibold text-[#FFF8F2] transition-colors"
+                    className="mt-1 inline-block rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-6 py-2.5 text-xs font-semibold text-[#F7FAF7] transition-colors"
                   >
                     Request Custom Quote
                   </Link>
@@ -622,22 +622,22 @@ export default function AccountPortalClient({
                     <div className="relative z-10 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="tabular-meta text-xs font-bold text-[#A8432E]">
+                          <span className="tabular-meta text-xs font-bold text-[#2D634E]">
                             {inq.reference}
                           </span>
-                          <span className="rounded-full bg-[#A8432E]/12 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#A8432E]">
+                          <span className="rounded-full bg-[#2D634E]/12 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#2D634E]">
                             {inq.status}
                           </span>
                         </div>
-                        <span className="tabular-meta text-xs text-[#78655E]">
+                        <span className="tabular-meta text-xs text-[#62746A]">
                           {fmtUtcDate(inq.createdAt)}
                         </span>
                       </div>
-                      <h3 className="font-display text-lg font-bold text-[#211715]">
+                      <h3 className="font-display text-lg font-bold text-[#15201B]">
                         {inq.routeName || inq.interest || inq.type}
                       </h3>
                       {inq.message && (
-                        <p className="text-xs text-[#4A3C37] leading-relaxed">
+                        <p className="text-xs text-[#3A4A42] leading-relaxed">
                           {inq.message}
                         </p>
                       )}
@@ -659,7 +659,7 @@ export default function AccountPortalClient({
               onSubmit={handleSaveProfile}
               className="relative z-10 space-y-4"
             >
-              <h2 className="font-display text-2xl font-bold text-[#211715]">
+              <h2 className="font-display text-2xl font-bold text-[#15201B]">
                 Traveler Profile
               </h2>
               {profileMsg && (
@@ -675,21 +675,21 @@ export default function AccountPortalClient({
               )}
 
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#78655E]">
+                <label className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#62746A]">
                   Email (Verified)
                 </label>
                 <input
                   type="email"
                   disabled
                   value={customer.email}
-                  className="w-full rounded-xl border border-[#211715]/10 bg-white/35 px-4 py-2.5 text-sm text-[#78655E] cursor-not-allowed"
+                  className="w-full rounded-xl border border-[#15201B]/10 bg-white/35 px-4 py-2.5 text-sm text-[#62746A] cursor-not-allowed"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="prof-name"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#4A3C37]"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#3A4A42]"
                 >
                   Full Name
                 </label>
@@ -707,7 +707,7 @@ export default function AccountPortalClient({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="prof-phone"
-                    className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#4A3C37]"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#3A4A42]"
                   >
                     Phone
                   </label>
@@ -722,7 +722,7 @@ export default function AccountPortalClient({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="prof-whatsapp"
-                    className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#4A3C37]"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#3A4A42]"
                   >
                     WhatsApp
                   </label>
@@ -737,7 +737,7 @@ export default function AccountPortalClient({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="prof-country"
-                    className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#4A3C37]"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#3A4A42]"
                   >
                     Country
                   </label>
@@ -752,7 +752,7 @@ export default function AccountPortalClient({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="prof-nationality"
-                    className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#4A3C37]"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#3A4A42]"
                   >
                     Nationality (For Permits)
                   </label>
@@ -769,7 +769,7 @@ export default function AccountPortalClient({
               <button
                 type="submit"
                 disabled={profileSaving}
-                className="rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-6 py-2.5 text-xs font-semibold text-[#FFF8F2] transition-colors disabled:opacity-60 cursor-pointer shadow-xs"
+                className="rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-6 py-2.5 text-xs font-semibold text-[#F7FAF7] transition-colors disabled:opacity-60 cursor-pointer shadow-xs"
               >
                 {profileSaving ? "Saving..." : "Save Profile"}
               </button>
@@ -789,9 +789,9 @@ export default function AccountPortalClient({
                 onSubmit={handleChangePassword}
                 className="relative z-10 space-y-4"
               >
-                <div className="flex items-center gap-2 text-[#A8432E]">
+                <div className="flex items-center gap-2 text-[#2D634E]">
                   <KeyRound className="h-4.5 w-4.5" />
-                  <h2 className="font-display text-xl font-bold text-[#211715]">
+                  <h2 className="font-display text-xl font-bold text-[#15201B]">
                     {customer.hasPassword
                       ? "Change Passphrase"
                       : "Set a Passphrase"}
@@ -829,7 +829,7 @@ export default function AccountPortalClient({
                   className={inputClass}
                 />
                 {newPassword && (
-                  <p className="text-[11px] text-[#78655E]">{strength.label}</p>
+                  <p className="text-[11px] text-[#62746A]">{strength.label}</p>
                 )}
                 <input
                   type="password"
@@ -843,7 +843,7 @@ export default function AccountPortalClient({
                 <button
                   type="submit"
                   disabled={pwdSaving || !strength.meetsMinLength}
-                  className="rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-6 py-2.5 text-xs font-semibold text-[#FFF8F2] transition-colors disabled:opacity-60 cursor-pointer"
+                  className="rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-6 py-2.5 text-xs font-semibold text-[#F7FAF7] transition-colors disabled:opacity-60 cursor-pointer"
                 >
                   {pwdSaving ? "Updating..." : "Update Passphrase"}
                 </button>
@@ -858,9 +858,9 @@ export default function AccountPortalClient({
             >
               <div className="relative z-10 space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-[#A8432E]">
+                  <div className="flex items-center gap-2 text-[#2D634E]">
                     <Shield className="h-4.5 w-4.5" />
-                    <h2 className="font-display text-xl font-bold text-[#211715]">
+                    <h2 className="font-display text-xl font-bold text-[#15201B]">
                       Two-Factor Auth (TOTP)
                     </h2>
                   </div>
@@ -868,7 +868,7 @@ export default function AccountPortalClient({
                     className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
                       customer.mfaEnabled
                         ? "bg-emerald-600/15 text-emerald-800"
-                        : "bg-[#211715]/8 text-[#78655E]"
+                        : "bg-[#15201B]/8 text-[#62746A]"
                     }`}
                   >
                     {customer.mfaEnabled ? "ENABLED" : "OFF"}
@@ -890,7 +890,7 @@ export default function AccountPortalClient({
                 {backupCodes && (
                   <div className="space-y-3 rounded-2xl border border-amber-700/25 bg-amber-100/65 p-4">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-bold text-[#211715]">
+                      <p className="text-xs font-bold text-[#15201B]">
                         One-Time Recovery Codes
                       </p>
                       <button
@@ -900,7 +900,7 @@ export default function AccountPortalClient({
                           setCopiedBackup(true);
                           setTimeout(() => setCopiedBackup(false), 2000);
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#A8432E] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D634E] hover:underline cursor-pointer"
                       >
                         {copiedBackup ? (
                           <>
@@ -917,7 +917,7 @@ export default function AccountPortalClient({
                       {backupCodes.map((c) => (
                         <span
                           key={c}
-                          className="tabular-meta rounded-lg bg-white/80 border border-white px-2.5 py-1.5 text-center text-xs font-bold text-[#211715]"
+                          className="tabular-meta rounded-lg bg-white/80 border border-white px-2.5 py-1.5 text-center text-xs font-bold text-[#15201B]"
                         >
                           {c}
                         </span>
@@ -928,7 +928,7 @@ export default function AccountPortalClient({
 
                 {customer.mfaEnabled ? (
                   <form onSubmit={handleDisableMfa} className="space-y-3 pt-1">
-                    <p className="text-xs text-[#4A3C37] leading-relaxed">
+                    <p className="text-xs text-[#3A4A42] leading-relaxed">
                       Your account is protected with an authenticator app and
                       one-time backup codes.
                     </p>
@@ -961,11 +961,11 @@ export default function AccountPortalClient({
                           className="h-36 w-36"
                         />
                       </div>
-                      <div className="space-y-2 text-xs text-[#4A3C37]">
+                      <div className="space-y-2 text-xs text-[#3A4A42]">
                         <p>
                           Scan with your authenticator app, or enter this key:
                         </p>
-                        <span className="tabular-meta block break-all rounded-xl bg-white/75 border border-white px-3 py-2 text-xs font-semibold text-[#A8432E]">
+                        <span className="tabular-meta block break-all rounded-xl bg-white/75 border border-white px-3 py-2 text-xs font-semibold text-[#2D634E]">
                           {mfaManualKey}
                         </span>
                       </div>
@@ -979,12 +979,12 @@ export default function AccountPortalClient({
                         placeholder="6-digit code"
                         value={mfaConfirmCode}
                         onChange={(e) => setMfaConfirmCode(e.target.value)}
-                        className="tabular-meta flex-1 rounded-xl border border-white/85 bg-white/70 px-4 py-2 text-sm font-semibold tracking-[0.2em] text-[#211715] focus:border-[#A8432E] focus:outline-none"
+                        className="tabular-meta flex-1 rounded-xl border border-white/85 bg-white/70 px-4 py-2 text-sm font-semibold tracking-[0.2em] text-[#15201B] focus:border-[#2D634E] focus:outline-none"
                       />
                       <button
                         type="submit"
                         disabled={mfaBusy}
-                        className="rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-5 py-2 text-xs font-semibold text-[#FFF8F2] cursor-pointer"
+                        className="rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-5 py-2 text-xs font-semibold text-[#F7FAF7] cursor-pointer"
                       >
                         Verify
                       </button>
@@ -992,7 +992,7 @@ export default function AccountPortalClient({
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <p className="text-xs text-[#4A3C37] leading-relaxed">
+                    <p className="text-xs text-[#3A4A42] leading-relaxed">
                       Protect your booking records and profile with an
                       authenticator app (Google Authenticator, Authy,
                       1Password).
@@ -1001,7 +1001,7 @@ export default function AccountPortalClient({
                       type="button"
                       onClick={handleStartMfaSetup}
                       disabled={mfaBusy}
-                      className="rounded-full bg-[#A8432E] hover:bg-[#8C3422] px-5 py-2.5 text-xs font-semibold text-[#FFF8F2] transition-colors disabled:opacity-60 cursor-pointer"
+                      className="rounded-full bg-[#2D634E] hover:bg-[#214D3C] px-5 py-2.5 text-xs font-semibold text-[#F7FAF7] transition-colors disabled:opacity-60 cursor-pointer"
                     >
                       {mfaBusy ? "Preparing..." : "Enable Authenticator App"}
                     </button>
@@ -1021,10 +1021,10 @@ export default function AccountPortalClient({
             <div className="relative z-10 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-[#211715]">
+                  <h2 className="font-display text-2xl font-bold text-[#15201B]">
                     Active Devices
                   </h2>
-                  <p className="text-xs text-[#78655E] mt-0.5">
+                  <p className="text-xs text-[#62746A] mt-0.5">
                     Revoke unrecognized browsers or sign out across all devices
                     at once.
                   </p>
@@ -1038,14 +1038,14 @@ export default function AccountPortalClient({
                 </button>
               </div>
 
-              <div className="divide-y divide-[#211715]/10">
+              <div className="divide-y divide-[#15201B]/10">
                 {sessions.map((s) => (
                   <div
                     key={s.id}
                     className="py-4 flex flex-wrap items-center justify-between gap-4 text-xs"
                   >
                     <div>
-                      <p className="text-[#211715] font-semibold">
+                      <p className="text-[#15201B] font-semibold">
                         {s.deviceLabel || "Browser Session"}{" "}
                         {s.isCurrent && (
                           <span className="ml-2 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-emerald-800">
@@ -1053,7 +1053,7 @@ export default function AccountPortalClient({
                           </span>
                         )}
                       </p>
-                      <p className="tabular-meta text-[#78655E] text-[11.5px] mt-0.5">
+                      <p className="tabular-meta text-[#62746A] text-[11.5px] mt-0.5">
                         IP {s.ipAddress || "—"} · Last active{" "}
                         {fmtUtcDate(s.lastActivityAt)}
                       </p>
@@ -1082,17 +1082,17 @@ export default function AccountPortalClient({
               className="rounded-3xl p-6 sm:p-7"
             >
               <div className="relative z-10 space-y-4">
-                <h2 className="font-display text-xl font-bold text-[#211715]">
+                <h2 className="font-display text-xl font-bold text-[#15201B]">
                   Export Personal Data
                 </h2>
-                <p className="text-xs text-[#4A3C37] leading-relaxed">
+                <p className="text-xs text-[#3A4A42] leading-relaxed">
                   Download a complete JSON copy of your traveler profile,
                   bookings, inquiries, and login activity (compliant with
                   Nepal&apos;s Privacy Act 2018 &amp; GDPR data portability).
                 </p>
                 <a
                   href="/api/account/export"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#A8432E]/35 bg-white/75 px-5 py-2.5 text-xs font-semibold text-[#A8432E] hover:bg-[#A8432E] hover:text-[#FFF8F2] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#2D634E]/35 bg-white/75 px-5 py-2.5 text-xs font-semibold text-[#2D634E] hover:bg-[#2D634E] hover:text-[#F7FAF7] transition-colors"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download My Data (.json)</span>
@@ -1112,7 +1112,7 @@ export default function AccountPortalClient({
                 <h2 className="font-display text-xl font-bold text-rose-900">
                   Delete &amp; Anonymize Account
                 </h2>
-                <p className="text-xs text-[#4A3C37] leading-relaxed">
+                <p className="text-xs text-[#3A4A42] leading-relaxed">
                   This permanently removes your login credentials, revokes all
                   sessions, and anonymizes your personal profile. Financial
                   booking references are retained for statutory compliance

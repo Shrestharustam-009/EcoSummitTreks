@@ -78,18 +78,19 @@ export async function GET(request: Request) {
     let updatedAt = currencyConfig.lastSyncedAt || new Date().toISOString();
 
     try {
-      const fetchInit: RequestInit & { next?: { revalidate?: number } } =
-        forceRefresh
-          ? {
-              cache: "no-store",
-              signal: AbortSignal.timeout(4000),
-              headers: { Accept: "application/json" },
-            }
-          : {
-              next: { revalidate: 21600 },
-              signal: AbortSignal.timeout(4000),
-              headers: { Accept: "application/json" },
-            };
+      const fetchInit: RequestInit & {
+        next?: { revalidate?: number; tags?: string[] };
+      } = forceRefresh
+        ? {
+            cache: "no-store",
+            signal: AbortSignal.timeout(4000),
+            headers: { Accept: "application/json" },
+          }
+        : {
+            next: { revalidate: 21600, tags: ["settings"] },
+            signal: AbortSignal.timeout(4000),
+            headers: { Accept: "application/json" },
+          };
 
       const res = await fetch(endpoint, fetchInit);
       if (res.ok) {
@@ -138,7 +139,7 @@ export async function GET(request: Request) {
         headers: {
           "Cache-Control": forceRefresh
             ? "no-store"
-            : "public, s-maxage=3600, stale-while-revalidate=21600",
+            : "public, s-maxage=300, stale-while-revalidate=3600",
         },
       }
     );

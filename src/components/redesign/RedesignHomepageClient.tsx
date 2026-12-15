@@ -135,7 +135,7 @@ export default function RedesignHomepageClient({
   );
 
   return (
-    <div ref={rootRef} className="relative w-full overflow-x-clip bg-[#F4E9E0]">
+    <div ref={rootRef} className="relative w-full overflow-x-clip bg-[#ECF0EB]">
       <AltitudeMeter />
 
       {/* 0. Pinned Daylight-to-Alpenglow Hero Choreography */}
@@ -146,17 +146,17 @@ export default function RedesignHomepageClient({
         brandName={brandName}
       />
 
-      {/* 1. About Us (#F4E9E0 Alpenglow Ivory) */}
+      {/* 1. About Us (#ECF0EB Alpenglow Ivory) */}
       <AboutSection config={homepageConfig} />
 
-      {/* 2. Categories Header + Horizontal Card Slider (#ECDDD2 Dusty Sunset Sand) */}
+      {/* 2. Categories Header + Horizontal Card Slider (#E4EBE3 Dusty Sunset Sand) */}
       <CategoryTripsSlider
         config={homepageConfig.categoryShowcaseConfig}
         categories={categories}
         trips={trips}
       />
 
-      {/* 3. Why Travel With {Brand Name} (#EFE2D8 Warm Sunlit Clay) */}
+      {/* 3. Why Travel With {Brand Name} (#E8EFE7 Warm Sunlit Clay) */}
       <WhyTravelSection
         config={homepageConfig.whyTravelConfig}
         brandName={brandName}
@@ -168,13 +168,13 @@ export default function RedesignHomepageClient({
         trips={trips}
       />
 
-      {/* 5. Blog Posts / Field Notes (#F3EAE2 Warm Sunlit Stone) */}
+      {/* 5. Blog Posts / Field Notes (#EDF1EC Warm Sunlit Stone) */}
       <FieldNotesSection
         config={homepageConfig.blogShowcaseConfig}
         posts={posts}
       />
 
-      {/* 6. Reviews & Book Now (#F3EAE2 Warm Sunlit Stone) */}
+      {/* 6. Reviews & Book Now (#EDF1EC Warm Sunlit Stone) */}
       <ReviewsAndBookingSection
         config={homepageConfig}
         tripReviews={tripReviews}
@@ -183,7 +183,7 @@ export default function RedesignHomepageClient({
         whatsappNumber={whatsappNumber}
       />
 
-      {/* 7. Goodwill / Community Impact (#EADAD0 Soft Sunset Clay — tight flush join directly into DawnFooter) */}
+      {/* 7. Goodwill / Community Impact (#DFE8DF Soft Sunset Clay — tight flush join directly into DawnFooter) */}
       <GoodwillSection config={homepageConfig.goodwillConfig} />
     </div>
   );

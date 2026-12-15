@@ -27,7 +27,7 @@ export default function CustomerMfaPage() {
     >
       <Suspense
         fallback={
-          <div className="py-10 text-center text-xs font-medium text-[#78655E]">
+          <div className="py-10 text-center text-xs font-medium text-[#62746A]">
             Checking session...
           </div>
         }

@@ -22,6 +22,7 @@ import {
   DEFAULT_FALLBACK_RATES,
   deriveTripBaseUsdPrice,
   normalizeCurrencyCode,
+  resolveNprPerUsd,
   resolveTripPrice,
   type CurrencyConfigDTO,
   type ResolvedTripPrice,
@@ -300,8 +301,28 @@ export default function StorefrontPreferencesProvider({
     }
   }, [language]);
 
-  // Background refresh of server-cached exchange rates (non-blocking)
+  // Keep SSR-revalidated rates, language, and currency in sync if admin updates settings
   useEffect(() => {
+    if (initialRates && Object.keys(initialRates).length > 0) {
+      setRates(initialRates);
+    }
+  }, [initialRates]);
+
+  useEffect(() => {
+    if (!localizationConfig.enabledLanguages.includes(language)) {
+      setLanguageState(localizationConfig.defaultLanguage);
+    }
+  }, [localizationConfig.enabledLanguages, localizationConfig.defaultLanguage, language]);
+
+  useEffect(() => {
+    if (!currencyConfig.enabledCurrencies.includes(currency)) {
+      setCurrencyState(currencyConfig.baseCurrency);
+    }
+  }, [currencyConfig.enabledCurrencies, currencyConfig.baseCurrency, currency]);
+
+  // Only fetch exchange rates on mount if SSR did not already hydrate them
+  useEffect(() => {
+    if (initialRates && Object.keys(initialRates).length > 0) return;
     let active = true;
     fetch("/api/currency/rates")
       .then((res) => (res.ok ? res.json() : null))
@@ -313,7 +334,7 @@ export default function StorefrontPreferencesProvider({
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialRates]);
 
   // Persist compare queue once hydrated
   useEffect(() => {
@@ -375,8 +396,11 @@ export default function StorefrontPreferencesProvider({
         priceNpr: trip.price,
         priceUsd: trip.priceUsd,
         currencyPrices: trip.currencyPrices,
-        usdExchangeRate:
-          currencyConfig.fallbackRates.NPR || usdExchangeRate || 135,
+        usdExchangeRate: resolveNprPerUsd(
+          rates,
+          currencyConfig.fallbackRates,
+          usdExchangeRate || 135
+        ),
       });
 
       const scaledManualPrices =

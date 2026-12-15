@@ -53,7 +53,7 @@ export default function PublicStorefrontShell({
       initialRates={initialRates}
       usdExchangeRate={settings.usdExchangeRate}
     >
-      <div className="storefront-shell min-h-screen flex flex-col relative bg-[#F4E9E0] text-[#211715]">
+      <div className="storefront-shell min-h-screen flex flex-col relative bg-[#ECF0EB] text-[#15201B]">
         <div className="storefront-film-grain" aria-hidden="true" />
         <SmoothScrollProvider>
           <StorefrontHeader
