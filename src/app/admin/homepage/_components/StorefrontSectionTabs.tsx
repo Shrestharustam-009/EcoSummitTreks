@@ -1861,7 +1861,7 @@ export function FooterEditorTab({
         <div className="space-y-3 border-t border-slate-100 pt-5">
           <label className={LABEL_CLS}>Footer Mountain Silhouette Image</label>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className="h-24 w-44 overflow-hidden rounded-xl border border-slate-200 bg-[#090D16] shrink-0">
+            <div className="h-24 w-44 overflow-hidden rounded-xl border border-slate-200 bg-[#111C18] shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={resolveMediaUrl(
